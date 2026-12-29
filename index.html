@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发电玻璃获客营销工作台 · 本地版 v1.0</title>
+<style>
+:root{
+  --navy:#0B2447;--navy2:#123A6B;--brand:#1D5FD6;--brand-soft:#EAF1FF;--gold:#E8962E;--gold-soft:#FFF3E0;
+  --teal:#0E9F9A;--green:#12A150;--red:#D64545;--violet:#7C5CFC;
+  --bg:#F3F6FB;--card:#FFFFFF;--line:#E4E9F2;--line2:#EDF1F7;--text:#101B33;--text2:#3D4C64;--muted:#6B7C93;--faint:#9AA8BC;
+  --sb-w:208px;--top-h:54px;--r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand);text-decoration:none}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:11.5px;color:var(--muted)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+.row{display:flex;align-items:center}
+.row.top{align-items:flex-start}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g16{gap:16px}
+.wrap{flex-wrap:wrap}
+.b{font-weight:700}
+.ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- gate ---------- */
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 20% 10%,#16406F 0%,#0B2447 55%,#081A33 100%);padding:20px}
+.gate-card{width:420px;max-width:100%;background:#fff;border-radius:18px;padding:30px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.gate-logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#F2A33A,#E8962E 45%,#0E9F9A);display:grid;place-items:center;margin-bottom:16px}
+.gate h1{margin:0 0 6px;font-size:21px;letter-spacing:.01em}
+.gate p{margin:0 0 18px;color:var(--muted);font-size:12.5px}
+.gate .fld{margin-bottom:12px}
+
+/* ---------- shell ---------- */
+.app{display:flex;height:100vh;overflow:hidden}
+.sb{width:var(--sb-w);flex:none;background:linear-gradient(180deg,#0A1F3C 0%,#0D2A52 100%);color:#B9C7DD;display:flex;flex-direction:column;padding:16px 10px 10px;overflow-y:auto;z-index:30}
+.sb-logo{display:flex;gap:10px;align-items:center;padding:0 8px 14px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.sb-mk{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#F2A33A,#E8962E 45%,#0E9F9A);display:grid;place-items:center;flex:none}
+.sb-logo b{display:block;font-size:13px;color:#fff;line-height:1.3}
+.sb-logo span{font-size:9.5px;letter-spacing:.1em;color:#7E92B0;text-transform:uppercase}
+.sb-g{font-size:10px;letter-spacing:.16em;color:#66788F;margin:14px 10px 6px;font-weight:700}
+.sb-i{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;color:#A9B8CE;font-size:12.5px;cursor:pointer;margin-bottom:2px;border-left:2px solid transparent;white-space:nowrap}
+.sb-i:hover{background:rgba(255,255,255,.06);color:#fff}
+.sb-i.on{background:linear-gradient(90deg,rgba(232,150,46,.2),rgba(232,150,46,.03));color:#fff;border-left-color:#F2A33A}
+.sb-i .n{margin-left:auto;font-size:10px;font-weight:700;background:rgba(255,255,255,.1);color:#C9D6EA;border-radius:99px;padding:1px 6px}
+.sb-i.on .n{background:rgba(232,150,46,.25);color:#FBD9A8}
+.sb-sp{flex:1;min-height:12px}
+.sb-ai{display:flex;align-items:center;gap:8px;margin:6px 2px 8px;padding:9px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(232,150,46,.28),rgba(14,159,154,.22));color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.sb-ai:hover{filter:brightness(1.1)}
+.sb-user{display:flex;gap:8px;align-items:center;padding:10px 8px 2px;border-top:1px solid rgba(255,255,255,.08);margin-top:6px}
+.sb-user b{display:block;font-size:12px;color:#fff}
+.sb-user span{font-size:10px;color:#7E92B0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1D5FD6,#0E9F9A);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100vh}
+.top{height:var(--top-h);flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 20px}
+.top .tt{display:flex;align-items:baseline;gap:8px;min-width:0}
+.top .tt b{font-size:15px;white-space:nowrap}
+.top .tt span{font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.top .sr{position:relative;display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;height:32px;width:260px;color:var(--faint);font-size:12px;margin-left:14px}
+.top .sr:focus-within{border-color:#B7C9E8;background:#fff}
+.top .sr input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:12px;color:var(--text)}
+.top .sr input::placeholder{color:var(--faint)}
+.gres{position:absolute;left:0;top:36px;width:360px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 36px rgba(16,27,51,.16);padding:6px;z-index:45;max-height:360px;overflow-y:auto}
+.gres .gi{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:12px}
+.gres .gi:hover{background:var(--bg)}
+.gres .gi .gt{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;flex:none}
+.gres .gi .gn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gres .gi .gs{margin-left:auto;font-size:11px;color:var(--faint);white-space:nowrap}
+.gres .ge{padding:10px;text-align:center;color:var(--faint);font-size:12px}
+.top .sp{flex:1}
+.burger{display:none;background:none;border:none;padding:4px;color:var(--text)}
+.lang{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px;font-size:11px;font-weight:700}
+.lang b,.lang i{padding:3px 8px;border-radius:6px;font-style:normal;cursor:pointer;color:var(--muted)}
+.lang b.on,.lang i.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(16,27,51,.12)}
+.content{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 26px}
+
+/* ---------- buttons / chips / tags ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text2);font-size:12px;font-weight:600;white-space:nowrap;transition:.12s}
+.btn:hover{border-color:#C9D6EA;background:#FAFCFF}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:#1A54BF}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gh{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.gh:hover{background:var(--bg);color:var(--text)}
+.btn.danger{color:var(--red);border-color:#F3C9C9;background:#FFF7F7}
+.btn.sm{height:26px;padding:0 9px;font-size:11.5px;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.ch{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px;color:var(--text2);cursor:pointer;white-space:nowrap}
+.ch:hover{border-color:#C9D6EA}
+.ch.on{border-color:#BBD1FB;background:#F3F7FF;color:#1A4FB8;font-weight:600}
+.ch .x{font-size:14px;line-height:1;color:var(--faint)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:600;background:#F1F4F9;color:#4B5C75;white-space:nowrap}
+.tag.blue{background:#EAF1FF;color:#1A4FB8}
+.tag.gold{background:#FFF3E0;color:#A65E00}
+.tag.green{background:#E6F6EE;color:#0B7A4B}
+.tag.red{background:#FDECEC;color:#B92B31}
+.tag.violet{background:#EFECFC;color:#5B46C4}
+.tag.teal{background:#E3F6F5;color:#0A7F7B}
+.tag.navy{background:#E8EDF6;color:#27446E}
+.tag.wa{background:#E3F8EC;color:#0B7A4B}
+.tag.fb{background:#E7F0FE;color:#1877F2}
+.tag.ig{background:#FBEAF4;color:#B0306A}
+.tag.vx{background:#FFF3E0;color:#A65E00}
+.tag.li{background:#EAF1FF;color:#1A4FB8}
+.tag.wx{background:#E6F6EE;color:#0B7A4B}
+.tag.ml{background:#EFECFC;color:#5B46C4}
+.tag.gray{background:#F1F4F9;color:#5A6B84}
+
+/* ---------- cards / grids ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px}
+.card.pad0{padding:0}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:12.5px;padding:12px 14px 0}
+.gh span{font-weight:500;font-size:11px;color:var(--muted)}
+.gh.p0{padding:0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dash{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.kpi .lab{font-size:11.5px;color:var(--muted)}
+.kpi .val{font-size:23px;font-weight:800;margin-top:2px;letter-spacing:-.01em}
+.kpi .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:12.5px}
+.empty b{display:block;color:var(--text);font-size:13.5px;margin-bottom:4px}
+.note{background:#F7FAFF;border:1px dashed #CFE0FF;border-radius:10px;padding:9px 12px;font-size:12px;color:var(--text2)}
+.note.gold{background:#FFFBF4;border-color:#F3D9B0}
+.note b{color:var(--text)}
+
+/* ---------- bars / lists ---------- */
+.src-row{display:flex;align-items:center;gap:9px;padding:5px 0}
+.src-row .nm{width:92px;font-size:11.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-row .bar{flex:1;height:7px;background:#EEF2F8;border-radius:99px;overflow:hidden}
+.src-row .bar i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.src-row .vv{width:26px;text-align:right;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.todo{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line2)}
+.todo:first-child{border-top:none}
+.tick{width:16px;height:16px;border-radius:5px;border:1.6px solid #C5D1E2;flex:none;display:inline-grid;place-items:center;cursor:pointer;color:transparent;background:#fff}
+.tick.on{background:var(--green);border-color:var(--green);color:#fff}
+.tick svg{width:11px;height:11px;stroke-width:3}
+.todo .ttl{font-size:12.5px;font-weight:600;line-height:1.4}
+.todo.done .ttl{text-decoration:line-through;color:var(--faint);font-weight:500}
+.todo .meta{font-size:11px;color:var(--muted)}
+.overdue{color:var(--red)!important;font-weight:700}
+
+/* ---------- tables ---------- */
+.tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+table.tb{width:100%;border-collapse:collapse;min-width:720px}
+.tb th{background:#F8FAFD;color:#68788F;font-size:11px;font-weight:700;letter-spacing:.03em;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tb td{padding:9px 12px;border-bottom:1px solid #F0F3F8;font-size:12.5px;vertical-align:middle}
+.tb tr:last-child td{border-bottom:none}
+.tb tbody tr:hover{background:#FAFCFF}
+.tb .co{font-weight:700}
+.tb .ct{font-size:11.5px;color:var(--muted)}
+.tb .r{text-align:right}
+.tb .c{text-align:center}
+.sc{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:7px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.sc.hot{background:#FDECEC;color:#C22F35}
+.sc.warm{background:#FFF3E0;color:#A65E00}
+.sc.cold{background:#EEF2F8;color:#5A6B84}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line2);gap:8px;flex-wrap:wrap}
+
+/* ---------- forms ---------- */
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11px;color:var(--muted);font-weight:600}
+.inp,.sel,.ta{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;outline:none;font-size:12.5px}
+.ta{height:auto;min-height:84px;padding:8px 10px;resize:vertical;line-height:1.55}
+.inp:focus,.sel:focus,.ta:focus{border-color:#9DB9F2;box-shadow:0 0 0 3px rgba(29,95,214,.1)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.form-grid .full{grid-column:1/-1}
+.form-grid label .req{color:var(--red)}
+
+/* ---------- modal / drawer / toast ---------- */
+.mask{position:fixed;inset:0;background:rgba(8,20,40,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;overflow-y:auto}
+.modal{background:#fff;border-radius:14px;width:640px;max-width:100%;box-shadow:0 24px 70px rgba(8,20,40,.35);animation:pop .14s ease-out}
+.modal.wide{width:780px}
+@keyframes pop{from{transform:translateY(8px)}to{transform:none}}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 10px;border-bottom:1px solid var(--line2)}
+.mhead b{font-size:14.5px}
+.mbody{padding:16px 18px}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.drawer-mask{position:fixed;inset:0;background:rgba(8,20,40,.38);z-index:55;display:flex;justify-content:flex-end}
+.drawer{width:440px;max-width:100%;height:100%;background:#fff;box-shadow:-12px 0 40px rgba(8,20,40,.22);display:flex;flex-direction:column;animation:slide .16s ease-out}
+@keyframes slide{from{transform:translateX(30px)}to{transform:none}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#0B2447;color:#fff;padding:9px 16px;border-radius:10px;font-size:12.5px;z-index:80;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 10px 30px rgba(8,20,40,.3)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.err{background:#B92B31}
+
+/* ---------- tabs / segmented ---------- */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:8px 12px;font-size:12.5px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;font-weight:600;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand)}
+
+/* ---------- customer 360 ---------- */
+.chead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.cav{width:46px;height:46px;border-radius:12px;font-size:15px;font-weight:800;color:#fff;display:grid;place-items:center;background:linear-gradient(135deg,#0B2447,#1D5FD6);flex:none}
+.timeline{display:flex;flex-direction:column}
+.tl{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line2)}
+.tl:first-child{border-top:none}
+.tlic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:#EEF3FB;color:#1D5FD6}
+.tl .t1{font-size:12.5px;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.tl .t2{font-size:11px;color:var(--muted);margin-top:2px}
+.mini-list{display:flex;flex-direction:column;gap:8px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.mini .m1{font-weight:700;font-size:12.5px}
+.mini .m2{font-size:11.5px;color:var(--muted)}
+.dl{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:12.5px}
+.dl dt{color:var(--muted)}
+.dl dd{margin:0;word-break:break-word}
+
+/* ---------- outreach ---------- */
+.out-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px;align-items:start}
+.tpl-item{padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;margin-bottom:8px}
+.tpl-item:hover{border-color:#C9D6EA}
+.tpl-item.on{border-color:#9DB9F2;background:#F5F9FF}
+.tpl-item .s1{font-weight:700;font-size:12.5px}
+.tpl-item .s2{font-size:11px;color:var(--muted);margin-top:2px}
+.step{display:flex;gap:9px;align-items:center;padding:8px 0;border-top:1px solid var(--line2)}
+.step:first-child{border-top:none}
+.step .d{width:36px;height:24px;border-radius:6px;background:#EEF3FB;color:#1D5FD6;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+.step .s1{font-size:12.5px;font-weight:600}
+.step .s2{font-size:11px;color:var(--muted)}
+.step .ch-tag{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.preview{background:#F8FAFD;border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:12.5px;line-height:1.65;min-height:180px;word-break:break-word}
+
+/* ---------- pipeline ---------- */
+.kanban{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+.kanban::-webkit-scrollbar{height:6px}
+.kanban::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px}
+.kcol{flex:1 1 0;min-width:156px;background:#EEF2F8;border-radius:12px;padding:8px;min-height:200px;border:2px dashed transparent;transition:.1s}
+.kcol.over{border-color:#9DB9F2;background:#E9F0FB}
+.kcol .kh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding:2px 4px 8px;color:var(--text2)}
+.kcol .kh span{font-weight:600;color:var(--muted);font-size:11px}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;cursor:grab;box-shadow:0 1px 2px rgba(16,27,51,.04)}
+.kcard:hover{border-color:#C9D6EA}
+.kcard.drag{opacity:.4}
+.kcard .k1{font-weight:700;font-size:12.5px;line-height:1.35}
+.kcard .k2{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kcard .k3{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11.5px}
+.kcard .amt{font-weight:800}
+
+/* ---------- docs ---------- */
+.file-ok{display:inline-flex;align-items:center;gap:4px;color:#0B7A4B;font-size:11.5px;font-weight:600}
+.prog{height:6px;background:#EEF2F8;border-radius:99px;overflow:hidden;margin-top:5px}
+.prog i{display:block;height:100%;background:var(--brand);border-radius:99px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .dash{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .out-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:.2s}
+  .sb.open{transform:none;box-shadow:12px 0 40px rgba(8,20,40,.35)}
+  .burger{display:inline-flex}
+  .top{padding:0 12px}
+  .top .sr{display:none}
+  .content{padding:14px 12px 24px}
+  .g2,.g3{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .top .tt span{display:none}
+  .hide-sm{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="gate" class="gate hidden"></div>
+<div id="app" class="app hidden">
+  <aside class="sb" id="sb"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+<div id="modal" class="mask hidden"><div class="modal" id="modalBox"></div></div>
+<div id="drawerMask" class="drawer-mask hidden"><div class="drawer" id="drawerBox"></div></div>
+<div id="toast" class="toast"></div>
+<input type="file" id="filePick" class="hidden">
+<script>
+(function(){
+'use strict';
+/* =====================================================================
+   发电玻璃获客营销工作台 · 本地版 v1.0
+   数据保存在本机浏览器：localStorage（业务数据）+ IndexedDB（文档文件）
+   ===================================================================== */
+
+/* ---------------- i18n ---------------- */
+var I18N = {
+  zh: {
+    appName:'获客工作台', appSub:'BIPV Growth OS',
+    'nav.g_overview':'总览','nav.dashboard':'作战台','nav.g_acquire':'获客','nav.leads':'线索中心','nav.outreach':'触达中心',
+    'nav.g_convert':'转化','nav.customers':'客户 360','nav.pipeline':'商机管道','nav.g_assets':'资产','nav.docs':'文档知识库',
+    'nav.analytics':'数据看板','nav.ai':'AI 增长助手','nav.settings':'设置','nav.logout':'退出登录',
+    'top.search':'搜索公司、联系人、商机…','top.ai':'AI 助手','top.addLead':'新建线索','top.addDeal':'新建商机','top.addTask':'新建待办','top.addDoc':'登记文档',
+    'gate.title':'进入工作台','gate.sub':'本地版 · 数据仅保存在这台电脑的浏览器里，不需要任何授权','gate.name':'你的名字','gate.role':'角色','gate.enter':'进入工作台','gate.note':'无需密码，首次进入后可在「设置」里修改。',
+    'role.admin':'管理员','role.assistant':'助理','role.viewer':'只读',
+    'btn.save':'保存','btn.cancel':'取消','btn.delete':'删除','btn.edit':'编辑','btn.close':'关闭','btn.copy':'复制','btn.back':'返回','btn.confirm':'确认','btn.clear':'清除','btn.add':'添加',
+    'd.kpi1':'本月新增线索','d.kpi2':'待办事项','d.kpi3':'进行中商机','d.kpi4':'加权预测金额','d.overdue':'条逾期','d.todo':'今日待办','d.todoEmpty':'今天没有待办，去线索中心看看','d.src':'渠道来源','d.mkt':'目标市场','d.stage':'商机阶段概览','d.noData':'暂无数据','d.quick':'快捷操作','d.qLead':'新建线索','d.qDeal':'新建商机','d.qTask':'新建待办','d.qTpl':'写开发信','d.allDone':'全部完成','d.pending':'未完成','d.won':'赢单金额','d.todoList':'待跟进任务','d.viewAll':'查看全部',
+    'l.search':'搜索公司、联系人、邮箱…','l.all':'全部','l.new':'新建线索','l.import':'批量导入','l.export':'导出 CSV','l.parse':'解析文本','l.thCo':'客户 / 联系人','l.thCountry':'国家','l.thSource':'来源','l.thProduct':'意向产品','l.thScore':'评分','l.thTemp':'温度','l.thNext':'下一步','l.thStatus':'状态','l.thAct':'操作','l.empty':'还没有线索','l.emptySub':'点击「新建线索」，或从 CSV 导入 / 粘贴文本解析','l.hot':'热','l.warm':'温','l.cold':'冷','l.convert':'转客户','l.converted':'已转客户','l.delConfirm':'确认删除这条线索？','l.fTemp':'温度','l.count':'条','l.noResult':'没有符合条件的线索','l.clear':'清除筛选','l.overdue':'已逾期','l.noNext':'未设置下一步','l.pickCountry':'选择国家',
+    'f.company':'公司名称','f.contact':'联系人','f.title':'职位','f.email':'邮箱','f.phone':'电话 / WhatsApp','f.website':'网站','f.country':'国家 / 区域','f.source':'来源','f.product':'意向产品','f.status':'状态','f.behavior':'行为分（0–40）','f.behaviorTip':'互动热度：回复、询盘、下载资料等，按实际情况手动评估','f.nextAction':'下一步动作','f.nextDate':'下一步日期','f.tags':'标签','f.tagsTip':'多个标签用逗号分隔','f.note':'备注','f.required':'必填','f.optional':'选填','f.needCompany':'请填写公司名称','f.needSource':'请选择来源',
+    'c.title':'客户 360','c.search':'搜索客户、行业、国家…','c.empty':'还没有客户','c.emptySub':'在线索中心把线索转为客户，或直接新建客户','c.new':'新建客户','c.tabProfile':'档案','c.tabContacts':'联系人','c.tabTimeline':'互动时间线','c.tabDeals':'关联商机','c.tabResearch':'背调清单','c.addContact':'添加联系人','c.addRecord':'记录互动','c.noContact':'还没有联系人','c.noRecord':'还没有互动记录','c.noDeal':'还没有关联商机','c.recordType':'类型','c.recordContent':'内容','c.recordContentPh':'例如：已发送德国办公楼案例卡，对方约周四通话','c.researchTip':'逐项填写并保存，作为报价与谈判的依据；也可以复制背调提示词，交给任意 AI 助手生成初稿。','c.copyPrompt':'复制背调提示词','c.saveResearch':'保存背调','c.industry':'行业','c.size':'规模','c.lang':'沟通语言','c.back':'返回客户列表','c.notes':'备注','c.contactName':'姓名','c.contactTitle':'职位','c.contactRole':'角色','c.contactEmail':'邮箱','c.contactPhone':'电话 / WhatsApp','c.needName':'请填写名称','c.delConfirm':'确认删除该客户？联系人、互动记录与商机会一并删除。','c.dealTitle':'商机','c.lastAct':'最近互动','c.contacts':'联系人','c.openDeals':'进行中商机','c.researchItem':'背调项',
+    'p.title':'商机管道','p.new':'新建商机','p.total':'管道总额','p.weighted':'加权预测','p.won':'赢单金额','p.open':'进行中','p.empty':'把商机拖到下一阶段即可推进','p.lostPrompt':'输单原因（必填）','p.stageChanged':'阶段已更新','p.expected':'预计成交','p.win':'赢率','p.lostReason':'输单原因','p.amount':'金额','p.currency':'币种','p.titleF':'商机名称','p.customer':'客户','p.stage':'阶段','p.expectedDate':'预计成交日','p.nextStep':'下一步动作','p.product':'产品线','p.needTitle':'请填写商机名称','p.needCust':'请选择客户','p.needLost':'请填写输单原因','p.delConfirm':'确认删除该商机？','p.dropHint':'拖到此处',
+    'o.title':'触达中心','o.sub':'Outreach','o.tpl':'模板库','o.newTpl':'新建模板','o.editTpl':'编辑模板','o.delTpl':'删除模板','o.scenario':'场景','o.channel':'渠道','o.lang':'语言','o.subject':'主题行','o.body':'正文','o.vars':'可用变量：{{contact}} 联系人 · {{company}} 公司 · {{product}} 产品 · {{title}} 职位 · {{me}} 我的署名','o.pickCust':'选择客户（自动填入变量）','o.preview':'预览','o.copy':'复制文本','o.copied':'已复制到剪贴板','o.markSent':'记录为已发送','o.sent':'已记入互动时间线','o.seq':'21 天跟进序列（7 触点）','o.seqTip':'选择客户后一键生成 7 个跟进待办；客户回复后请手动完成或删除剩余待办。','o.genTasks':'生成跟进待办','o.tasksGen':'已生成 {n} 个待办','o.needCust':'请先选择客户','o.needName':'请填写模板名称与正文','o.uses':'已使用 {n} 次','o.allScen':'全部场景','o.waNote':'WhatsApp / 社媒只做 1 对 1 话术，不做自动群发','o.tplDelConfirm':'确认删除该模板？','o.pickTpl':'从左侧选择一个模板','o.seqSteps':'序列步骤',
+    'doc.title':'文档知识库','doc.upload':'上传文件','doc.register':'登记文档','doc.search':'搜索文档…','doc.thName':'文档名称','doc.thCat':'分类','doc.thLang':'语言','doc.thVer':'版本','doc.thStatus':'状态','doc.thPerm':'权限','doc.thReview':'复审日期','doc.thFile':'文件','doc.thAct':'操作','doc.empty':'还没有文档','doc.emptySub':'上传规格书、认证、案例、报价单等资料，集中管理','doc.download':'下载','doc.preview':'预览','doc.replace':'替换文件','doc.noFile':'未上传','doc.uploaded':'文件已保存到本机','doc.uploadFail':'文件保存失败','doc.tooBig':'文件超过 20MB，本地版无法保存','doc.reviewDue':'待复审','doc.fileName':'文件名','doc.size':'大小','doc.name':'文档名称','doc.cat':'分类','doc.status':'状态','doc.perm':'权限','doc.reviewDate':'下次复审日期','doc.note':'说明','doc.ver':'版本号','doc.langF':'语言','doc.delConfirm':'确认删除该文档及其本地文件？','doc.fileTip':'支持 PDF / PPT / DOCX / XLSX / 图片，单个文件不超过 20MB，保存在本机浏览器中','doc.needName':'请填写文档名称','doc.saved':'文档已保存','doc.fileReady':'已有文件','doc.pickFile':'选择文件','doc.noPreview':'该格式不支持直接预览，请下载查看',
+    'a.title':'数据看板','a.sub':'Analytics','a.funnel':'转化漏斗','a.channel':'渠道效果','a.region':'区域分布','a.thSource':'来源','a.thLeads':'线索','a.thQual':'有效','a.thDeals':'商机','a.thWon':'赢单','a.thConv':'线索→赢单','a.thJudge':'判断与建议','a.total':'线索总数','a.qualRate':'有效线索率','a.replyHint':'有效 = 评分 ≥ 40（温 / 热）','a.empty':'暂无可分析的数据','a.period':'全部线索与商机 · 按首触来源归因','a.samples':'样本少，先积累','a.watch':'观察','a.good':'表现良好','a.stageDist':'商机阶段分布','a.leadsStage':'线索','a.qualStage':'有效线索','a.dealStage':'商机','a.wonStage':'赢单',
+    's.title':'系统设置','s.sub':'Settings','s.tabProfile':'个人资料','s.tabScore':'评分与温度','s.tabDict':'字典管理','s.tabData':'数据管理','s.tabAbout':'关于','s.name':'姓名','s.titleF':'职位 / 头衔','s.company':'公司名称','s.signature':'英文署名档','s.signatureTip':'用于开发信结尾，例如 Shelley · Overseas Sales, XX Solar Glass','s.defaultLang':'默认界面语言','s.save':'保存设置','s.saved':'设置已保存','s.hotTh':'热 ≥','s.warmTh':'温 ≥','s.scoreNote':'评分 = 画像分（0–80，自动）+ 行为分（0–40，手动）。低于「温」阈值为冷。','s.weights':'画像分构成（当前规则）','s.dict':'字典项','s.addDict':'添加字典项','s.zhName':'中文名','s.enName':'英文名','s.inUse':'该字典项正在被使用，无法删除','s.exportAll':'导出全部数据（JSON）','s.importAll':'导入数据（JSON）','s.reset':'恢复示例数据','s.clearAll':'清空全部数据','s.resetConfirm':'将用示例数据覆盖当前全部数据，确认？','s.clearConfirm':'将删除全部线索、客户、商机、文档与设置，确认？','s.imported':'数据已导入','s.importFail':'文件格式不正确','s.storage':'当前数据量','s.localNote':'本地版说明','s.localNoteBody':'所有数据保存在这台电脑的浏览器（localStorage / IndexedDB）中，不上传服务器；清理浏览器数据会丢失记录，请定期导出 JSON 备份。导出的 JSON 可用于后续云端版迁移。','s.danger':'危险操作','s.needName':'请填写中文名','s.remove':'移除',
+    'ai.title':'AI 增长助手（本地版）','ai.note':'本地版不调用大模型：这里提供「模板草稿」与「可复制的提示词」，把提示词粘贴到任意 AI 对话即可生成内容。','ai.pickCust':'选择客户','ai.type':'要做什么','ai.cold':'开发信（英文）','ai.follow':'跟进邮件（英文）','ai.research':'客户背调','ai.draft':'生成草稿','ai.promptBtn':'生成提示词','ai.promptReady':'提示词已生成，点击复制','ai.noCust':'请先选择客户','ai.promptHint':'提示词会带上客户档案、联系人、最近互动与语气要求','ai.out':'结果','ai.draftNote':'以下为本地模板草稿（未调用大模型），可复制后自行修改。','ai.copied':'已复制',
+    't.saved':'已保存','t.deleted':'已删除','t.copied':'已复制','t.error':'操作失败','t.needName':'请填写名称','t.noData':'没有数据','l.hint':'评分 = 画像分 + 行为分','l.thLeads':'线索','c.addDeal':'新建商机'
+  },
+  en: {
+    appName:'Growth Workbench', appSub:'BIPV Growth OS',
+    'nav.g_overview':'OVERVIEW','nav.dashboard':'Dashboard','nav.g_acquire':'ACQUIRE','nav.leads':'Leads','nav.outreach':'Outreach',
+    'nav.g_convert':'CONVERT','nav.customers':'Customers','nav.pipeline':'Pipeline','nav.g_assets':'ASSETS','nav.docs':'Docs Hub',
+    'nav.analytics':'Analytics','nav.ai':'AI Copilot','nav.settings':'Settings','nav.logout':'Sign out',
+    'top.search':'Search companies, contacts, deals…','top.ai':'AI','top.addLead':'New Lead','top.addDeal':'New Deal','top.addTask':'New Task','top.addDoc':'Add Doc',
+    'gate.title':'Enter Workbench','gate.sub':'Local edition · data stays in this browser only, no authorization needed','gate.name':'Your name','gate.role':'Role','gate.enter':'Enter','gate.note':'No password. You can change it later in Settings.',
+    'role.admin':'Admin','role.assistant':'Assistant','role.viewer':'Viewer',
+    'btn.save':'Save','btn.cancel':'Cancel','btn.delete':'Delete','btn.edit':'Edit','btn.close':'Close','btn.copy':'Copy','btn.back':'Back','btn.confirm':'Confirm','btn.clear':'Clear','btn.add':'Add',
+    'd.kpi1':'New leads this month','d.kpi2':'Open tasks','d.kpi3':'Active deals','d.kpi4':'Weighted forecast','d.overdue':'overdue','d.todo':'Today’s tasks','d.todoEmpty':'No tasks today. Check the Leads page.','d.src':'Lead sources','d.mkt':'Target markets','d.stage':'Deal stages','d.noData':'No data yet','d.quick':'Quick actions','d.qLead':'New lead','d.qDeal':'New deal','d.qTask':'New task','d.qTpl':'Write outreach','d.allDone':'All done','d.pending':'open','d.won':'Won amount','d.todoList':'Follow-up tasks','d.viewAll':'View all',
+    'l.search':'Search company, contact, email…','l.all':'All','l.new':'New Lead','l.import':'Import','l.export':'Export CSV','l.parse':'Parse text','l.thCo':'Company / Contact','l.thCountry':'Country','l.thSource':'Source','l.thProduct':'Product','l.thScore':'Score','l.thTemp':'Temp','l.thNext':'Next step','l.thStatus':'Status','l.thAct':'Actions','l.empty':'No leads yet','l.emptySub':'Click “New Lead”, import a CSV, or paste text to parse','l.hot':'Hot','l.warm':'Warm','l.cold':'Cold','l.convert':'Convert','l.converted':'Converted','l.delConfirm':'Delete this lead?','l.fTemp':'Temperature','l.count':'leads','l.noResult':'No leads match the filters','l.clear':'Clear filters','l.overdue':'Overdue','l.noNext':'No next step','l.pickCountry':'Select country',
+    'f.company':'Company','f.contact':'Contact','f.title':'Job title','f.email':'Email','f.phone':'Phone / WhatsApp','f.website':'Website','f.country':'Country / Region','f.source':'Source','f.product':'Product interest','f.status':'Status','f.behavior':'Behavior score (0–40)','f.behaviorTip':'Engagement heat: replies, inquiries, downloads — judged manually','f.nextAction':'Next action','f.nextDate':'Next date','f.tags':'Tags','f.tagsTip':'Separate tags with commas','f.note':'Notes','f.required':'required','f.optional':'optional','f.needCompany':'Company is required','f.needSource':'Source is required',
+    'c.title':'Customers','c.search':'Search customer, industry, country…','c.empty':'No customers yet','c.emptySub':'Convert a lead, or create a customer directly','c.new':'New Customer','c.tabProfile':'Profile','c.tabContacts':'Contacts','c.tabTimeline':'Timeline','c.tabDeals':'Deals','c.tabResearch':'Research','c.addContact':'Add contact','c.addRecord':'Log activity','c.noContact':'No contacts yet','c.noRecord':'No activity yet','c.noDeal':'No deals yet','c.recordType':'Type','c.recordContent':'Content','c.recordContentPh':'e.g. Sent the German office case card, call booked for Thursday','c.researchTip':'Fill in and save as the basis for quotes and negotiation; or copy the research prompt into any AI assistant.','c.copyPrompt':'Copy research prompt','c.saveResearch':'Save research','c.industry':'Industry','c.size':'Size','c.lang':'Language','c.back':'Back to customers','c.notes':'Notes','c.contactName':'Name','c.contactTitle':'Title','c.contactRole':'Role','c.contactEmail':'Email','c.contactPhone':'Phone / WhatsApp','c.needName':'Name is required','c.delConfirm':'Delete this customer? Contacts, timeline and deals will be removed too.','c.dealTitle':'Deal','c.lastAct':'Last activity','c.contacts':'Contacts','c.openDeals':'Active deals','c.researchItem':'Item',
+    'p.title':'Pipeline','p.new':'New Deal','p.total':'Pipeline value','p.weighted':'Weighted forecast','p.won':'Won','p.open':'Active','p.empty':'Drag a deal to the next stage to move it forward','p.lostPrompt':'Lost reason (required)','p.stageChanged':'Stage updated','p.expected':'Expected close','p.win':'Win rate','p.lostReason':'Lost reason','p.amount':'Amount','p.currency':'Currency','p.titleF':'Deal name','p.customer':'Customer','p.stage':'Stage','p.expectedDate':'Expected close date','p.nextStep':'Next action','p.product':'Product line','p.needTitle':'Deal name is required','p.needCust':'Customer is required','p.needLost':'Lost reason is required','p.delConfirm':'Delete this deal?','p.dropHint':'Drop here',
+    'o.title':'Outreach','o.sub':'Outreach','o.tpl':'Templates','o.newTpl':'New template','o.editTpl':'Edit template','o.delTpl':'Delete template','o.scenario':'Scenario','o.channel':'Channel','o.lang':'Language','o.subject':'Subject','o.body':'Body','o.vars':'Variables: {{contact}} contact · {{company}} company · {{product}} product · {{title}} title · {{me}} my signature','o.pickCust':'Pick a customer (fills variables)','o.preview':'Preview','o.copy':'Copy text','o.copied':'Copied to clipboard','o.markSent':'Log as sent','o.sent':'Added to timeline','o.seq':'21-day follow-up sequence (7 touches)','o.seqTip':'Pick a customer to generate 7 follow-up tasks in one click. Complete or delete the rest once the customer replies.','o.genTasks':'Generate tasks','o.tasksGen':'{n} tasks created','o.needCust':'Pick a customer first','o.needName':'Template name and body are required','o.uses':'used {n} times','o.allScen':'All scenarios','o.waNote':'WhatsApp / social are 1-to-1 scripts only — no bulk sending','o.tplDelConfirm':'Delete this template?','o.pickTpl':'Pick a template on the left','o.seqSteps':'Steps',
+    'doc.title':'Docs Hub','doc.upload':'Upload file','doc.register':'Add document','doc.search':'Search documents…','doc.thName':'Document','doc.thCat':'Category','doc.thLang':'Lang','doc.thVer':'Ver','doc.thStatus':'Status','doc.thPerm':'Access','doc.thReview':'Review by','doc.thFile':'File','doc.thAct':'Actions','doc.empty':'No documents yet','doc.emptySub':'Upload specs, certificates, cases and price sheets here','doc.download':'Download','doc.preview':'Preview','doc.replace':'Replace','doc.noFile':'No file','doc.uploaded':'File saved locally','doc.uploadFail':'Failed to save file','doc.tooBig':'File exceeds 20MB — local edition cannot store it','doc.reviewDue':'Review due','doc.fileName':'File name','doc.size':'Size','doc.name':'Document name','doc.cat':'Category','doc.status':'Status','doc.perm':'Access','doc.reviewDate':'Next review date','doc.note':'Notes','doc.ver':'Version','doc.langF':'Language','doc.delConfirm':'Delete this document and its local file?','doc.fileTip':'PDF / PPT / DOCX / XLSX / images, up to 20MB each, stored in this browser','doc.needName':'Document name is required','doc.saved':'Document saved','doc.fileReady':'File attached','doc.pickFile':'Choose file','doc.noPreview':'Preview not supported for this format — download to view',
+    'a.title':'Analytics','a.sub':'Analytics','a.funnel':'Conversion funnel','a.channel':'Channel performance','a.region':'Region','a.thSource':'Source','a.thLeads':'Leads','a.thQual':'Qualified','a.thDeals':'Deals','a.thWon':'Won','a.thConv':'Lead→Won','a.thJudge':'Insight','a.total':'Total leads','a.qualRate':'Qualified rate','a.replyHint':'Qualified = score ≥ 40 (warm / hot)','a.empty':'No data to analyse yet','a.period':'All leads and deals · first-touch attribution','a.samples':'Small sample','a.watch':'Watch','a.good':'Performing','a.stageDist':'Deals by stage','a.leadsStage':'Leads','a.qualStage':'Qualified','a.dealStage':'Deals','a.wonStage':'Won',
+    's.title':'Settings','s.sub':'Settings','s.tabProfile':'Profile','s.tabScore':'Scoring','s.tabDict':'Dictionaries','s.tabData':'Data','s.tabAbout':'About','s.name':'Name','s.titleF':'Title','s.company':'Company','s.signature':'English signature','s.signatureTip':'Used at the end of outreach emails, e.g. Shelley · Overseas Sales, XX Solar Glass','s.defaultLang':'Default UI language','s.save':'Save settings','s.saved':'Settings saved','s.hotTh':'Hot ≥','s.warmTh':'Warm ≥','s.scoreNote':'Score = profile score (0–80, auto) + behavior score (0–40, manual). Below the warm threshold is cold.','s.weights':'Profile score rules (current)','s.dict':'Items','s.addDict':'Add dictionary item','s.zhName':'Chinese name','s.enName':'English name','s.inUse':'This item is in use and cannot be removed','s.exportAll':'Export all data (JSON)','s.importAll':'Import data (JSON)','s.reset':'Restore sample data','s.clearAll':'Clear all data','s.resetConfirm':'Overwrite all current data with sample data?','s.clearConfirm':'Delete all leads, customers, deals, documents and settings?','s.imported':'Data imported','s.importFail':'Invalid file format','s.storage':'Storage used','s.localNote':'About the local edition','s.localNoteBody':'All data is stored in this browser (localStorage / IndexedDB) and never uploaded. Clearing browser data will erase records — export a JSON backup regularly. The exported JSON can be imported into the cloud edition later.','s.danger':'Danger zone','s.needName':'Chinese name is required','s.remove':'Remove',
+    'ai.title':'AI Copilot (local)','ai.note':'No LLM is called in the local edition: you get a template draft and a copyable prompt to paste into any AI chat.','ai.pickCust':'Customer','ai.type':'Task','ai.cold':'Cold email (EN)','ai.follow':'Follow-up email (EN)','ai.research':'Customer research','ai.draft':'Template draft','ai.promptBtn':'Build prompt','ai.promptReady':'Prompt ready — copy it','ai.noCust':'Pick a customer first','ai.promptHint':'The prompt includes the customer profile, contacts, recent activity and tone rules','ai.out':'Result','ai.draftNote':'Local template draft (no LLM). Copy and edit as needed.','ai.copied':'Copied',
+    't.saved':'Saved','t.deleted':'Deleted','t.copied':'Copied','t.error':'Operation failed','t.needName':'Name is required','t.noData':'No data','l.hint':'Score = profile + behavior','l.thLeads':'Leads','c.addDeal':'New deal'
+  }
+};
+var lang = 'zh';
+function t(k, vars){
+  var d = I18N[lang] || I18N.zh;
+  var s = d[k]; if (s === undefined) s = I18N.zh[k]; if (s === undefined) s = k;
+  if (vars) for (var v in vars) s = s.replace('{' + v + '}', vars[v]);
+  return s;
+}
+function dn(o){ if (!o) return ''; return lang === 'en' ? (o.en || o.zh || '') : (o.zh || o.en || ''); }
+function dname(list, code){ for (var i=0;i<list.length;i++) if (list[i].code === code) return dn(list[i]); return code || ''; }
+
+/* ---------------- icons ---------------- */
+var IC = {
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+  build:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h6"/>',
+  deal:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  spark:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+  down:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  up:'<path d="M12 21V9M7 14l5-5 5 5M4 3h16"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  check:'<path d="M4 12l5 5L20 6"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  chat:'<path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  left:'<path d="M15 18l-6-6 6-6"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  file:'<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  note:'<path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4"/>'
+};
+function ic(n, cls){ return '<svg class="ic ' + (cls||'') + '" viewBox="0 0 24 24">' + (IC[n]||'') + '</svg>'; }
+
+/* ---------------- dictionaries ---------------- */
+var DICT_INIT = {
+  source: [
+    {code:'expo', zh:'国际展会', en:'Exhibition', tag:'navy'},
+    {code:'linkedin', zh:'LinkedIn', en:'LinkedIn', tag:'blue'},
+    {code:'facebook', zh:'Facebook', en:'Facebook', tag:'fb'},
+    {code:'instagram', zh:'Instagram', en:'Instagram', tag:'ig'},
+    {code:'wechat_video', zh:'视频号', en:'WeChat Channels', tag:'vx'},
+    {code:'whatsapp', zh:'WhatsApp', en:'WhatsApp', tag:'wa'},
+    {code:'website', zh:'官网询盘', en:'Website inquiry', tag:'green'},
+    {code:'email', zh:'邮件询盘', en:'Email inquiry', tag:'violet'},
+    {code:'mp', zh:'公众号', en:'WeChat Official Account', tag:'green'},
+    {code:'referral', zh:'老客户转介绍', en:'Referral', tag:'teal'},
+    {code:'partner', zh:'渠道合作', en:'Partner', tag:'teal'},
+    {code:'other', zh:'其他', en:'Other', tag:'gray'}
+  ],
+  country: [
+    {code:'cn', zh:'中国', en:'China', w:20},{code:'de', zh:'德国', en:'Germany', w:20},{code:'it', zh:'意大利', en:'Italy', w:20},
+    {code:'fr', zh:'法国', en:'France', w:20},{code:'es', zh:'西班牙', en:'Spain', w:20},{code:'nl', zh:'荷兰', en:'Netherlands', w:20},
+    {code:'sa', zh:'沙特', en:'Saudi Arabia', w:14},{code:'ae', zh:'阿联酋', en:'UAE', w:14},{code:'vn', zh:'越南', en:'Vietnam', w:14},
+    {code:'th', zh:'泰国', en:'Thailand', w:14},{code:'us', zh:'美国', en:'United States', w:14},{code:'other', zh:'其他', en:'Other', w:8}
+  ],
+  product: [
+    {code:'cdte', zh:'碲化镉发电玻璃', en:'CdTe BIPV glass'},
+    {code:'pero', zh:'钙钛矿发电玻璃', en:'Perovskite BIPV glass'},
+    {code:'flex', zh:'柔性钙钛矿组件', en:'Flexible perovskite module'}
+  ],
+  status: [
+    {code:'new', zh:'待分配', en:'New'},{code:'working', zh:'跟进中', en:'Working'},{code:'converted', zh:'已转客户', en:'Converted'},
+    {code:'pool', zh:'公海', en:'Pool'},{code:'archived', zh:'归档', en:'Archived'}
+  ],
+  stage: [
+    {code:'contact', zh:'初步接触', en:'Contact', win:10},{code:'qualify', zh:'需求确认', en:'Qualify', win:25},
+    {code:'proposal', zh:'方案 / 样品', en:'Proposal', win:45},{code:'quote', zh:'报价', en:'Quote', win:60},
+    {code:'negotiate', zh:'谈判', en:'Negotiate', win:75},{code:'won', zh:'赢单', en:'Won', win:100},{code:'lost', zh:'输单', en:'Lost', win:0}
+  ],
+  rtype: [
+    {code:'email', zh:'邮件', en:'Email', icon:'mail'},{code:'whatsapp', zh:'WhatsApp', en:'WhatsApp', icon:'chat'},
+    {code:'phone', zh:'电话', en:'Phone', icon:'phone'},{code:'meeting', zh:'会议 / 展会', en:'Meeting', icon:'users'},
+    {code:'linkedin', zh:'LinkedIn', en:'LinkedIn', icon:'globe'},{code:'social', zh:'社媒 / 视频号私信', en:'Social DM', icon:'chat'},
+    {code:'note', zh:'备注', en:'Note', icon:'note'}
+  ],
+  scenario: [
+    {code:'cold', zh:'冷开发', en:'Cold outreach'},{code:'postshow', zh:'展会后', en:'Post-show'},{code:'inquiry', zh:'询盘回复', en:'Inquiry reply'},
+    {code:'quote', zh:'报价跟进', en:'Quote follow-up'},{code:'wake', zh:'沉默唤醒', en:'Re-engage'},{code:'bye', zh:'告别', en:'Break-up'}
+  ],
+  channel: [
+    {code:'email', zh:'邮件', en:'Email'},{code:'whatsapp', zh:'WhatsApp', en:'WhatsApp'},{code:'linkedin', zh:'LinkedIn', en:'LinkedIn'},
+    {code:'facebook', zh:'Facebook', en:'Facebook'},{code:'instagram', zh:'Instagram', en:'Instagram'},{code:'video', zh:'视频号私信', en:'WeChat Channels DM'}
+  ],
+  dlang: [ {code:'zh', zh:'中文', en:'Chinese'}, {code:'en', zh:'英文', en:'English'}, {code:'bi', zh:'中英双语', en:'Bilingual'} ],
+  dcat: [
+    {code:'product', zh:'产品资料', en:'Product'},{code:'cert', zh:'认证检测', en:'Certificates'},{code:'case', zh:'案例', en:'Cases'},
+    {code:'quote', zh:'报价商务', en:'Pricing'},{code:'contract', zh:'合同合规', en:'Legal'},{code:'marketing', zh:'营销素材', en:'Marketing'},
+    {code:'sales', zh:'销售工具', en:'Sales tools'},{code:'market', zh:'市场情报', en:'Market intel'}
+  ],
+  dstatus: [ {code:'draft', zh:'草稿', en:'Draft'}, {code:'review', zh:'审核中', en:'In review'}, {code:'published', zh:'已发布', en:'Published'}, {code:'archived', zh:'已归档', en:'Archived'} ],
+  dperm: [ {code:'internal', zh:'内部', en:'Internal'}, {code:'shareable', zh:'可分享', en:'Shareable'}, {code:'admin', zh:'仅管理员', en:'Admin only'}, {code:'public', zh:'对外公开', en:'Public'} ],
+  lostReason: [ {code:'price', zh:'价格过高', en:'Price'}, {code:'timing', zh:'项目延期', en:'Timing'}, {code:'competitor', zh:'竞品胜出', en:'Competitor'}, {code:'spec', zh:'参数不匹配', en:'Spec mismatch'}, {code:'noBudget', zh:'无预算', en:'No budget'}, {code:'noResponse', zh:'客户失联', en:'No response'}, {code:'other', zh:'其他', en:'Other'} ],
+  industry: [ {code:'facade', zh:'幕墙工程', en:'Facade contractor'}, {code:'design', zh:'建筑设计院', en:'Design institute'}, {code:'epc', zh:'EPC 总包', en:'EPC'}, {code:'developer', zh:'开发商 / 业主', en:'Developer'}, {code:'distributor', zh:'分销 / 代理', en:'Distributor'}, {code:'agri', zh:'农业设施', en:'Agri-tech'}, {code:'other', zh:'其他', en:'Other'} ],
+  role: [ {code:'owner', zh:'老板 / 总经理', en:'Owner / GM'}, {code:'tech', zh:'技术负责人', en:'Technical lead'}, {code:'buyer', zh:'采购', en:'Purchasing'}, {code:'pm', zh:'项目经理', en:'Project manager'}, {code:'other', zh:'其他', en:'Other'} ]
+};
+var SEQ_STEPS = [
+  {d:0, ch:'email', zh:'开发信：一句话价值主张 + 一个同场景案例 + 一个明确问题', en:'Intro email: one value prop + one relevant case + one clear question', tpl:'t-cold'},
+  {d:2, ch:'linkedin', zh:'LinkedIn 连接请求（不推销）', en:'LinkedIn connect request (no pitch)', tpl:'t-li'},
+  {d:4, ch:'email', zh:'分享同场景案例卡或技术资料', en:'Share a matching case card or technical datasheet', tpl:'t-follow'},
+  {d:7, ch:'whatsapp', zh:'WhatsApp / 电话简短跟进', en:'Short WhatsApp / phone check-in', tpl:'t-wa'},
+  {d:10, ch:'email', zh:'行业洞察 / 白皮书 / 政策解读', en:'Industry insight / whitepaper / policy note', tpl:'t-follow'},
+  {d:14, ch:'email', zh:'案例视频或样品政策', en:'Case video or sample policy', tpl:'t-follow'},
+  {d:21, ch:'email', zh:'告别信：留下资料，约定以后可联系', en:'Break-up: leave the door open', tpl:'t-bye'}
+];
+var RES_ITEMS = [
+  {k:'business', zh:'主营业务与市场', en:'Main business & markets'},
+  {k:'projects', zh:'近期在建 / 拟建项目', en:'Recent or planned projects'},
+  {k:'role', zh:'采购角色与决策链', en:'Buying role & decision chain'},
+  {k:'entry', zh:'最佳切入点', en:'Best angle of entry'},
+  {k:'first', zh:'首封邮件角度', en:'Angle for the first email'},
+  {k:'questions', zh:'建议提问清单', en:'Questions to ask'},
+  {k:'risks', zh:'风险提示', en:'Risks'},
+  {k:'people', zh:'关键人及联系方式', en:'Key people & contacts'},
+  {k:'timeline', zh:'项目时间表', en:'Project timeline'},
+  {k:'fit', zh:'与我方产品的匹配点', en:'Fit with our products'}
+];
+
+/* ---------------- seed data ---------------- */
+function seedData(){
+  var now = Date.now(), DAY = 86400000;
+  function ago(n){ return new Date(now - n*DAY).toISOString().slice(0,10); }
+  function iso(n){ return new Date(now - n*DAY).toISOString(); }
+  function fwd(n){ return new Date(now + n*DAY).toISOString().slice(0,10); }
+  var leads = [
+    {id:'l01', company:'NordFassade GmbH', contact:'Lukas Weber', title:'采购总监', email:'l.weber@nordfassade.de', phone:'+49 40 555 0182', whatsapp:'+49 170 555 0182', website:'www.nordfassade.de', country:'de', source:'expo', product:'cdte', status:'converted', behavior:34, tags:['幕墙','重点'], nextAction:'发送报价修订版', nextDate:fwd(1), note:'汉堡办公楼项目，对透光率 30% 型号感兴趣。', createdAt:ago(26)},
+    {id:'l02', company:'Studio Architetti Rossi', contact:'Giulia Rossi', title:'建筑师', email:'g.rossi@studiorossi.it', phone:'+39 02 555 0144', whatsapp:'', website:'studiorossi.it', country:'it', source:'linkedin', product:'pero', status:'working', behavior:26, tags:['设计院','采光顶'], nextAction:'LinkedIn 连接 + 私信', nextDate:ago(1), note:'米兰钙钛矿采光顶改造，偏好彩色可调。', createdAt:ago(12)},
+    {id:'l03', company:'Gulf BIPV Solutions', contact:'Ahmed Al-Rashid', title:'总经理', email:'ahmed@gulfbipv.sa', phone:'+966 11 555 0199', whatsapp:'+966 55 555 0199', website:'gulfbipv.sa', country:'sa', source:'expo', product:'flex', status:'converted', behavior:22, tags:['车棚','重点'], nextAction:'发送柔性组件规格书', nextDate:fwd(2), note:'利雅得园区车棚项目，首批 3,000 m²。', createdAt:ago(9)},
+    {id:'l04', company:'深圳幕墙装饰集团', contact:'陈志远', title:'技术总监', email:'chenzy@szcurtain.cn', phone:'138 0000 1234', whatsapp:'', website:'szcurtain.cn', country:'cn', source:'website', product:'cdte', status:'converted', behavior:30, tags:['幕墙','国内'], nextAction:'寄送 30% 透光样品', nextDate:fwd(2), note:'南山园区采光顶，已确认透光率与尺寸。', createdAt:ago(18)},
+    {id:'l05', company:'VietSolar Distribution', contact:'Nguyen Minh', title:'采购经理', email:'minh@vietsolar.vn', phone:'+84 28 555 0121', whatsapp:'+84 90 555 0121', website:'vietsolar.vn', country:'vn', source:'whatsapp', product:'flex', status:'working', behavior:24, tags:['分销'], nextAction:'样品签收确认', nextDate:fwd(4), note:'WhatsApp 询价，柔性组件样品已寄出。', createdAt:ago(7)},
+    {id:'l06', company:'GreenRoof Agri Tech', contact:'Marco Bianchi', title:'项目经理', email:'m.bianchi@greenroof.it', phone:'+39 051 555 0177', whatsapp:'', website:'greenroof.it', country:'it', source:'instagram', product:'pero', status:'working', behavior:16, tags:['农业大棚'], nextAction:'发送选型表', nextDate:fwd(6), note:'Instagram 私信咨询农业大棚用半透明组件。', createdAt:ago(6)},
+    {id:'l07', company:'Helios Energy GmbH', contact:'Stefan Klein', title:'工程师', email:'s.klein@helios-energy.de', phone:'+49 30 555 0110', whatsapp:'', website:'helios-energy.de', country:'de', source:'facebook', product:'cdte', status:'working', behavior:12, tags:['试点'], nextAction:'序列 D10 洞察邮件', nextDate:fwd(7), note:'Facebook 主页留资，柏林幕墙试点项目。', createdAt:ago(14)},
+    {id:'l08', company:'华东建筑设计院', contact:'林工', title:'建筑设计师', email:'', phone:'139 0000 5678', whatsapp:'', website:'', country:'cn', source:'wechat_video', product:'pero', status:'new', behavior:14, tags:['设计院','国内'], nextAction:'补全邮箱与项目信息', nextDate:fwd(5), note:'视频号私信咨询，项目在方案阶段。', createdAt:ago(3)},
+    {id:'l09', company:'Bauwerk Fassaden AG', contact:'Nina Hoffmann', title:'项目经理', email:'n.hoffmann@bauwerk-fassaden.ch', phone:'+41 44 555 0163', whatsapp:'+41 79 555 0163', website:'bauwerk-fassaden.ch', country:'other', source:'linkedin', product:'cdte', status:'new', behavior:8, tags:['幕墙'], nextAction:'发送公司介绍', nextDate:fwd(3), note:'瑞士幕墙公司，关注防火认证。', createdAt:ago(2)},
+    {id:'l10', company:'Sunrise Properties LLC', contact:'Omar Haddad', title:'开发总监', email:'omar@sunriseprops.ae', phone:'+971 4 555 0128', whatsapp:'+971 50 555 0128', website:'sunriseprops.ae', country:'ae', source:'whatsapp', product:'cdte', status:'new', behavior:18, tags:['开发商','中东'], nextAction:'预约线上演示', nextDate:fwd(2), note:'迪拜住宅立面 BIPV 试点，WhatsApp 主动联系。', createdAt:ago(1)},
+    {id:'l11', company:'Atelier Lumière SARL', contact:'Claire Dubois', title:'合伙人', email:'c.dubois@atelier-lumiere.fr', phone:'+33 1 55 55 0146', whatsapp:'', website:'atelier-lumiere.fr', country:'fr', source:'instagram', product:'pero', status:'new', behavior:10, tags:['建筑事务所'], nextAction:'发送彩色组件案例', nextDate:fwd(4), note:'巴黎立面改造，Instagram 私信咨询彩色组件。', createdAt:ago(4)},
+    {id:'l12', company:'泰盛新能源', contact:'王总', title:'总经理', email:'wang@taisheng-solar.cn', phone:'137 0000 8899', whatsapp:'', website:'', country:'cn', source:'mp', product:'flex', status:'new', behavior:12, tags:['国内','分销'], nextAction:'电话确认年度采购计划', nextDate:fwd(3), note:'公众号留资，想做区域代理。', createdAt:ago(5)},
+    {id:'l13', company:'Solaris Impianti Srl', contact:'Paolo Ferri', title:'采购', email:'p.ferri@solarisimpianti.it', phone:'+39 06 555 0152', whatsapp:'+39 33 555 0152', website:'solarisimpianti.it', country:'it', source:'referral', product:'cdte', status:'working', behavior:20, tags:['EPC'], nextAction:'报价跟进', nextDate:fwd(1), note:'老客户 GreenRoof 转介绍。', createdAt:ago(16)},
+    {id:'l14', company:'NovaTech Solar', contact:'Emily Carter', title:'Marketing', email:'emily@novatech-solar.com', phone:'', whatsapp:'', website:'novatech-solar.com', country:'us', source:'email', product:'pero', status:'pool', behavior:2, tags:['学生 / 无关'], nextAction:'', nextDate:'', note:'邮件咨询但无明确项目，暂放公海。', createdAt:ago(20)}
+  ];
+  var customers = [
+    {id:'c01', name:'NordFassade GmbH', industry:'facade', country:'de', website:'www.nordfassade.de', size:'51–200 人', lang:'德语 / 英语', source:'expo', leadId:'l01', notes:'汉堡幕墙承包商，主做办公楼立面改造。', createdAt:ago(24), research:{business:'德国北部幕墙承包商，办公楼与公共建筑立面改造。', projects:'汉堡办公楼幕墙改造（预计明年 Q2 开工）。', role:'采购总监 Lukas Weber 主导，技术负责人复核。', entry:'同规模办公楼案例 + 30% 透光率样品。', first:'以汉堡本地案例切入，附年发电量测算。', questions:'立面面积？并网方式？防火等级要求？', risks:'认证需符合德国防火与建筑规范。', people:'Lukas Weber · 采购总监', timeline:'Q1 定标，Q2 开工', fit:'碲化镉幕墙组件'}},
+    {id:'c02', name:'Studio Architetti Rossi', industry:'design', country:'it', website:'studiorossi.it', size:'11–50 人', lang:'意大利语 / 英语', source:'linkedin', leadId:'l02', notes:'米兰建筑事务所，关注彩色可调透光。', createdAt:ago(11), research:{}},
+    {id:'c03', name:'Gulf BIPV Solutions', industry:'epc', country:'sa', website:'gulfbipv.sa', size:'51–200 人', lang:'英语 / 阿拉伯语', source:'expo', leadId:'l03', notes:'利雅得 BIPV 集成商，园区车棚项目。', createdAt:ago(8), research:{}},
+    {id:'c04', name:'深圳幕墙装饰集团', industry:'facade', country:'cn', website:'szcurtain.cn', size:'201–500 人', lang:'中文', source:'website', leadId:'l04', notes:'深圳幕墙工程公司，南山园区采光顶。', createdAt:ago(17), research:{}}
+  ];
+  var contacts = [
+    {id:'k01', customerId:'c01', name:'Lukas Weber', title:'采购总监', role:'buyer', email:'l.weber@nordfassade.de', phone:'+49 40 555 0182', whatsapp:'+49 170 555 0182'},
+    {id:'k02', customerId:'c01', name:'Anna Schmidt', title:'技术经理', role:'tech', email:'a.schmidt@nordfassade.de', phone:'+49 40 555 0183', whatsapp:''},
+    {id:'k03', customerId:'c02', name:'Giulia Rossi', title:'建筑师', role:'owner', email:'g.rossi@studiorossi.it', phone:'+39 02 555 0144', whatsapp:''},
+    {id:'k04', customerId:'c03', name:'Ahmed Al-Rashid', title:'总经理', role:'owner', email:'ahmed@gulfbipv.sa', phone:'+966 11 555 0199', whatsapp:'+966 55 555 0199'},
+    {id:'k05', customerId:'c04', name:'陈志远', title:'技术总监', role:'tech', email:'chenzy@szcurtain.cn', phone:'138 0000 1234', whatsapp:''}
+  ];
+  var records = [
+    {id:'r01', customerId:'c01', type:'meeting', content:'展会面谈：对 30% 透光率碲化镉幕墙感兴趣，索要汉堡同规模案例与报价。', at:iso(24)},
+    {id:'r02', customerId:'c01', type:'email', content:'发送公司介绍 + 德国办公楼案例卡。', at:iso(22)},
+    {id:'r03', customerId:'c01', type:'email', content:'发送正式报价（USD 68,000 / 1,200 m²），对方已读。', at:iso(5)},
+    {id:'r04', customerId:'c01', type:'whatsapp', content:'与 Anna Schmidt 确认样品测试排期，对方希望下周收到 2 块 30% 透光率样品。', at:iso(2)},
+    {id:'r05', customerId:'c02', type:'linkedin', content:'LinkedIn 关注并私信，对方回复询问彩色组件透光率范围。', at:iso(3)},
+    {id:'r06', customerId:'c03', type:'meeting', content:'展会面谈，确认车棚项目首批 3,000 m²，需柔性组件。', at:iso(9)},
+    {id:'r07', customerId:'c04', type:'email', content:'官网询盘回复，附选型表；对方确认透光率 30% 与尺寸。', at:iso(15)},
+    {id:'r08', customerId:'c04', type:'phone', content:'电话沟通：下周一寄送 2 块样品。', at:iso(4)}
+  ];
+  var deals = [
+    {id:'d01', customerId:'c01', title:'汉堡办公楼碲化镉幕墙', stage:'quote', amount:68000, currency:'USD', winRate:60, expectedDate:fwd(20), product:'cdte', nextStep:'发送报价修订版', lostReason:'', createdAt:ago(20)},
+    {id:'d02', customerId:'c02', title:'米兰钙钛矿采光顶', stage:'proposal', amount:42000, currency:'EUR', winRate:45, expectedDate:fwd(35), product:'pero', nextStep:'寄送彩色样品', lostReason:'', createdAt:ago(8)},
+    {id:'d03', customerId:'c04', title:'南山园区采光顶', stage:'negotiate', amount:380000, currency:'CNY', winRate:75, expectedDate:fwd(12), product:'cdte', nextStep:'确认合同条款', lostReason:'', createdAt:ago(14)},
+    {id:'d04', customerId:'c03', title:'利雅得园区车棚', stage:'qualify', amount:56000, currency:'USD', winRate:25, expectedDate:fwd(45), product:'flex', nextStep:'发送规格书', lostReason:'', createdAt:ago(6)},
+    {id:'d05', customerId:'c01', title:'汉堡二期立面样板', stage:'contact', amount:18000, currency:'USD', winRate:10, expectedDate:fwd(60), product:'pero', nextStep:'确认样板墙尺寸', lostReason:'', createdAt:ago(3)},
+    {id:'d06', customerId:'c04', title:'佛山展厅立面改造', stage:'lost', amount:150000, currency:'CNY', winRate:0, expectedDate:ago(5), product:'pero', nextStep:'', lostReason:'price', createdAt:ago(30)}
+  ];
+  var tasks = [
+    {id:'t01', title:'发送 NordFassade 报价修订版（含样品运费）', customerId:'c01', dealId:'d01', due:ago(1), done:false},
+    {id:'t02', title:'为 Gulf BIPV 准备柔性组件规格书', customerId:'c03', dealId:'d04', due:ago(2), done:false},
+    {id:'t03', title:'LinkedIn 连接 Giulia Rossi 并发送简短私信', customerId:'c02', dealId:'d02', due:new Date().toISOString().slice(0,10), done:false},
+    {id:'t04', title:'确认南山园区合同条款与交期', customerId:'c04', dealId:'d03', due:fwd(1), done:false},
+    {id:'t05', title:'寄送 30% 透光样品（深圳幕墙）', customerId:'c04', dealId:'d03', due:fwd(2), done:false},
+    {id:'t06', title:'电话确认泰盛新能源年度采购计划', customerId:'', dealId:'', due:fwd(3), done:false},
+    {id:'t07', title:'整理德国办公楼案例卡', customerId:'c01', dealId:'', due:ago(6), done:true}
+  ];
+  var templates = [
+    {id:'t-cold', name:'Cold Intro · Facade', scenario:'cold', channel:'email', lang:'en', uses:12,
+     subject:'BIPV glass for {{company}}’s next curtain wall',
+     body:'Hi {{contact}},\n\nI’m {{me}}. We manufacture BIPV power-generating glass (CdTe and perovskite) for curtain walls, skylights and canopies.\n\nTeams like {{company}} usually ask two questions: how much power the facade can generate, and whether it still meets fire and safety requirements. Our 30% transparency CdTe panels answer both — and we can share a reference project of similar size.\n\nWould a 10-minute call next week be useful to see whether this fits {{company}}’s pipeline?\n\nBest regards,\n{{me}}'},
+    {id:'t-follow', name:'Post-Show Follow-up', scenario:'postshow', channel:'email', lang:'en', uses:8,
+     subject:'Following up from the show — {{company}}',
+     body:'Hi {{contact}},\n\nGood to meet you at the exhibition. As promised, I’m sharing a reference case for a project similar to yours (attached).\n\nOne question so I can be specific: is the {{product}} scope still planned for this year?\n\nBest regards,\n{{me}}'},
+    {id:'t-quote', name:'Quote Follow-up', scenario:'quote', channel:'email', lang:'en', uses:5,
+     subject:'Any questions on the quotation for {{company}}?',
+     body:'Hi {{contact}},\n\nJust checking whether you had a chance to review the quotation we sent for the {{product}} scope.\n\nIf it helps, I can walk you through the price breakdown and delivery schedule in 10 minutes.\n\nBest regards,\n{{me}}'},
+    {id:'t-bye', name:'Break-up · 唤醒', scenario:'bye', channel:'email', lang:'en', uses:4,
+     subject:'Should I close the file on {{company}}?',
+     body:'Hi {{contact}},\n\nI haven’t heard back, so I’ll assume the timing isn’t right for {{company}} and stop following up.\n\nIf the {{product}} project comes back on your radar, just reply to this email — I’ll be glad to help.\n\nBest regards,\n{{me}}'},
+    {id:'t-wa', name:'WhatsApp Check-in', scenario:'postshow', channel:'whatsapp', lang:'en', uses:9,
+     subject:'',
+     body:'Hi {{contact}}, this is {{me}} — good to meet you at the exhibition. I’ve sent the case study to your email. Quick question: is the {{product}} project still planned for this year?'},
+    {id:'t-li', name:'LinkedIn Connect', scenario:'cold', channel:'linkedin', lang:'en', uses:11,
+     subject:'',
+     body:'Hi {{contact}}, I work with facade teams on BIPV power-generating glass. I came across {{company}}’s recent projects and would like to connect.'},
+    {id:'t-ig', name:'Instagram DM · 案例咨询', scenario:'inquiry', channel:'instagram', lang:'en', uses:3,
+     subject:'',
+     body:'Hi {{contact}}, thanks for your interest in our BIPV glass. Which project type are you exploring — curtain wall, skylight or canopy? I can send the matching case study.'},
+    {id:'t-vx', name:'视频号私信 · 国内询盘', scenario:'inquiry', channel:'video', lang:'zh', uses:2,
+     subject:'',
+     body:'您好 {{contact}}，感谢关注我们的发电玻璃案例。方便说下项目类型（幕墙 / 采光顶 / 车棚）和所在城市吗？我发您对应的选型资料。'},
+    {id:'t-inq-zh', name:'询盘回复 · 中文', scenario:'inquiry', channel:'email', lang:'zh', uses:3,
+     subject:'关于 {{company}} 发电玻璃询盘的回复',
+     body:'您好 {{contact}}，\n\n感谢您的咨询。针对 {{product}}，我们整理了同场景案例与选型表，方便您快速评估。\n\n想确认一个关键信息：项目目前处于哪个阶段（方案 / 招标 / 施工）？\n\n顺祝商祺\n{{me}}'}
+  ];
+  var docs = [
+    {id:'doc01', name:'碲化镉发电玻璃产品规格书（Datasheet）', cat:'product', lang:'bi', ver:'v3.2', status:'published', perm:'shareable', reviewDate:fwd(60), note:'对外唯一参数口径，AI 引用以此为准', file:null, code:'B01'},
+    {id:'doc02', name:'钙钛矿发电玻璃产品规格书', cat:'product', lang:'bi', ver:'v1.4', status:'published', perm:'shareable', reviewDate:fwd(45), note:'效率、色彩与透光可调范围、适用场景', file:null, code:'B02'},
+    {id:'doc03', name:'柔性钙钛矿组件规格书', cat:'product', lang:'bi', ver:'v1.1', status:'draft', perm:'internal', reviewDate:fwd(30), note:'重量、弯曲半径、安装方式', file:null, code:'B03'},
+    {id:'doc04', name:'公司介绍（一页版 + 完整版）', cat:'marketing', lang:'bi', ver:'v2.0', status:'published', perm:'shareable', reviewDate:fwd(90), note:'首封邮件与展会使用', file:null, code:'A01'},
+    {id:'doc05', name:'项目案例集（总册）', cat:'case', lang:'bi', ver:'v4.0', status:'published', perm:'shareable', reviewDate:fwd(75), note:'8–12 个标杆项目，对外发送主力文件', file:null, code:'D01'},
+    {id:'doc06', name:'认证证书包（CE / IEC / TÜV 等）', cat:'cert', lang:'bi', ver:'v2.3', status:'published', perm:'shareable', reviewDate:fwd(20), note:'标注证书编号与有效期，避免引用过期证书', file:null, code:'C01'},
+    {id:'doc07', name:'对外报价单模板', cat:'quote', lang:'bi', ver:'v1.6', status:'published', perm:'internal', reviewDate:fwd(120), note:'币种、贸易条款、有效期、付款方式', file:null, code:'E02'},
+    {id:'doc08', name:'冷开发邮件模板库（12 场景）', cat:'sales', lang:'bi', ver:'v1.2', status:'published', perm:'internal', reviewDate:fwd(100), note:'按角色 × 场景，含主题行', file:null, code:'H04'},
+    {id:'doc09', name:'异议处理话术', cat:'sales', lang:'bi', ver:'v1.0', status:'review', perm:'internal', reviewDate:fwd(50), note:'价格 / 认证 / 效率 / 交期 / 竞品', file:null, code:'H06'},
+    {id:'doc10', name:'理想客户画像（ICP）与分级标准', cat:'market', lang:'bi', ver:'v1.0', status:'published', perm:'internal', reviewDate:fwd(110), note:'评分与背调的判断依据', file:null, code:'H01'},
+    {id:'doc11', name:'数据字典（来源 / 阶段 / 行业 / 标签 / 国家）', cat:'sales', lang:'bi', ver:'v1.1', status:'published', perm:'internal', reviewDate:fwd(150), note:'来源默认 12 项，含视频号 / WhatsApp / Facebook / Instagram', file:null, code:'J01'},
+    {id:'doc12', name:'数据与隐私合规包', cat:'contract', lang:'bi', ver:'v1.0', status:'draft', perm:'internal', reviewDate:fwd(60), note:'隐私声明、退订机制、线索合法来源说明', file:null, code:'F05'}
+  ];
+  return {
+    v:1, lang:'zh', entered:false,
+    user:{name:'Shelley', title:'Overseas Sales · Admin', role:'admin', company:'', signature:'Shelley · Overseas Sales'},
+    settings:{hot:70, warm:40},
+    dicts: JSON.parse(JSON.stringify(DICT_INIT)),
+    leads:leads, customers:customers, contacts:contacts, records:records, deals:deals, tasks:tasks, templates:templates, docs:docs
+  };
+}
+/* ---------------- state ---------------- */
+var LS = 'bipv_wb_local_v1';
+var S = null, UI = { q:'', lf:{}, selTpl:null, selCust:'', aiOut:'' };
+
+function load(){
+  try {
+    var raw = localStorage.getItem(LS);
+    if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) return o; }
+  } catch(e){}
+  var d = seedData(); try { localStorage.setItem(LS, JSON.stringify(d)); } catch(e){}
+  return d;
+}
+function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){ toast('存储空间不足，请导出备份后清理数据', true); } }
+function uid(){ return 'x' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3); }
+function esc(s){ return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function dstr(d){ d = d || new Date(); var m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
+function addDays(n){ var d = new Date(); d.setDate(d.getDate() + n); return dstr(d); }
+function fmtDate(s){ if (!s) return '—'; return String(s).slice(0, 10); }
+function fmtDT(iso){ if (!iso) return '—'; var d = new Date(iso); if (isNaN(d)) return String(iso).slice(0, 16); return dstr(d) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+function money(n, cur){ var x = Number(n) || 0; return (cur === 'CNY' ? '¥' : cur === 'EUR' ? '€' : cur === 'USD' ? '$' : (cur || '') + ' ') + x.toLocaleString('en-US', {maximumFractionDigits: 0}); }
+function daysBetween(a, b){ var x = new Date(a + 'T00:00:00'), y = new Date((b || dstr()) + 'T00:00:00'); return Math.round((x - y) / 86400000); }
+function byId(list, id){ for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+function optDict(list, sel, empty){ var h = empty ? '<option value="">' + esc(empty) + '</option>' : ''; for (var i = 0; i < list.length; i++){ var o = list[i]; h += '<option value="' + esc(o.code) + '"' + (o.code === sel ? ' selected' : '') + '>' + esc(dn(o)) + '</option>'; } return h; }
+function toast(msg, err){ var el = document.getElementById('toast'); el.textContent = msg; el.className = 'toast on' + (err ? ' err' : ''); clearTimeout(toast._t); toast._t = setTimeout(function(){ el.className = 'toast'; }, 2200); }
+function copyText(txt){
+  function fallback(){ var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta); }
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(fallback); } else fallback();
+  toast(t('t.copied'));
+}
+
+/* ---------------- scoring ---------------- */
+var SRC_W = {expo:20, website:20, referral:20, whatsapp:16, wechat_video:15, mp:15, partner:15, email:14, linkedin:13, facebook:11, instagram:11, other:8};
+function leadScore(l){
+  var d = S.dicts, p = 0, parts = [];
+  var sw = SRC_W[l.source]; if (sw === undefined) sw = 8; p += sw; parts.push([t('f.source'), sw, 20]);
+  var c = null; for (var i = 0; i < d.country.length; i++) if (d.country[i].code === l.country) c = d.country[i];
+  var cw = c ? (c.w >= 20 ? 20 : c.w >= 14 ? 14 : 8) : 8; p += cw; parts.push([t('f.country'), cw, 20]);
+  var pw = l.product ? 15 : 0; p += pw; parts.push([t('f.product'), pw, 15]);
+  var cm = 0; if (l.email) cm += 6; if (l.phone || l.whatsapp) cm += 5; if (l.website) cm += 4; p += cm; parts.push(['Contact', cm, 15]);
+  var rw = /总|老板|CEO|GM|Owner|Founder|Partner|合伙人|总监|Director|经理|Manager|采购|Purchas|技术|Engineer|Architect|设计/i.test(l.title || '') ? 10 : 5; p += rw; parts.push([t('f.title'), rw, 10]);
+  var beh = Math.max(0, Math.min(40, Number(l.behavior) || 0));
+  var total = Math.max(0, Math.min(80, p)) + beh;
+  var temp = total >= S.settings.hot ? 'hot' : total >= S.settings.warm ? 'warm' : 'cold';
+  return {total: total, portrait: Math.min(80, p), behavior: beh, temp: temp, parts: parts};
+}
+function tempTag(temp){ return '<span class="sc ' + temp + '">' + t('l.' + temp) + '</span>'; }
+function scoreTag(total, temp){ return '<span class="sc ' + temp + '">' + total + '</span>'; }
+function srcTag(code){ var d = S.dicts.source; for (var i = 0; i < d.length; i++) if (d[i].code === code) return '<span class="tag ' + (d[i].tag || 'gray') + '">' + esc(dn(d[i])) + '</span>'; return '<span class="tag gray">' + esc(code || '—') + '</span>'; }
+function statusTag(code){ var cls = {new:'gold', working:'blue', converted:'green', pool:'gray', archived:'gray'}[code] || 'gray'; return '<span class="tag ' + cls + '">' + esc(dname(S.dicts.status, code)) + '</span>'; }
+function prodName(code){ return dname(S.dicts.product, code); }
+function custName(id){ var c = byId(S.customers, id); return c ? c.name : '—'; }
+function primaryContact(cid){ for (var i = 0; i < S.contacts.length; i++) if (S.contacts[i].customerId === cid) return S.contacts[i]; return null; }
+
+/* ---------------- modal / drawer ---------------- */
+function openModal(title, body, foot, wide){
+  document.getElementById('modalBox').className = 'modal' + (wide ? ' wide' : '');
+  document.getElementById('modalBox').innerHTML = '<div class="mhead"><b>' + esc(title) + '</b><span class="btn sm gh" onclick="WB.closeModal()">' + ic('x') + '</span></div><div class="mbody">' + body + '</div>' + (foot ? '<div class="mfoot">' + foot + '</div>' : '');
+  document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal(){ document.getElementById('modal').classList.add('hidden'); document.getElementById('modalBox').innerHTML = ''; }
+function openDrawer(html){ document.getElementById('drawerBox').innerHTML = html; document.getElementById('drawerMask').classList.remove('hidden'); }
+function closeDrawer(){ document.getElementById('drawerMask').classList.add('hidden'); }
+
+/* ---------------- router ---------------- */
+var ROUTES = {
+  dashboard:{nav:'dashboard', t:'nav.dashboard', s:'Dashboard', action:null},
+  leads:{nav:'leads', t:'nav.leads', s:'Leads', action:'addLead'},
+  customers:{nav:'customers', t:'nav.customers', s:'Customers', action:'newCustomer'},
+  pipeline:{nav:'pipeline', t:'nav.pipeline', s:'Pipeline', action:'addDeal'},
+  outreach:{nav:'outreach', t:'nav.outreach', s:'Outreach', action:null},
+  docs:{nav:'docs', t:'nav.docs', s:'Docs Hub', action:'addDoc'},
+  analytics:{nav:'analytics', t:'nav.analytics', s:'Analytics', action:null},
+  settings:{nav:'settings', t:'nav.settings', s:'Settings', action:null}
+};
+function parseHash(){
+  var h = (location.hash || '#/dashboard').replace(/^#\/?/, '');
+  var seg = h.split('/');
+  var name = seg[0] || 'dashboard';
+  if (!ROUTES[name] && name !== 'customer') name = 'dashboard';
+  return {name: name, id: seg[1] || ''};
+}
+function go(h){ if (location.hash === '#' + h) renderAll(); else location.hash = h; if (window.innerWidth <= 860) document.getElementById('sb').classList.remove('open'); }
+function navBadge(k){
+  if (k === 'leads') { var n = S.leads.filter(function(l){ return l.status === 'new' || l.status === 'working'; }).length; return n || ''; }
+  if (k === 'dashboard') { var m = S.tasks.filter(function(x){ return !x.done && x.due && x.due <= dstr(); }).length; return m || ''; }
+  return '';
+}
+
+/* ---------------- shell ---------------- */
+var NAV = [
+  {g:'nav.g_overview'}, {k:'dashboard', i:'grid', l:'nav.dashboard'},
+  {g:'nav.g_acquire'}, {k:'leads', i:'users', l:'nav.leads'}, {k:'outreach', i:'send', l:'nav.outreach'},
+  {g:'nav.g_convert'}, {k:'customers', i:'build', l:'nav.customers'}, {k:'pipeline', i:'deal', l:'nav.pipeline'},
+  {g:'nav.g_assets'}, {k:'docs', i:'doc', l:'nav.docs'}, {k:'analytics', i:'chart', l:'nav.analytics'}
+];
+function renderSidebar(active){
+  var h = '<div class="sb-logo"><div class="sb-mk"><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="1.5" width="7.4" height="7.4" rx="1.2" stroke="#fff" stroke-width="1.4"/><rect x="11.1" y="1.5" width="7.4" height="7.4" rx="1.2" stroke="#fff" stroke-width="1.4" opacity=".55"/><rect x="1.5" y="11.1" width="7.4" height="7.4" rx="1.2" stroke="#fff" stroke-width="1.4" opacity=".55"/><circle cx="14.8" cy="14.8" r="3.4" fill="#fff"/></svg></div><div><b>' + esc(t('appName')) + '</b><span>' + esc(t('appSub')) + '</span></div></div>';
+  for (var i = 0; i < NAV.length; i++){
+    var n = NAV[i];
+    if (n.g) { h += '<div class="sb-g">' + esc(t(n.g)) + '</div>'; continue; }
+    var b = navBadge(n.k);
+    h += '<div class="sb-i' + (n.k === active ? ' on' : '') + '" onclick="WB.go(\'/' + n.k + '\')">' + ic(n.i) + '<span>' + esc(t(n.l)) + '</span>' + (b !== '' ? '<span class="n">' + b + '</span>' : '') + '</div>';
+  }
+  h += '<div class="sb-sp"></div>';
+  h += '<div class="sb-ai" onclick="WB.openAI()">' + ic('spark') + '<span>' + esc(t('nav.ai')) + '</span></div>';
+  h += '<div class="sb-i' + (active === 'settings' ? ' on' : '') + '" onclick="WB.go(\'/settings\')">' + ic('set') + '<span>' + esc(t('nav.settings')) + '</span></div>';
+  var initials = (S.user.name || 'S').trim().slice(0, 1).toUpperCase();
+  h += '<div class="sb-user"><span class="av">' + esc(initials) + '</span><div class="grow"><b>' + esc(S.user.name || '—') + '</b><span>' + esc(t('role.' + (S.user.role || 'admin'))) + ' · ' + esc(S.user.title || '') + '</span></div><span class="btn sm gh" title="' + esc(t('nav.logout')) + '" onclick="WB.logout()" style="color:#9DB0CC">' + ic('out') + '</span></div>';
+  document.getElementById('sb').innerHTML = h;
+}
+function renderTopbar(r, meta){
+  var act = r.name === 'customer' ? 'addDealForCust' : (meta.action || '');
+  var actLabel = {addLead:'top.addLead', newCustomer:'c.new', addDeal:'top.addDeal', addDoc:'top.addDoc', addDealForCust:'p.new'}[act];
+  var h = '<button class="burger" onclick="document.getElementById(\'sb\').classList.toggle(\'open\')">' + ic('menu') + '</button>';
+  h += '<div class="tt"><b>' + esc(t(meta.t)) + '</b><span>' + esc(meta.s) + '</span></div>';
+  h += '<div class="sr">' + ic('search') + '<input id="gq" placeholder="' + esc(t('top.search')) + '" autocomplete="off" oninput="WB.gSearch(this.value)" onfocus="WB.gSearch(this.value)"><div id="gres" class="gres hidden"></div></div>';
+  h += '<div class="sp"></div>';
+  h += '<span class="btn hide-sm" onclick="WB.openAI()">' + ic('spark') + t('top.ai') + '</span>';
+  if (act) h += '<span class="btn pri" onclick="WB.topAction(\'' + act + '\')">' + ic('plus') + '<span class="hide-sm">' + esc(t(actLabel)) + '</span></span>';
+  h += '<div class="lang"><b class="' + (lang === 'zh' ? 'on' : '') + '" onclick="WB.setLang(\'zh\')">中</b><i class="' + (lang === 'en' ? 'on' : '') + '" onclick="WB.setLang(\'en\')">EN</i></div>';
+  h += '<span class="av" style="cursor:pointer" onclick="WB.go(\'/settings\')">' + esc((S.user.name || 'S').slice(0, 1).toUpperCase()) + '</span>';
+  document.getElementById('top').innerHTML = h;
+}
+var afterRender = null;
+function renderAll(){
+  if (!S.entered) { document.getElementById('app').classList.add('hidden'); document.getElementById('gate').classList.remove('hidden'); renderGate(); return; }
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  var r = parseHash();
+  var meta, view;
+  if (r.name === 'customer') { meta = {nav:'customers', t:'c.title', s:'Customer 360', action:null}; view = viewCustomer(r.id); }
+  else { meta = ROUTES[r.name]; view = VIEWS[r.name](); }
+  renderSidebar(meta.nav); renderTopbar(r, meta);
+  var v = document.getElementById('view');
+  v.innerHTML = view; v.scrollTop = 0;
+  afterRender = null;
+  if (r.name === 'customer') afterRender = afterCustomer;
+  if (r.name === 'outreach') afterRender = afterOutreach;
+  if (afterRender) afterRender();
+}
+function renderGate(){
+  var h = '<div class="gate-card"><div class="gate-logo"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="1.5" width="7.4" height="7.4" rx="1.2" stroke="#fff" stroke-width="1.4"/><rect x="11.1" y="1.5" width="7.4" height="7.4" rx="1.2" stroke="#fff" stroke-width="1.4" opacity=".55"/><rect x="1.5" y="11.1" width="7.4" height="7.4" rx="1.2" stroke="#fff" stroke-width="1.4" opacity=".55"/><circle cx="14.8" cy="14.8" r="3.4" fill="#fff"/></svg></div>';
+  h += '<h1>' + esc(t('gate.title')) + '</h1><p>' + esc(t('gate.sub')) + '</p>';
+  h += '<div class="fld"><label>' + esc(t('gate.name')) + '</label><input class="inp" id="gName" value="' + esc(S.user.name || '') + '" placeholder="Shelley"></div>';
+  h += '<div class="fld"><label>' + esc(t('gate.role')) + '</label><select class="sel" id="gRole">' + ['admin','assistant','viewer'].map(function(x){ return '<option value="' + x + '"' + (S.user.role === x ? ' selected' : '') + '>' + esc(t('role.' + x)) + '</option>'; }).join('') + '</select></div>';
+  h += '<button class="btn pri" style="width:100%;height:38px;justify-content:center;margin-top:6px" onclick="WB.enter()">' + esc(t('gate.enter')) + '</button>';
+  h += '<p class="small" style="margin:12px 0 0;text-align:center">' + esc(t('gate.note')) + '</p></div>';
+  document.getElementById('gate').innerHTML = h;
+}
+/* ---------------- shared helpers ---------------- */
+function countBy(list, key){ var m = {}; for (var i = 0; i < list.length; i++){ var k = list[i][key] || ''; m[k] = (m[k] || 0) + 1; } return m; }
+function toUSD(amount, cur){ var r = cur === 'EUR' ? 1.08 : cur === 'CNY' ? 0.14 : cur === 'USD' ? 1 : 1; return (Number(amount) || 0) * r; }
+function openDeals(){ return S.deals.filter(function(d){ return d.stage !== 'won' && d.stage !== 'lost'; }); }
+function activeTasks(){ return S.tasks.filter(function(x){ return !x.done; }).sort(function(a, b){ return (a.due || '9999') < (b.due || '9999') ? -1 : 1; }); }
+function dueTag(due){ if (!due) return '<span class="tag gray">—</span>'; var n = daysBetween(due); if (n < 0) return '<span class="tag red">' + esc(t('l.overdue')) + ' ' + (-n) + 'd</span>'; if (n === 0) return '<span class="tag gold">' + (lang === 'en' ? 'Today' : '今天') + '</span>'; return '<span class="tag">' + fmtDate(due).slice(5) + '</span>'; }
+function bars(obj, total, colorMap){
+  var keys = Object.keys(obj).sort(function(a, b){ return obj[b] - obj[a]; });
+  if (!keys.length) return '<div class="empty">' + esc(t('d.noData')) + '</div>';
+  var max = obj[keys[0]] || 1, h = '';
+  keys.slice(0, 9).forEach(function(k){
+    var nm = k, col = colorMap && colorMap[k];
+    if (k.indexOf(':') === 0) { nm = k.slice(1); }
+    else { var d = S.dicts.source.concat(S.dicts.country); for (var i = 0; i < d.length; i++) if (d[i].code === k) { nm = dn(d[i]); col = col || ({expo:'#1D5FD6',linkedin:'#2B6BE4',facebook:'#1877F2',instagram:'#C13584',wechat_video:'#E8962E',whatsapp:'#25D366',website:'#0E9F9A',email:'#7C5CFC',mp:'#12A150',referral:'#12A150',partner:'#0E9F9A',other:'#9DB9F2'})[k]; } }
+    h += '<div class="src-row"><span class="nm">' + esc(nm) + '</span><div class="bar"><i style="width:' + Math.max(4, Math.round(obj[k] / max * 100)) + '%;background:' + (col || '#1D5FD6') + '"></i></div><span class="vv">' + obj[k] + '</span></div>';
+  });
+  return h;
+}
+
+/* ---------------- view: dashboard ---------------- */
+var VIEWS = {};
+VIEWS.dashboard = function(){
+  var today = dstr(), month = today.slice(0, 7);
+  var mLeads = S.leads.filter(function(l){ return (l.createdAt || '').slice(0, 7) === month; });
+  var srcBase = mLeads.length ? mLeads : S.leads;
+  var srcCount = countBy(srcBase, 'source');
+  var tasks = activeTasks(), overdue = tasks.filter(function(x){ return x.due && x.due < today; });
+  var od = openDeals();
+  var pipe = 0, wpipe = 0, won = 0;
+  S.deals.forEach(function(d){ if (d.stage === 'won') won += toUSD(d.amount, d.currency); });
+  od.forEach(function(d){ var w = Number(d.winRate) || 0; pipe += toUSD(d.amount, d.currency); wpipe += toUSD(d.amount, d.currency) * w / 100; });
+  var mCount = countBy(mLeads, 'country'), stageCount = countBy(S.deals, 'stage');
+  var h = '<div class="grid g4" style="margin-bottom:12px">';
+  h += '<div class="kpi"><div class="lab">' + esc(t('d.kpi1')) + '</div><div class="val">' + mLeads.length + '</div><div class="sub">' + (lang === 'en' ? 'All leads ' : '全部线索 ') + S.leads.length + ' · ' + esc(t('d.won')) + ' ' + money(Math.round(won), 'USD') + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('d.kpi2')) + '</div><div class="val">' + tasks.length + '</div><div class="sub">' + (overdue.length ? '<span class="overdue">' + overdue.length + ' ' + esc(t('d.overdue')) + '</span>' : esc(t('d.allDone'))) + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('d.kpi3')) + '</div><div class="val">' + od.length + '</div><div class="sub">' + esc(t('p.total')) + ' ' + money(Math.round(pipe), 'USD') + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('d.kpi4')) + '</div><div class="val">' + money(Math.round(wpipe), 'USD') + '</div><div class="sub">' + esc(t('p.weighted')) + ' · USD</div></div>';
+  h += '</div>';
+  h += '<div class="dash"><div class="grid" style="gap:12px;align-content:start">';
+  /* tasks */
+  h += '<div class="card pad0" style="padding-bottom:8px"><div class="gh"><b>' + esc(t('d.todo')) + ' <span style="font-weight:600">· ' + tasks.length + ' ' + esc(t('d.pending')) + '</span></b><span>' + (lang === 'en' ? 'Click a box to complete' : '点击方框完成') + '</span></div><div style="padding:4px 14px 0">';
+  if (!tasks.length) h += '<div class="empty">' + esc(t('d.todoEmpty')) + '</div>';
+  tasks.slice(0, 8).forEach(function(x){
+    var late = x.due && x.due < today;
+    h += '<div class="todo"><span class="tick" onclick="WB.toggleTask(\'' + x.id + '\')">' + ic('check') + '</span><div class="grow"><div class="ttl">' + esc(x.title) + '</div><div class="meta">' + (x.customerId ? esc(custName(x.customerId)) + ' · ' : '') + (late ? '<span class="overdue">' + esc(t('l.overdue')) + ' ' + (-daysBetween(x.due)) + 'd</span>' : esc(fmtDate(x.due))) + '</div></div>' + (x.customerId ? '<span class="btn sm gh" onclick="WB.go(\'/customer/' + x.customerId + '\')">' + esc(t('d.viewAll')) + '</span>' : '') + '</div>';
+  });
+  h += '</div></div>';
+  /* sources */
+  h += '<div class="card pad0" style="padding-bottom:12px"><div class="gh"><b>' + esc(t('d.src')) + '</b><span>' + (mLeads.length ? esc(t('l.thLeads')) + ' ' + mLeads.length : (lang === 'en' ? 'All leads ' : '全部线索 ') + S.leads.length) + '</span></div><div style="padding:8px 14px 0">' + bars(srcCount) + '</div></div>';
+  /* stage */
+  h += '<div class="card pad0" style="padding-bottom:12px"><div class="gh"><b>' + esc(t('d.stage')) + '</b><span>' + esc(t('p.open')) + ' ' + od.length + '</span></div><div style="padding:10px 14px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">';
+  S.dicts.stage.forEach(function(st){
+    var n = stageCount[st.code] || 0;
+    h += '<div style="cursor:pointer" onclick="WB.go(\'/pipeline\')"><div class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(dn(st)) + '</div><div style="font-size:17px;font-weight:800;margin-top:2px">' + n + '</div><div class="bar" style="margin-top:4px;height:5px;background:#EEF2F8;border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:' + Math.min(100, n * 22) + '%;background:' + (st.code === 'won' ? '#12A150' : st.code === 'lost' ? '#C9D4E4' : '#1D5FD6') + '"></i></div></div>';
+  });
+  h += '</div></div></div>';
+  /* right */
+  h += '<div class="grid" style="gap:12px;align-content:start">';
+  var tips = [];
+  if (overdue.length) tips.push((lang === 'en' ? 'Overdue tasks: ' : '有 ') + overdue.length + (lang === 'en' ? ' — start with: ' : ' 个待办已逾期，先处理：') + overdue[0].title);
+  var noNext = S.leads.filter(function(l){ return (l.status === 'new' || l.status === 'working') && !l.nextAction; });
+  if (noNext.length) tips.push((lang === 'en' ? noNext.length + ' active leads have no next step — e.g. ' : noNext.length + ' 条在跟线索还没有「下一步动作」，例如：') + noNext[0].company);
+  var stale = od.filter(function(d){ return d.createdAt && daysBetween(dstr(), String(d.createdAt).slice(0, 10)) > 14; });
+  if (stale.length) tips.push((lang === 'en' ? stale.length + ' deals idle for 14+ days — e.g. ' : stale.length + ' 个商机超过 14 天无进展，例如：') + stale[0].title);
+  if (!tips.length) tips.push(lang === 'en' ? 'Nothing needs attention right now. A good moment to send a follow-up or publish a case post.' : '目前没有需要提醒的事项，可以发一轮跟进或整理案例内容。');
+  h += '<div class="card" style="background:radial-gradient(320px 180px at 100% 0%,rgba(232,150,46,.28),transparent 70%),linear-gradient(140deg,#0B2447,#123A6B);color:#fff;border:none"><div class="row between"><b class="row g6">' + ic('spark') + esc(t('nav.ai')) + '</b><span class="tag gold" style="background:rgba(243,194,126,.22);color:#FBD9A8">' + tips.length + '</span></div>';
+  tips.slice(0, 3).forEach(function(x, i){ h += '<div style="display:flex;gap:8px;margin-top:9px;font-size:12.5px;line-height:1.55"><span style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:10px;font-weight:700;flex:none">' + (i + 1) + '</span><div>' + esc(x) + '</div></div>'; });
+  h += '<div class="row g8 wrap" style="margin-top:12px"><span class="btn sm gold" onclick="WB.openAI()">' + esc(t('nav.ai')) + '</span><span class="btn sm" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#DCE7F7" onclick="WB.go(\'/outreach\')">' + esc(t('d.qTpl')) + '</span><span class="btn sm" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#DCE7F7" onclick="WB.openTask()">' + esc(t('d.qTask')) + '</span></div></div>';
+  /* market */
+  h += '<div class="card pad0" style="padding-bottom:12px"><div class="gh"><b>' + esc(t('d.mkt')) + '</b><span>' + (mLeads.length ? mLeads.length : S.leads.length) + ' ' + esc(t('l.count')) + '</span></div><div style="padding:8px 14px 0">';
+  var cArr = Object.keys(mCount).map(function(k){ return {k:k, n:mCount[k]}; }).sort(function(a, b){ return b.n - a.n; }).slice(0, 7);
+  if (!cArr.length) h += '<div class="empty">' + esc(t('d.noData')) + '</div>';
+  else { var cmax = cArr[0].n; cArr.forEach(function(x){ h += '<div class="src-row"><span class="nm">' + esc(dname(S.dicts.country, x.k)) + '</span><div class="bar"><i style="width:' + Math.round(x.n / cmax * 100) + '%;background:#0E9F9A"></i></div><span class="vv">' + x.n + '</span></div>'; }); }
+  h += '</div></div>';
+  /* recent activity */
+  var recs = S.records.slice().sort(function(a, b){ return (a.at || '') < (b.at || '') ? 1 : -1; }).slice(0, 4);
+  h += '<div class="card pad0" style="padding-bottom:10px"><div class="gh"><b>' + esc(t('c.tabTimeline')) + '</b><span>' + esc(t('d.viewAll')) + '</span></div><div style="padding:4px 14px 0">';
+  recs.forEach(function(rc){ var ty = byId(S.dicts.rtype, rc.type) || {}; h += '<div class="todo"><div class="grow"><div class="ttl" style="font-weight:500;font-size:12px">' + esc(String(rc.content || '').slice(0, 60)) + '</div><div class="meta">' + esc(custName(rc.customerId)) + ' · ' + esc(dn(ty)) + ' · ' + esc(fmtDT(rc.at)) + '</div></div></div>'; });
+  h += '</div></div></div></div>';
+  return h;
+};
+
+/* ---------------- view: leads ---------------- */
+function filteredLeads(){
+  var q = UI.q.trim().toLowerCase(), f = UI.lf;
+  return S.leads.filter(function(l){
+    if (q && (l.company + ' ' + (l.contact || '') + ' ' + (l.email || '')).toLowerCase().indexOf(q) < 0) return false;
+    if (f.source && l.source !== f.source) return false;
+    if (f.country && l.country !== f.country) return false;
+    if (f.status && l.status !== f.status) return false;
+    if (f.temp && leadScore(l).temp !== f.temp) return false;
+    return true;
+  }).sort(function(a, b){ return leadScore(b).total - leadScore(a).total; });
+}
+function leadRows(){
+  var list = filteredLeads();
+  if (!list.length) return '<tr><td colspan="9"><div class="empty"><b>' + esc(S.leads.length ? t('l.noResult') : t('l.empty')) + '</b>' + (S.leads.length ? '' : esc(t('l.emptySub'))) + '</div></td></tr>';
+  var h = '';
+  list.forEach(function(l){
+    var sc = leadScore(l), late = l.nextDate && l.nextDate < dstr() && l.status !== 'converted' && l.status !== 'archived';
+    h += '<tr><td><div class="co">' + esc(l.company) + '</div><div class="ct">' + esc(l.contact || '—') + (l.title ? ' · ' + esc(l.title) : '') + '</div></td>';
+    h += '<td>' + esc(dname(S.dicts.country, l.country)) + '</td><td>' + srcTag(l.source) + '</td><td>' + esc(prodName(l.product) || '—') + '</td>';
+    h += '<td class="c">' + scoreTag(sc.total, sc.temp) + '</td><td>' + tempTag(sc.temp) + '</td>';
+    h += '<td>' + (l.nextAction ? '<div style="font-weight:600;font-size:12px">' + esc(l.nextAction) + '</div><div class="small' + (late ? ' overdue' : '') + '">' + esc(fmtDate(l.nextDate)) + (late ? ' · ' + esc(t('l.overdue')) : '') + '</div>' : '<span class="muted small">' + esc(t('l.noNext')) + '</span>') + '</td>';
+    h += '<td>' + statusTag(l.status) + '</td>';
+    h += '<td style="white-space:nowrap"><span class="btn sm gh" title="' + esc(t('btn.edit')) + '" onclick="WB.openLead(\'' + l.id + '\')">' + ic('edit') + '</span>';
+    if (l.status !== 'converted') h += '<span class="btn sm gh" title="' + esc(t('l.convert')) + '" onclick="WB.convertLead(\'' + l.id + '\')">' + ic('out') + '</span>';
+    h += '<span class="btn sm gh" title="' + esc(t('btn.delete')) + '" onclick="WB.delLead(\'' + l.id + '\')">' + ic('trash') + '</span></td></tr>';
+  });
+  return h;
+}
+VIEWS.leads = function(){
+  var f = UI.lf, total = filteredLeads().length;
+  var h = '<div class="row g8 wrap" style="margin-bottom:10px">';
+  h += '<input class="inp" id="leadQ" style="width:230px" placeholder="' + esc(t('l.search')) + '" value="' + esc(UI.q) + '" oninput="WB.leadSearch(this.value)">';
+  h += '<select class="sel" style="width:auto" onchange="WB.leadFilter(\'source\',this.value)"><option value="">' + esc(t('l.thSource')) + ' · ' + esc(t('l.all')) + '</option>' + optDict(S.dicts.source, f.source || '') + '</select>';
+  h += '<select class="sel" style="width:auto" onchange="WB.leadFilter(\'country\',this.value)"><option value="">' + esc(t('l.thCountry')) + ' · ' + esc(t('l.all')) + '</option>' + optDict(S.dicts.country, f.country || '') + '</select>';
+  h += '<select class="sel" style="width:auto" onchange="WB.leadFilter(\'temp\',this.value)"><option value="">' + esc(t('l.fTemp')) + ' · ' + esc(t('l.all')) + '</option><option value="hot"' + (f.temp === 'hot' ? ' selected' : '') + '>' + esc(t('l.hot')) + '</option><option value="warm"' + (f.temp === 'warm' ? ' selected' : '') + '>' + esc(t('l.warm')) + '</option><option value="cold"' + (f.temp === 'cold' ? ' selected' : '') + '>' + esc(t('l.cold')) + '</option></select>';
+  h += '<select class="sel" style="width:auto" onchange="WB.leadFilter(\'status\',this.value)"><option value="">' + esc(t('f.status')) + ' · ' + esc(t('l.all')) + '</option>' + optDict(S.dicts.status, f.status || '') + '</select>';
+  h += '<span class="btn gh" onclick="WB.clearLeadFilter()">' + esc(t('l.clear')) + '</span><div class="grow"></div>';
+  h += '<span class="btn" onclick="WB.importLeads()">' + ic('up') + esc(t('l.import')) + '</span><span class="btn" onclick="WB.parseLead()">' + ic('spark') + esc(t('l.parse')) + '</span><span class="btn" onclick="WB.exportLeads()">' + ic('down') + esc(t('l.export')) + '</span>';
+  h += '</div>';
+  h += '<div class="tbl-wrap"><div class="gh" style="padding-bottom:8px"><b>' + esc(t('nav.leads')) + ' <span style="font-weight:500">· <span id="leadCount">' + total + '</span> ' + esc(t('l.count')) + '</span></b><span>' + esc(t('l.hint')) + '</span></div>';
+  h += '<table class="tb"><thead><tr><th>' + esc(t('l.thCo')) + '</th><th>' + esc(t('l.thCountry')) + '</th><th>' + esc(t('l.thSource')) + '</th><th>' + esc(t('l.thProduct')) + '</th><th class="c">' + esc(t('l.thScore')) + '</th><th>' + esc(t('l.thTemp')) + '</th><th>' + esc(t('l.thNext')) + '</th><th>' + esc(t('l.thStatus')) + '</th><th>' + esc(t('l.thAct')) + '</th></tr></thead><tbody id="leadRows">' + leadRows() + '</tbody></table></div>';
+  return h;
+};
+
+/* ---------------- lead CRUD ---------------- */
+var TMP = {};
+function openLeadModal(lead){
+  var l = lead || {company:'', contact:'', title:'', email:'', phone:'', whatsapp:'', website:'', country:'', source:'', product:'', status:'new', behavior:10, tags:[], nextAction:'', nextDate:'', note:''};
+  var isNew = !l.id;
+  var body = '<div class="form-grid">';
+  body += '<div class="fld full"><label>' + esc(t('f.company')) + ' <span class="req">*</span></label><input class="inp" id="lfCompany" value="' + esc(l.company) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.contact')) + '</label><input class="inp" id="lfContact" value="' + esc(l.contact) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.title')) + '</label><input class="inp" id="lfTitle" value="' + esc(l.title) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.email')) + '</label><input class="inp" id="lfEmail" value="' + esc(l.email) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.phone')) + '</label><input class="inp" id="lfPhone" value="' + esc(l.phone) + '"></div>';
+  body += '<div class="fld"><label>WhatsApp</label><input class="inp" id="lfWa" value="' + esc(l.whatsapp) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.website')) + '</label><input class="inp" id="lfWeb" value="' + esc(l.website) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.country')) + '</label><select class="sel" id="lfCountry">' + optDict(S.dicts.country, l.country, '—') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('f.source')) + ' <span class="req">*</span></label><select class="sel" id="lfSource">' + optDict(S.dicts.source, l.source, '—') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('f.product')) + '</label><select class="sel" id="lfProduct">' + optDict(S.dicts.product, l.product, '—') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('f.status')) + '</label><select class="sel" id="lfStatus">' + optDict(S.dicts.status, l.status) + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('f.behavior')) + '</label><input class="inp" id="lfBeh" type="number" min="0" max="40" value="' + (Number(l.behavior) || 0) + '"><span class="small">' + esc(t('f.behaviorTip')) + '</span></div>';
+  body += '<div class="fld"><label>' + esc(t('f.nextAction')) + '</label><input class="inp" id="lfNext" value="' + esc(l.nextAction) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.nextDate')) + '</label><input class="inp" id="lfNextDate" type="date" value="' + esc(l.nextDate || '') + '"></div>';
+  body += '<div class="fld full"><label>' + esc(t('f.tags')) + '</label><input class="inp" id="lfTags" value="' + esc((l.tags || []).join(', ')) + '" placeholder="' + esc(t('f.tagsTip')) + '"></div>';
+  body += '<div class="fld full"><label>' + esc(t('f.note')) + '</label><textarea class="ta" id="lfNote">' + esc(l.note) + '</textarea></div>';
+  body += '</div>';
+  var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.saveLead(\'' + (l.id || '') + '\')">' + esc(t('btn.save')) + '</span>';
+  openModal(isNew ? t('l.new') : t('btn.edit') + ' · ' + l.company, body, foot, true);
+  TMP.lead = l;
+}
+function readLeadForm(){
+  function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  return {
+    company: v('lfCompany'), contact: v('lfContact'), title: v('lfTitle'), email: v('lfEmail'), phone: v('lfPhone'), whatsapp: v('lfWa'),
+    website: v('lfWeb'), country: v('lfCountry'), source: v('lfSource'), product: v('lfProduct'), status: v('lfStatus'),
+    behavior: Math.max(0, Math.min(40, Number(v('lfBeh')) || 0)), nextAction: v('lfNext'), nextDate: v('lfNextDate'),
+    tags: v('lfTags').split(/[,，]/).map(function(x){ return x.trim(); }).filter(Boolean), note: v('lfNote')
+  };
+}
+function saveLead(id){
+  var d = readLeadForm();
+  if (!d.company) { toast(t('f.needCompany'), true); return; }
+  if (!d.source) { toast(t('f.needSource'), true); return; }
+  if (id) { var l = byId(S.leads, id); if (l) for (var k in d) l[k] = d[k]; }
+  else { d.id = uid(); d.createdAt = dstr(); S.leads.unshift(d); }
+  save(); closeModal(); renderAll(); toast(t('t.saved'));
+}
+function convertLead(id){
+  var l = byId(S.leads, id); if (!l) return;
+  var ex = null; for (var i = 0; i < S.customers.length; i++) if (S.customers[i].leadId === id) ex = S.customers[i];
+  if (!ex) {
+    ex = {id: uid(), name: l.company, industry: '', country: l.country, website: l.website || '', size: '', lang: '', source: l.source, leadId: id, notes: l.note || '', createdAt: dstr(), research: {}};
+    S.customers.unshift(ex);
+    if (l.contact) S.contacts.push({id: uid(), customerId: ex.id, name: l.contact, title: l.title || '', role: 'other', email: l.email || '', phone: l.phone || '', whatsapp: l.whatsapp || ''});
+  }
+  l.status = 'converted'; save(); toast(t('l.converted')); go('/customer/' + ex.id);
+}
+function delLead(id){
+  if (!confirm(t('l.delConfirm'))) return;
+  S.leads = S.leads.filter(function(l){ return l.id !== id; }); save(); renderAll(); toast(t('t.deleted'));
+}
+/* CSV utils */
+function csvCell(x){ x = String(x === undefined || x === null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+function toCSV(rows){ return '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n'); }
+function download(name, text, mime){
+  var blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function parseCSV(text){
+  var rows = [], row = [], cur = '', q = false, i = 0, s = String(text || '').replace(/^\ufeff/, '');
+  while (i < s.length){ var c = s[i];
+    if (q) { if (c === '"') { if (s[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',' || c === '\t') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(function(x){ return x.trim() !== ''; })) rows.push(row); row = []; }
+    else cur += c;
+    i++;
+  }
+  row.push(cur); if (row.some(function(x){ return x.trim() !== ''; })) rows.push(row);
+  return rows;
+}
+function dictCode(list, v){
+  if (!v) return '';
+  v = String(v).trim(); var lv = v.toLowerCase();
+  for (var i = 0; i < list.length; i++){ var o = list[i]; if (o.code.toLowerCase() === lv || String(o.zh).toLowerCase() === lv || String(o.en || '').toLowerCase() === lv) return o.code; }
+  for (var j = 0; j < list.length; j++){ var o2 = list[j]; if (String(o2.zh).indexOf(v) >= 0 || v.indexOf(String(o2.zh)) >= 0 || (o2.en && String(o2.en).toLowerCase().indexOf(lv) >= 0)) return o2.code; }
+  return '';
+}
+function importLeadsCSV(text){
+  var rows = parseCSV(text); if (rows.length < 2) { toast(t('s.importFail'), true); return 0; }
+  var head = rows[0].map(function(x){ return x.trim().toLowerCase(); });
+  var map = {}; ['company','contact','title','email','phone','whatsapp','website','country','source','product','nextaction','nextdate','note','tags'].forEach(function(k){ map[k] = head.indexOf(k); });
+  var n = 0;
+  for (var i = 1; i < rows.length; i++){
+    var r = rows[i]; function g(k){ var ix = map[k]; return ix >= 0 && r[ix] !== undefined ? String(r[ix]).trim() : ''; }
+    if (!g('company')) continue;
+    S.leads.unshift({id: uid(), company: g('company'), contact: g('contact'), title: g('title'), email: g('email'), phone: g('phone'), whatsapp: g('whatsapp'), website: g('website'),
+      country: dictCode(S.dicts.country, g('country')) || 'other', source: dictCode(S.dicts.source, g('source')) || 'other', product: dictCode(S.dicts.product, g('product')), status: 'new', behavior: 10,
+      tags: g('tags') ? g('tags').split(/[;；,，]/).map(function(x){ return x.trim(); }).filter(Boolean) : [], nextAction: g('nextaction'), nextDate: g('nextdate'), note: g('note'), createdAt: dstr()});
+    n++;
+  }
+  if (n) { save(); renderAll(); }
+  return n;
+}
+/* ---------------- view: customers ---------------- */
+VIEWS.customers = function(){
+  var q = (UI.cq || '').trim().toLowerCase();
+  var list = S.customers.filter(function(c){ return !q || (c.name + ' ' + (c.industry || '') + ' ' + dname(S.dicts.country, c.country)).toLowerCase().indexOf(q) >= 0; });
+  var h = '<div class="row g8 wrap" style="margin-bottom:10px"><input class="inp" id="custQ" style="width:240px" placeholder="' + esc(t('c.search')) + '" value="' + esc(UI.cq || '') + '" oninput="WB.custSearch(this.value)"><div class="grow"></div><span class="btn pri" onclick="WB.openCustomer()">' + ic('plus') + esc(t('c.new')) + '</span></div><div id="custList">' + customerListHTML(list) + '</div>';
+  return h;
+};
+function customerListHTML(list){
+  var h = '<div class="tbl-wrap">';
+  if (!list.length) h += '<div class="empty"><b>' + esc(t('c.empty')) + '</b>' + esc(t('c.emptySub')) + '</div>';
+  else {
+    h += '<table class="tb"><thead><tr><th>' + esc(t('c.title')) + '</th><th>' + esc(t('l.thCountry')) + '</th><th>' + esc(t('c.industry')) + '</th><th>' + esc(t('l.thSource')) + '</th><th>' + esc(t('c.contacts')) + '</th><th>' + esc(t('c.openDeals')) + '</th><th>' + esc(t('c.lastAct')) + '</th><th>' + esc(t('l.thAct')) + '</th></tr></thead><tbody>';
+    list.forEach(function(c){
+      var ks = S.contacts.filter(function(k){ return k.customerId === c.id; });
+      var ds = openDeals().filter(function(d){ return d.customerId === c.id; });
+      var rs = S.records.filter(function(r){ return r.customerId === c.id; }).sort(function(a, b){ return (a.at || '') < (b.at || '') ? 1 : -1; });
+      h += '<tr><td><div class="co" style="cursor:pointer" onclick="WB.go(\'/customer/' + c.id + '\')">' + esc(c.name) + '</div><div class="ct">' + esc(c.website || '') + '</div></td>';
+      h += '<td>' + esc(dname(S.dicts.country, c.country)) + '</td><td>' + esc(dname(S.dicts.industry, c.industry) || '—') + '</td><td>' + srcTag(c.source) + '</td>';
+      h += '<td>' + ks.length + '</td><td>' + ds.length + (ds.length ? ' · ' + money(Math.round(ds.reduce(function(s, d){ return s + toUSD(d.amount, d.currency); }, 0)), 'USD') : '') + '</td>';
+      h += '<td class="small">' + (rs.length ? esc(fmtDT(rs[0].at)) : '—') + '</td>';
+      h += '<td style="white-space:nowrap"><span class="btn sm gh" title="' + esc(t('btn.edit')) + '" onclick="WB.openCustomer(\'' + c.id + '\')">' + ic('edit') + '</span><span class="btn sm gh" title="' + esc(t('btn.delete')) + '" onclick="WB.delCustomer(\'' + c.id + '\')">' + ic('trash') + '</span></td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  h += '</div>';
+  return h;
+};
+function viewCustomer(id){
+  var c = byId(S.customers, id);
+  if (!c) return '<div class="card"><div class="empty"><b>404</b><span class="btn" onclick="WB.go(\'/customers\')">' + esc(t('c.back')) + '</span></div></div>';
+  var tab = UI.ctab || 'profile';
+  var ks = S.contacts.filter(function(k){ return k.customerId === c.id; });
+  var rs = S.records.filter(function(r){ return r.customerId === c.id; }).sort(function(a, b){ return (a.at || '') < (b.at || '') ? 1 : -1; });
+  var ds = S.deals.filter(function(d){ return d.customerId === c.id; });
+  var h = '<div class="row g8" style="margin-bottom:10px"><span class="btn gh" onclick="WB.go(\'/customers\')">' + ic('left') + esc(t('c.back')) + '</span></div>';
+  h += '<div class="chead"><div class="cav">' + esc(c.name.slice(0, 2).toUpperCase()) + '</div><div class="grow"><div class="row g8 wrap"><span style="font-size:18px;font-weight:800">' + esc(c.name) + '</span>' + (c.industry ? '<span class="tag navy">' + esc(dname(S.dicts.industry, c.industry)) + '</span>' : '') + '<span class="tag">' + esc(dname(S.dicts.country, c.country)) + '</span>' + srcTag(c.source) + '</div><div class="small" style="margin-top:3px">' + esc([c.website, c.size, c.lang].filter(Boolean).join(' · ') || '—') + '</div></div>';
+  h += '<div class="row g8 wrap"><span class="btn" onclick="WB.focusRecord()">' + ic('plus') + esc(t('c.addRecord')) + '</span><span class="btn" onclick="WB.openDeal(\'\',\'' + c.id + '\')">' + ic('deal') + esc(t('c.addDeal')) + '</span><span class="btn" onclick="WB.openCustomer(\'' + c.id + '\')">' + ic('edit') + esc(t('btn.edit')) + '</span><span class="btn danger" onclick="WB.delCustomer(\'' + c.id + '\')">' + ic('trash') + '</span></div></div>';
+  h += '<div class="tabs">';
+  [['profile','c.tabProfile'],['contacts','c.tabContacts'],['timeline','c.tabTimeline'],['deals','c.tabDeals'],['research','c.tabResearch']].forEach(function(x){
+    h += '<div class="tab' + (tab === x[0] ? ' on' : '') + '" onclick="WB.custTab(\'' + x[0] + '\')">' + esc(t(x[1])) + (x[0] === 'contacts' ? ' · ' + ks.length : x[0] === 'deals' ? ' · ' + ds.length : x[0] === 'timeline' ? ' · ' + rs.length : '') + '</div>';
+  });
+  h += '</div>';
+  if (tab === 'profile'){
+    h += '<div class="grid g2"><div class="card"><div class="gh p0" style="margin-bottom:10px"><b>' + esc(t('c.tabProfile')) + '</b></div><dl class="dl">';
+    [['f.company', c.name], ['c.industry', dname(S.dicts.industry, c.industry) || '—'], ['f.country', dname(S.dicts.country, c.country)], ['f.website', c.website || '—'], ['c.size', c.size || '—'], ['c.lang', c.lang || '—'], ['l.thSource', dn(byId(S.dicts.source, c.source)) || '—'], ['c.notes', c.notes || '—']].forEach(function(p){ h += '<dt>' + esc(t(p[0])) + '</dt><dd>' + esc(p[1]) + '</dd>'; });
+    h += '</dl></div><div class="card"><div class="gh p0" style="margin-bottom:10px"><b>' + esc(t('c.tabDeals')) + ' · ' + esc(t('c.tabContacts')) + '</b></div>';
+    h += '<div class="mini-list">';
+    ds.forEach(function(d){ var st = byId(S.dicts.stage, d.stage) || {}; h += '<div class="mini" style="cursor:pointer" onclick="WB.openDeal(\'' + d.id + '\')"><div class="row between"><span class="m1">' + esc(d.title) + '</span><span class="tag ' + (d.stage === 'won' ? 'green' : d.stage === 'lost' ? 'gray' : 'blue') + '">' + esc(dn(st)) + '</span></div><div class="m2">' + money(d.amount, d.currency) + ' · ' + esc(t('p.win')) + ' ' + (d.winRate || 0) + '% · ' + esc(t('p.expected')) + ' ' + fmtDate(d.expectedDate) + '</div></div>'; });
+    if (!ds.length) h += '<div class="small">' + esc(t('c.noDeal')) + '</div>';
+    ks.forEach(function(k){ h += '<div class="mini"><div class="m1">' + esc(k.name) + ' <span class="muted" style="font-weight:500">· ' + esc(k.title || '') + '</span></div><div class="m2">' + esc([k.email, k.phone || k.whatsapp].filter(Boolean).join(' · ') || '—') + '</div></div>'; });
+    h += '</div></div></div>';
+  }
+  if (tab === 'contacts'){
+    h += '<div class="card"><div class="gh p0" style="margin-bottom:10px"><b>' + esc(t('c.tabContacts')) + '</b><span class="btn sm" onclick="WB.openContact(\'\',\'' + c.id + '\')">' + ic('plus') + esc(t('c.addContact')) + '</span></div>';
+    if (!ks.length) h += '<div class="empty">' + esc(t('c.noContact')) + '</div>';
+    h += '<div class="grid g2">';
+    ks.forEach(function(k){
+      h += '<div class="mini"><div class="row between"><div><div class="m1">' + esc(k.name) + '</div><div class="m2">' + esc(k.title || '') + ' · ' + esc(dname(S.dicts.role, k.role)) + '</div></div><div class="row g4"><span class="btn sm gh" onclick="WB.openContact(\'' + k.id + '\',\'' + c.id + '\')">' + ic('edit') + '</span><span class="btn sm gh" onclick="WB.delContact(\'' + k.id + '\',\'' + c.id + '\')">' + ic('trash') + '</span></div></div><div class="m2" style="margin-top:6px">' + esc([k.email, k.phone, k.whatsapp ? 'WA ' + k.whatsapp : ''].filter(Boolean).join(' · ') || '—') + '</div></div>';
+    });
+    h += '</div></div>';
+  }
+  if (tab === 'timeline'){
+    h += '<div class="card" style="margin-bottom:12px" id="recBox"><div class="row g8 wrap"><select class="sel" id="recType" style="width:170px">' + optDict(S.dicts.rtype, 'email') + '</select><input class="inp grow" id="recText" placeholder="' + esc(t('c.recordContentPh')) + '" onkeydown="if(event.key===\'Enter\')WB.addRecord(\'' + c.id + '\')"><span class="btn pri" onclick="WB.addRecord(\'' + c.id + '\')">' + ic('plus') + esc(t('c.addRecord')) + '</span></div></div>';
+    h += '<div class="card pad0" style="padding:4px 15px 8px"><div class="timeline">';
+    if (!rs.length) h += '<div class="empty">' + esc(t('c.noRecord')) + '</div>';
+    rs.forEach(function(r){ var ty = byId(S.dicts.rtype, r.type) || {icon:'note'}; h += '<div class="tl"><div class="tlic">' + ic(ty.icon || 'note') + '</div><div class="grow"><div class="t1">' + esc(r.content) + '</div><div class="t2">' + esc(dn(ty)) + ' · ' + esc(fmtDT(r.at)) + '</div></div><span class="btn sm gh" onclick="WB.delRecord(\'' + r.id + '\',\'' + c.id + '\')">' + ic('trash') + '</span></div>'; });
+    h += '</div></div>';
+  }
+  if (tab === 'deals'){
+    h += '<div class="card"><div class="gh p0" style="margin-bottom:10px"><b>' + esc(t('c.tabDeals')) + '</b><span class="btn sm" onclick="WB.openDeal(\'\',\'' + c.id + '\')">' + ic('plus') + esc(t('c.addDeal')) + '</span></div>';
+    if (!ds.length) h += '<div class="empty">' + esc(t('c.noDeal')) + '</div>';
+    h += '<div class="mini-list">';
+    ds.forEach(function(d){ var st = byId(S.dicts.stage, d.stage) || {}; h += '<div class="mini" style="cursor:pointer" onclick="WB.openDeal(\'' + d.id + '\')"><div class="row between"><span class="m1">' + esc(d.title) + '</span><span class="tag ' + (d.stage === 'won' ? 'green' : d.stage === 'lost' ? 'gray' : 'blue') + '">' + esc(dn(st)) + '</span></div><div class="m2">' + money(d.amount, d.currency) + ' · ' + esc(t('p.win')) + ' ' + (d.winRate || 0) + '% · ' + esc(t('p.expected')) + ' ' + fmtDate(d.expectedDate) + ' · ' + esc(prodName(d.product)) + '</div>' + (d.nextStep ? '<div class="m2">' + esc(d.nextStep) + '</div>' : '') + (d.lostReason ? '<div class="m2">' + esc(t('p.lostReason')) + '：' + esc(dname(S.dicts.lostReason, d.lostReason)) + '</div>' : '') + '</div>'; });
+    h += '</div></div>';
+  }
+  if (tab === 'research'){
+    var r = c.research || {};
+    h += '<div class="card"><div class="gh p0" style="margin-bottom:6px"><b>' + esc(t('c.tabResearch')) + '</b><span class="btn sm" onclick="WB.copyResearchPrompt(\'' + c.id + '\')">' + ic('copy') + esc(t('c.copyPrompt')) + '</span></div><p class="small" style="margin:0 0 12px">' + esc(t('c.researchTip')) + '</p><div class="grid g2">';
+    RES_ITEMS.forEach(function(it){ h += '<div class="fld"><label>' + esc(dn(it)) + '</label><textarea class="ta" style="min-height:64px" data-res="' + it.k + '">' + esc(r[it.k] || '') + '</textarea></div>'; });
+    h += '</div><div style="margin-top:12px"><span class="btn pri" onclick="WB.saveResearch(\'' + c.id + '\')">' + esc(t('c.saveResearch')) + '</span></div></div>';
+  }
+  return h;
+}
+function afterCustomer(){}
+
+/* ---------------- view: outreach ---------------- */
+function fillTpl(text, cust, contact){
+  var me = S.user.signature || S.user.name || '';
+  var company = cust ? cust.name : (lang === 'en' ? 'your company' : '贵公司');
+  var cname = contact ? contact.name : (lang === 'en' ? 'there' : '您好');
+  var prod = cust ? (prodName(UI.tplProd || 'cdte') || '') : (lang === 'en' ? 'BIPV glass' : '发电玻璃');
+  return String(text || '').replace(/\{\{contact\}\}/g, cname).replace(/\{\{company\}\}/g, company).replace(/\{\{product\}\}/g, prod).replace(/\{\{title\}\}/g, contact && contact.title ? contact.title : '').replace(/\{\{me\}\}/g, me);
+}
+function tplCustomer(){ var c = byId(S.customers, UI.selCust); return c || null; }
+VIEWS.outreach = function(){
+  var sc = UI.oscen || '';
+  var list = S.templates.filter(function(x){ return !sc || x.scenario === sc; });
+  var tpl = byId(S.templates, UI.selTpl);
+  var cust = tplCustomer(), contact = cust ? primaryContact(cust.id) : null;
+  var h = '<div class="note gold" style="margin-bottom:12px">' + esc(t('o.waNote')) + '</div>';
+  h += '<div class="out-grid"><div><div class="card" style="margin-bottom:12px"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('o.tpl')) + '</b><span class="btn sm" onclick="WB.openTpl()">' + ic('plus') + esc(t('o.newTpl')) + '</span></div>';
+  h += '<select class="sel" style="margin-bottom:8px" onchange="WB.oTplScen(this.value)"><option value="">' + esc(t('o.allScen')) + '</option>' + optDict(S.dicts.scenario, sc) + '</select>';
+  if (!list.length) h += '<div class="empty">' + esc(t('d.noData')) + '</div>';
+  list.forEach(function(x){
+    h += '<div class="tpl-item' + (UI.selTpl === x.id ? ' on' : '') + '" onclick="WB.selTpl(\'' + x.id + '\')"><div class="s1">' + esc(x.name) + '</div><div class="s2">' + esc(dname(S.dicts.scenario, x.scenario)) + ' · ' + esc(dname(S.dicts.channel, x.channel)) + ' · ' + esc(String(x.lang).toUpperCase()) + ' · ' + esc(t('o.uses', {n: x.uses || 0})) + '</div></div>';
+  });
+  h += '</div>';
+  /* sequence */
+  h += '<div class="card"><div class="gh p0" style="margin-bottom:4px"><b>' + esc(t('o.seq')) + '</b></div><p class="small" style="margin:0 0 8px">' + esc(t('o.seqTip')) + '</p>';
+  SEQ_STEPS.forEach(function(st){ h += '<div class="step"><span class="d">D' + st.d + '</span>' + ic(st.ch === 'email' ? 'mail' : st.ch === 'whatsapp' ? 'chat' : 'globe') + '<div class="grow"><div class="s1">' + esc(dn(st)) + '</div><div class="s2">' + esc(dname(S.dicts.channel, st.ch)) + '</div></div></div>'; });
+  h += '<div class="row g8" style="margin-top:10px"><select class="sel grow" id="seqCust">' + '<option value="">' + esc(t('o.pickCust')) + '</option>' + S.customers.map(function(c){ return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join('') + '</select><span class="btn pri" onclick="WB.genSeqTasks()">' + esc(t('o.genTasks')) + '</span></div></div>';
+  h += '</div><div>';
+  if (!tpl) h += '<div class="card"><div class="empty"><b>' + esc(t('o.pickTpl')) + '</b></div></div>';
+  else {
+    h += '<div class="card" style="margin-bottom:12px"><div class="gh p0" style="margin-bottom:10px"><b>' + esc(t('o.editTpl')) + '</b><span class="row g4"><span class="btn sm" onclick="WB.saveTpl(\'' + tpl.id + '\')">' + ic('check') + esc(t('btn.save')) + '</span><span class="btn sm gh" onclick="WB.delTpl(\'' + tpl.id + '\')">' + ic('trash') + '</span></span></div>';
+    h += '<div class="form-grid" style="margin-bottom:10px"><div class="fld"><label>' + esc(t('o.newTpl')) + '</label><input class="inp" id="tplName" value="' + esc(tpl.name) + '"></div><div class="fld"><label>' + esc(t('o.scenario')) + '</label><select class="sel" id="tplScen">' + optDict(S.dicts.scenario, tpl.scenario) + '</select></div><div class="fld"><label>' + esc(t('o.channel')) + '</label><select class="sel" id="tplChan">' + optDict(S.dicts.channel, tpl.channel) + '</select></div><div class="fld"><label>' + esc(t('o.lang')) + '</label><select class="sel" id="tplLang"><option value="en"' + (tpl.lang === 'en' ? ' selected' : '') + '>English</option><option value="zh"' + (tpl.lang === 'zh' ? ' selected' : '') + '>中文</option></select></div></div>';
+    h += '<div class="fld" style="margin-bottom:10px"><label>' + esc(t('o.subject')) + '</label><input class="inp" id="tplSubj" value="' + esc(tpl.subject || '') + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('o.body')) + '</label><textarea class="ta" id="tplBody" style="min-height:170px">' + esc(tpl.body || '') + '</textarea></div>';
+    h += '<p class="small" style="margin:6px 0 0">' + esc(t('o.vars')) + '</p></div>';
+    /* preview */
+    h += '<div class="card"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('o.preview')) + '</b><span class="row g8"><select class="sel" style="width:200px;height:30px" onchange="WB.tplCust(this.value)"><option value="">' + esc(t('o.pickCust')) + '</option>' + S.customers.map(function(c){ return '<option value="' + c.id + '"' + (UI.selCust === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></span></div>';
+    if (tpl.subject) h += '<div style="font-weight:700;font-size:12.5px;margin-bottom:6px">' + esc(fillTpl(tpl.subject, cust, contact)) + '</div>';
+    h += '<div class="preview" id="tplPreview">' + esc(fillTpl(tpl.body, cust, contact)) + '</div>';
+    h += '<div class="row g8 wrap" style="margin-top:10px"><span class="btn pri" onclick="WB.copyTpl(\'' + tpl.id + '\')">' + ic('copy') + esc(t('o.copy')) + '</span><span class="btn" onclick="WB.markSent(\'' + tpl.id + '\')">' + ic('check') + esc(t('o.markSent')) + '</span><span class="small">' + esc(t('o.waNote')) + '</span></div></div>';
+  }
+  h += '</div></div>';
+  return h;
+};
+function afterOutreach(){}
+
+/* ---------------- view: pipeline ---------------- */
+VIEWS.pipeline = function(){
+  var od = openDeals(), pipe = 0, wpipe = 0, won = 0;
+  od.forEach(function(d){ var u = toUSD(d.amount, d.currency); pipe += u; wpipe += u * (Number(d.winRate) || 0) / 100; });
+  S.deals.forEach(function(d){ if (d.stage === 'won') won += toUSD(d.amount, d.currency); });
+  var h = '<div class="grid g4" style="margin-bottom:12px">';
+  h += '<div class="kpi"><div class="lab">' + esc(t('p.total')) + '</div><div class="val">' + money(Math.round(pipe), 'USD') + '</div><div class="sub">' + od.length + ' ' + esc(t('p.open')) + ' · USD</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('p.weighted')) + '</div><div class="val">' + money(Math.round(wpipe), 'USD') + '</div><div class="sub">' + esc(t('p.win')) + ' × ' + esc(t('p.amount')) + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('p.won')) + '</div><div class="val">' + money(Math.round(won), 'USD') + '</div><div class="sub">' + S.deals.filter(function(d){ return d.stage === 'won'; }).length + ' ' + (lang === 'en' ? 'deals' : '单') + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('a.thDeals')) + '</div><div class="val">' + S.deals.length + '</div><div class="sub">' + esc(t('p.empty')) + '</div></div></div>';
+  h += '<div class="kanban">';
+  S.dicts.stage.forEach(function(st){
+    var list = S.deals.filter(function(d){ return d.stage === st.code; });
+    var sum = list.reduce(function(s, d){ return s + toUSD(d.amount, d.currency); }, 0);
+    h += '<div class="kcol" ondragover="WB.dragOver(event)" ondragleave="WB.dragLeave(event)" ondrop="WB.drop(event,\'' + st.code + '\')"><div class="kh"><span style="color:' + (st.code === 'won' ? '#0B7A4B' : st.code === 'lost' ? '#6B7C93' : '#1A4FB8') + '">' + esc(dn(st)) + ' · ' + list.length + '</span><span>' + (sum ? money(Math.round(sum), 'USD') : '') + '</span></div>';
+    list.forEach(function(d){
+      var c = byId(S.customers, d.customerId);
+      h += '<div class="kcard" draggable="true" ondragstart="WB.dragStart(event,\'' + d.id + '\')" ondragend="WB.dragEnd(event)" onclick="WB.openDeal(\'' + d.id + '\')"><div class="k1">' + esc(d.title) + '</div><div class="k2">' + esc(c ? c.name : '—') + '</div><div class="k3"><span class="amt">' + money(d.amount, d.currency) + '</span><span class="tag">' + (d.winRate || 0) + '%</span></div><div class="k2" style="margin-top:4px">' + esc(prodName(d.product)) + ' · ' + esc(fmtDate(d.expectedDate)) + '</div></div>';
+    });
+    if (!list.length) h += '<div class="small" style="text-align:center;padding:14px 0;color:#9AA8BC">' + esc(t('p.dropHint')) + '</div>';
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+};
+
+/* ---------------- view: docs ---------------- */
+VIEWS.docs = function(){
+  var q = (UI.dq || '').trim().toLowerCase(), f = UI.df || {};
+  var list = S.docs.filter(function(d){ return (!q || d.name.toLowerCase().indexOf(q) >= 0) && (!f.cat || d.cat === f.cat) && (!f.status || d.status === f.status); });
+  var today = dstr();
+  var h = '<div class="row g8 wrap" style="margin-bottom:10px"><input class="inp" style="width:230px" placeholder="' + esc(t('doc.search')) + '" value="' + esc(UI.dq || '') + '" oninput="WB.docSearch(this.value)"><select class="sel" style="width:auto" onchange="WB.docFilter(\'cat\',this.value)"><option value="">' + esc(t('doc.cat')) + ' · ' + esc(t('l.all')) + '</option>' + optDict(S.dicts.dcat, f.cat || '') + '</select><select class="sel" style="width:auto" onchange="WB.docFilter(\'status\',this.value)"><option value="">' + esc(t('doc.status')) + ' · ' + esc(t('l.all')) + '</option>' + optDict(S.dicts.dstatus, f.status || '') + '</select><div class="grow"></div><span class="btn" onclick="WB.openDoc()">' + ic('plus') + esc(t('doc.register')) + '</span></div>';
+  h += '<div class="note" style="margin-bottom:12px">' + esc(t('doc.fileTip')) + '</div><div id="docList">' + docListHTML(list) + '</div>';
+  return h;
+};
+function docListHTML(list){
+  var today = dstr();
+  var h = '<div class="tbl-wrap">';
+  if (!list.length) h += '<div class="empty"><b>' + esc(t('doc.empty')) + '</b>' + esc(t('doc.emptySub')) + '</div>';
+  else {
+    h += '<table class="tb" style="min-width:980px"><thead><tr><th>' + esc(t('doc.thName')) + '</th><th>' + esc(t('doc.thCat')) + '</th><th>' + esc(t('doc.thLang')) + '</th><th>' + esc(t('doc.thVer')) + '</th><th>' + esc(t('doc.thStatus')) + '</th><th>' + esc(t('doc.thPerm')) + '</th><th>' + esc(t('doc.thReview')) + '</th><th>' + esc(t('doc.thFile')) + '</th><th>' + esc(t('doc.thAct')) + '</th></tr></thead><tbody>';
+    list.forEach(function(d){
+      var due = d.reviewDate && d.reviewDate <= today;
+      var stCls = {draft:'gray', review:'gold', published:'green', archived:'gray'}[d.status] || 'gray';
+      h += '<tr><td><div class="co">' + esc(d.name) + '</div><div class="ct">' + (d.code ? esc(d.code) + ' · ' : '') + esc(d.note || '') + '</div></td>';
+      h += '<td><span class="tag navy">' + esc(dname(S.dicts.dcat, d.cat)) + '</span></td><td>' + esc(dname(S.dicts.dlang, d.lang)) + '</td><td class="mono">' + esc(d.ver || '—') + '</td>';
+      h += '<td><span class="tag ' + stCls + '">' + esc(dname(S.dicts.dstatus, d.status)) + '</span></td><td>' + esc(dname(S.dicts.dperm, d.perm)) + '</td>';
+      h += '<td>' + esc(fmtDate(d.reviewDate)) + (due ? ' <span class="tag red">' + esc(t('doc.reviewDue')) + '</span>' : '') + '</td>';
+      h += '<td>' + (d.file ? '<div class="small" style="color:#0B7A4B;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(d.file.name) + '</div><div class="row g4" style="margin-top:3px"><span class="btn sm gh" onclick="WB.downloadDoc(\'' + d.id + '\')">' + ic('down') + esc(t('doc.download')) + '</span><span class="btn sm gh" onclick="WB.previewDoc(\'' + d.id + '\')">' + esc(t('doc.preview')) + '</span></div>' : '<span class="muted small">' + esc(t('doc.noFile')) + '</span> <span class="btn sm" onclick="WB.pickFile(\'' + d.id + '\')">' + ic('up') + esc(t('doc.upload')) + '</span>') + '</td>';
+      h += '<td style="white-space:nowrap">' + (d.file ? '<span class="btn sm gh" title="' + esc(t('doc.replace')) + '" onclick="WB.pickFile(\'' + d.id + '\')">' + ic('up') + '</span>' : '') + '<span class="btn sm gh" onclick="WB.openDoc(\'' + d.id + '\')">' + ic('edit') + '</span><span class="btn sm gh" onclick="WB.delDoc(\'' + d.id + '\')">' + ic('trash') + '</span></td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  h += '</div>';
+  return h;
+};
+
+/* ---------------- view: analytics ---------------- */
+VIEWS.analytics = function(){
+  if (!S.leads.length && !S.deals.length) return '<div class="card"><div class="empty"><b>' + esc(t('a.empty')) + '</b></div></div>';
+  var leads = S.leads, qual = leads.filter(function(l){ return leadScore(l).total >= 40; });
+  var deals = S.deals, wonDeals = deals.filter(function(d){ return d.stage === 'won'; });
+  var h = '<div class="grid g4" style="margin-bottom:12px">';
+  h += '<div class="kpi"><div class="lab">' + esc(t('a.total')) + '</div><div class="val">' + leads.length + '</div><div class="sub">' + esc(t('a.period')) + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('a.qualRate')) + '</div><div class="val">' + (leads.length ? Math.round(qual.length / leads.length * 100) : 0) + '%</div><div class="sub">' + esc(t('a.replyHint')) + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('a.thDeals')) + '</div><div class="val">' + deals.length + '</div><div class="sub">' + esc(t('p.open')) + ' ' + openDeals().length + ' · ' + esc(t('a.thWon')) + ' ' + wonDeals.length + '</div></div>';
+  h += '<div class="kpi"><div class="lab">' + esc(t('p.won')) + '</div><div class="val">' + money(Math.round(wonDeals.reduce(function(s, d){ return s + toUSD(d.amount, d.currency); }, 0)), 'USD') + '</div><div class="sub">' + esc(t('a.thWon')) + ' · USD</div></div></div>';
+  h += '<div class="grid g2" style="margin-bottom:12px">';
+  /* funnel */
+  var steps = [[t('a.leadsStage'), leads.length], [t('a.qualStage'), qual.length], [t('a.dealStage'), deals.length], [t('a.wonStage'), wonDeals.length]];
+  h += '<div class="card"><div class="gh p0" style="margin-bottom:10px"><b>' + esc(t('a.funnel')) + '</b><span>' + esc(t('a.period')) + '</span></div>';
+  steps.forEach(function(s, i){ var pct = leads.length ? Math.round(s[1] / leads.length * 100) : 0; h += '<div class="row g10" style="margin-bottom:9px"><span class="small" style="width:70px;flex:none">' + esc(s[0]) + '</span><div class="grow" style="height:22px;background:#EEF2F8;border-radius:6px;overflow:hidden;position:relative"><div style="height:100%;width:' + Math.max(2, pct) + '%;background:' + ['#1D5FD6','#3B7BE8','#0E9F9A','#12A150'][i] + ';border-radius:6px"></div><span style="position:absolute;left:8px;top:2px;font-size:11.5px;font-weight:700;color:' + (pct > 18 ? '#fff' : '#3D4C64') + '">' + s[1] + ' · ' + pct + '%</span></div></div>'; });
+  h += '</div>';
+  /* region */
+  h += '<div class="card"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('a.region')) + '</b><span>' + leads.length + ' ' + esc(t('l.count')) + '</span></div>' + bars(countBy(leads, 'country'), leads.length, null) + '</div>';
+  h += '</div>';
+  /* channel table */
+  var rows = [];
+  S.dicts.source.forEach(function(s){
+    var ls = leads.filter(function(l){ return l.source === s.code; }); if (!ls.length) return;
+    var ql = ls.filter(function(l){ return leadScore(l).total >= 40; }).length;
+    var cids = {}; S.customers.forEach(function(c){ if (c.source === s.code) cids[c.id] = 1; });
+    var dl = deals.filter(function(d){ return cids[d.customerId]; }), wn = dl.filter(function(d){ return d.stage === 'won'; }).length;
+    rows.push({s:s, n:ls.length, q:ql, d:dl.length, w:wn, conv: ls.length ? wn / ls.length : 0});
+  });
+  rows.sort(function(a, b){ return b.n - a.n; });
+  h += '<div class="tbl-wrap"><div class="gh" style="padding-bottom:8px"><b>' + esc(t('a.channel')) + '</b><span>' + esc(t('a.period')) + '</span></div><table class="tb"><thead><tr><th>' + esc(t('a.thSource')) + '</th><th>' + esc(t('a.thLeads')) + '</th><th>' + esc(t('a.thQual')) + '</th><th>' + esc(t('a.thDeals')) + '</th><th>' + esc(t('a.thWon')) + '</th><th>' + esc(t('a.thConv')) + '</th><th>' + esc(t('a.thJudge')) + '</th></tr></thead><tbody>';
+  if (!rows.length) h += '<tr><td colspan="7"><div class="empty">' + esc(t('a.empty')) + '</div></td></tr>';
+  rows.forEach(function(r){
+    var conv = (r.conv * 100).toFixed(1) + '%';
+    var judge = r.n < 3 ? '<span class="tag">' + esc(t('a.samples')) + '</span>' : (r.conv >= 0.1 ? '<span class="tag green">' + esc(t('a.good')) + '</span>' : '<span class="tag gold">' + esc(t('a.watch')) + '</span>');
+    h += '<tr><td>' + srcTag(r.s.code) + '</td><td>' + r.n + '</td><td>' + r.q + '</td><td>' + r.d + '</td><td>' + r.w + '</td><td><b>' + conv + '</b></td><td>' + judge + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+};
+
+/* ---------------- view: settings ---------------- */
+var DICT_GROUPS = [['source','l.thSource'],['country','l.thCountry'],['product','f.product'],['industry','c.industry'],['lostReason','p.lostReason'],['status','f.status'],['stage','p.stage'],['role','c.contactRole']];
+VIEWS.settings = function(){
+  var tab = UI.stab || 'profile';
+  var h = '<div class="tabs">';
+  [['profile','s.tabProfile'],['score','s.tabScore'],['dict','s.tabDict'],['data','s.tabData'],['about','s.tabAbout']].forEach(function(x){ h += '<div class="tab' + (tab === x[0] ? ' on' : '') + '" onclick="WB.sTab(\'' + x[0] + '\')">' + esc(t(x[1])) + '</div>'; });
+  h += '</div>';
+  if (tab === 'profile'){
+    var u = S.user;
+    h += '<div class="card" style="max-width:720px"><div class="form-grid">';
+    h += '<div class="fld"><label>' + esc(t('s.name')) + '</label><input class="inp" id="stName" value="' + esc(u.name) + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.titleF')) + '</label><input class="inp" id="stTitle" value="' + esc(u.title) + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.company')) + '</label><input class="inp" id="stCompany" value="' + esc(u.company || '') + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.defaultLang')) + '</label><select class="sel" id="stLang"><option value="zh"' + (lang === 'zh' ? ' selected' : '') + '>中文</option><option value="en"' + (lang === 'en' ? ' selected' : '') + '>English</option></select></div>';
+    h += '<div class="fld full"><label>' + esc(t('s.signature')) + '</label><input class="inp" id="stSign" value="' + esc(u.signature || '') + '"><span class="small">' + esc(t('s.signatureTip')) + '</span></div>';
+    h += '</div><div style="margin-top:14px"><span class="btn pri" onclick="WB.saveProfile()">' + esc(t('s.save')) + '</span></div></div>';
+  }
+  if (tab === 'score'){
+    h += '<div class="card" style="max-width:720px"><div class="form-grid">';
+    h += '<div class="fld"><label>' + esc(t('s.hotTh')) + '</label><input class="inp" id="stHot" type="number" min="1" max="100" value="' + S.settings.hot + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.warmTh')) + '</label><input class="inp" id="stWarm" type="number" min="0" max="99" value="' + S.settings.warm + '"></div>';
+    h += '</div><p class="small" style="margin:8px 0 12px">' + esc(t('s.scoreNote')) + '</p><div style="margin-bottom:14px"><span class="btn pri" onclick="WB.saveScore()">' + esc(t('btn.save')) + '</span></div>';
+    h += '<div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.weights')) + '</b></div><div class="tbl-wrap"><table class="tb" style="min-width:0"><tbody>';
+    var rules = lang === 'en'
+      ? [['Source', 'Exhibition / website / referral 20 · WhatsApp 16 · Channels & official account 15 · Email 14 · LinkedIn 13 · Facebook & Instagram 11 · Other 8'], ['Country / region', 'Tier-1 markets 20 · Tier-2 14 · Other 8'], ['Product interest', 'Specified 15'], ['Contact completeness', 'Email +6 · phone / WhatsApp +5 · website +4'], ['Job title', 'Decision-maker or technical role 10 · others 5']]
+      : [['来源', '展会 / 官网询盘 / 转介绍 20 · WhatsApp 16 · 视频号与公众号 15 · 邮件 14 · LinkedIn 13 · Facebook / Instagram 11 · 其他 8'], ['国家 / 区域', '重点市场 20 · 次重点 14 · 其他 8'], ['意向产品', '明确 15'], ['联系方式完整度', '邮箱 +6 · 电话 / WhatsApp +5 · 网站 +4'], ['职位', '决策或技术岗 10 · 其他 5']];
+    rules.forEach(function(r){ h += '<tr><td style="width:160px;font-weight:700">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+    h += '</tbody></table></div></div>';
+  }
+  if (tab === 'dict'){
+    var dt = UI.dtype || 'source', dl = S.dicts[dt] || [];
+    h += '<div class="card" style="max-width:760px"><div class="row g8 wrap" style="margin-bottom:12px"><select class="sel" style="width:220px" onchange="WB.setDictType(this.value)">' + DICT_GROUPS.map(function(g){ return '<option value="' + g[0] + '"' + (dt === g[0] ? ' selected' : '') + '>' + esc(t(g[1])) + '</option>'; }).join('') + '</select><span class="small">' + dl.length + ' ' + esc(t('s.dict')) + '</span></div>';
+    h += '<div class="tbl-wrap" style="margin-bottom:12px"><table class="tb" style="min-width:0"><tbody>';
+    dl.forEach(function(o){ h += '<tr><td style="width:90px" class="mono">' + esc(o.code) + '</td><td>' + esc(o.zh) + '</td><td class="muted">' + esc(o.en || '') + '</td><td class="r"><span class="btn sm gh" onclick="WB.delDict(\'' + dt + '\',\'' + o.code + '\')">' + ic('trash') + '</span></td></tr>'; });
+    h += '</tbody></table></div>';
+    h += '<div class="row g8 wrap"><input class="inp" id="dictZh" style="width:170px" placeholder="' + esc(t('s.zhName')) + '"><input class="inp" id="dictEn" style="width:170px" placeholder="' + esc(t('s.enName')) + '"><span class="btn pri" onclick="WB.addDict(\'' + dt + '\')">' + ic('plus') + esc(t('s.addDict')) + '</span></div></div>';
+  }
+  if (tab === 'data'){
+    var kb = Math.round(JSON.stringify(S).length / 1024);
+    h += '<div class="grid g2" style="max-width:900px"><div class="card"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.exportAll')) + '</b></div><p class="small">' + esc(t('s.storage')) + '：' + kb + ' KB · ' + S.leads.length + ' leads · ' + S.customers.length + ' customers · ' + S.deals.length + ' deals · ' + S.docs.length + ' docs</p><div class="row g8 wrap"><span class="btn pri" onclick="WB.exportAll()">' + ic('down') + esc(t('s.exportAll')) + '</span><span class="btn" onclick="document.getElementById(\'importPick\').click()">' + ic('up') + esc(t('s.importAll')) + '</span></div><input type="file" id="importPick" accept=".json,application/json" class="hidden"></div>';
+    h += '<div class="card"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.danger')) + '</b></div><p class="small">' + esc(t('s.localNoteBody')) + '</p><div class="row g8 wrap"><span class="btn" onclick="WB.resetData()">' + ic('refresh') + esc(t('s.reset')) + '</span><span class="btn danger" onclick="WB.clearAll()">' + ic('trash') + esc(t('s.clearAll')) + '</span></div></div></div>';
+  }
+  if (tab === 'about'){
+    h += '<div class="card" style="max-width:760px"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.localNote')) + '</b></div><p class="small" style="line-height:1.8">' + esc(t('s.localNoteBody')) + '</p><p class="small" style="line-height:1.8">' + (lang === 'en' ? 'Included in the local edition: Dashboard, Leads, Customers 360, Outreach, Pipeline, Docs Hub, Analytics, Settings, and a local AI Copilot (template drafts + copyable prompts). Content Hub and Events belong to phase 2.' : '本地版包含：作战台、线索中心、客户 360、触达中心、商机管道、文档知识库、数据看板、系统设置，以及本地 AI 助手（模板草稿 + 可复制提示词）。内容中心与展会活动属于二期功能。') + '</p><p class="small">v1.0 · 2026-12-28 · ' + (lang === 'en' ? 'Single-file HTML, works offline' : '单文件 HTML，离线可用') + '</p></div>';
+  }
+  return h;
+};
+
+/* ---------------- IndexedDB file store ---------------- */
+function idbOpen(){ return new Promise(function(res, rej){ var rq = indexedDB.open('bipv_wb_files', 1); rq.onupgradeneeded = function(){ if (!rq.result.objectStoreNames.contains('files')) rq.result.createObjectStore('files'); }; rq.onsuccess = function(){ res(rq.result); }; rq.onerror = function(){ rej(rq.error); }; }); }
+function filePut(id, blob){ return idbOpen().then(function(db){ return new Promise(function(res, rej){ var tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put(blob, id); tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); }; }); }); }
+function fileGet(id){ return idbOpen().then(function(db){ return new Promise(function(res, rej){ var rq = db.transaction('files').objectStore('files').get(id); rq.onsuccess = function(){ res(rq.result); }; rq.onerror = function(){ rej(rq.error); }; }); }); }
+function fileDel(id){ return idbOpen().then(function(db){ return new Promise(function(res){ var tx = db.transaction('files', 'readwrite'); tx.objectStore('files').delete(id); tx.oncomplete = function(){ res(); }; tx.onerror = function(){ res(); }; }); }); }
+
+/* ---------------- handlers: global ---------------- */
+var WB = {};
+WB.go = function(h){ go(h); };
+WB.closeModal = closeModal;
+WB.closeDrawer = closeDrawer;
+WB.enter = function(){ var n = (document.getElementById('gName').value || '').trim() || 'Shelley'; S.user.name = n; S.user.role = document.getElementById('gRole').value; S.entered = true; save(); renderAll(); };
+WB.logout = function(){ S.entered = false; save(); renderAll(); };
+WB.gSearch = function(v){
+  var box = document.getElementById('gres'); if (!box) return;
+  var q = (v || '').trim().toLowerCase();
+  if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  var res = [];
+  S.customers.forEach(function(c){ if ((c.name + ' ' + (c.website || '') + ' ' + dname(S.dicts.country, c.country)).toLowerCase().indexOf(q) >= 0) res.push({t:'c', id:c.id, n:c.name, s:dname(S.dicts.country, c.country)}); });
+  S.leads.forEach(function(l){ if ((l.company + ' ' + (l.contact || '') + ' ' + (l.email || '')).toLowerCase().indexOf(q) >= 0) res.push({t:'l', id:l.id, n:l.company, s:(l.contact || '') + ' · ' + dname(S.dicts.country, l.country)}); });
+  S.deals.forEach(function(d){ if ((d.title || '').toLowerCase().indexOf(q) >= 0) res.push({t:'d', id:d.id, n:d.title, s:money(d.amount, d.currency)}); });
+  S.docs.forEach(function(d){ if ((d.name || '').toLowerCase().indexOf(q) >= 0) res.push({t:'f', id:d.id, n:d.name, s:d.ver || ''}); });
+  var lab = {c: lang === 'en' ? 'Customer' : '客户', l: lang === 'en' ? 'Lead' : '线索', d: lang === 'en' ? 'Deal' : '商机', f: lang === 'en' ? 'Doc' : '文档'};
+  var h = '';
+  if (!res.length) h = '<div class="ge">' + esc(t('t.noData')) + '</div>';
+  else res.slice(0, 8).forEach(function(x){ h += '<div class="gi" onclick="WB.gOpen(\'' + x.t + '\',\'' + x.id + '\')"><span class="gt">' + lab[x.t] + '</span><span class="gn">' + esc(x.n) + '</span><span class="gs">' + esc(x.s || '') + '</span></div>'; });
+  box.innerHTML = h; box.classList.remove('hidden');
+};
+WB.gOpen = function(t, id){
+  var box = document.getElementById('gres'); if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+  var inp = document.getElementById('gq'); if (inp) inp.value = '';
+  if (t === 'c') go('/customer/' + id);
+  else if (t === 'l') { go('/leads'); openLeadModal(byId(S.leads, id)); }
+  else if (t === 'd') { go('/pipeline'); openDealModal(byId(S.deals, id), ''); }
+  else if (t === 'f') { go('/docs'); openDocModal(byId(S.docs, id)); }
+};
+WB.setLang = function(l){ lang = l; S.lang = l; document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN'; save(); renderAll(); };
+WB.topAction = function(act){
+  if (act === 'addLead') openLeadModal(null);
+  if (act === 'newCustomer') openCustomerModal(null);
+  if (act === 'addDeal') openDealModal(null, '');
+  if (act === 'addDoc') openDocModal(null);
+  if (act === 'addDealForCust') { var r = parseHash(); openDealModal(null, r.id); }
+};
+WB.toggleTask = function(id){ var x = byId(S.tasks, id); if (!x) return; x.done = !x.done; save(); renderAll(); };
+
+/* ---------------- handlers: leads ---------------- */
+WB.leadSearch = function(v){ UI.q = v; document.getElementById('leadRows').innerHTML = leadRows(); document.getElementById('leadCount').textContent = filteredLeads().length; };
+WB.leadFilter = function(k, v){ UI.lf[k] = v; renderAll(); };
+WB.clearLeadFilter = function(){ UI.lf = {}; UI.q = ''; renderAll(); };
+WB.openLead = function(id){ openLeadModal(id ? byId(S.leads, id) : null); };
+WB.saveLead = saveLead;
+WB.convertLead = convertLead;
+WB.delLead = delLead;
+WB.exportLeads = function(){
+  var rows = [['company','contact','title','email','phone','whatsapp','website','country','source','product','status','behavior','nextAction','nextDate','tags','note']];
+  S.leads.forEach(function(l){ rows.push([l.company, l.contact, l.title, l.email, l.phone, l.whatsapp, l.website, dname(S.dicts.country, l.country), dname(S.dicts.source, l.source), prodName(l.product), dname(S.dicts.status, l.status), l.behavior, l.nextAction, l.nextDate, (l.tags || []).join(';'), l.note]); });
+  download('leads-' + dstr() + '.csv', toCSV(rows), 'text/csv;charset=utf-8'); toast(lang === 'en' ? 'CSV exported' : '已导出 CSV');
+};
+WB.importLeads = function(){
+  var body = '<p class="small" style="margin:0 0 8px">' + (lang === 'en' ? 'Paste CSV rows (first row = headers) or choose a CSV file. Columns: company, contact, title, email, phone, whatsapp, website, country, source, product, nextAction, nextDate, tags, note.' : '粘贴 CSV 内容（首行为表头），或选择 CSV 文件。列名：company, contact, title, email, phone, whatsapp, website, country, source, product, nextAction, nextDate, tags, note。国家 / 来源 / 产品可写中文、英文或代码。') + '</p>';
+  body += '<textarea class="ta" id="impText" style="min-height:170px" placeholder="company,contact,email,country,source,product\nNordFassade GmbH,Lukas Weber,l.weber@nordfassade.de,德国,展会,碲化镉发电玻璃"></textarea>';
+  body += '<div class="row g8" style="margin-top:10px"><span class="btn" onclick="WB.importFilePick()">' + ic('up') + (lang === 'en' ? 'Choose CSV file' : '选择 CSV 文件') + '</span><span class="btn gh" onclick="WB.copyImportHeader()">' + ic('copy') + (lang === 'en' ? 'Copy header row' : '复制表头') + '</span></div>';
+  var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.doImport()">' + (lang === 'en' ? 'Import' : '导入') + '</span>';
+  openModal(t('l.import'), body, foot, true);
+};
+WB.copyImportHeader = function(){ copyText('company,contact,title,email,phone,whatsapp,website,country,source,product,nextAction,nextDate,tags,note'); };
+WB.importFilePick = function(){ TMP.impPick = true; document.getElementById('filePick').click(); };
+WB.doImport = function(){ var txt = (document.getElementById('impText').value || '').trim(); if (!txt) { toast(t('t.noData'), true); return; } var n = importLeadsCSV(txt); closeModal(); toast(n ? (lang === 'en' ? n + ' leads imported' : '已导入 ' + n + ' 条线索') : t('s.importFail'), !n); };
+WB.parseLead = function(){
+  var body = '<p class="small" style="margin:0 0 8px">' + (lang === 'en' ? 'Paste a business card, email signature or chat message. Email, phone, website and a likely company name are extracted locally, then you can review before saving.' : '粘贴名片、邮件签名或聊天文本。本地自动提取邮箱、电话、网址与可能的公司名，进入表单后可修改再保存。') + '</p><textarea class="ta" id="parseText" style="min-height:150px" placeholder="Lukas Weber\nPurchasing Director\nNordFassade GmbH\nl.weber@nordfassade.de · +49 40 555 0182\nwww.nordfassade.de"></textarea>';
+  var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.doParse()">' + esc(t('l.parse')) + '</span>';
+  openModal(t('l.parse'), body, foot);
+};
+WB.doParse = function(){
+  var txt = (document.getElementById('parseText').value || '');
+  var email = (txt.match(/[\w.+-]+@[\w-]+\.[\w.-]+/) || [''])[0];
+  var web = (txt.match(/(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.(?:com|cn|de|it|fr|es|nl|sa|ae|vn|us|net|org|io|co|ch)\b/i) || [''])[0];
+  if (web && web === email.split('@')[1]) web = '';
+  var phone = (txt.match(/(?:\+?\d[\d\s-]{7,}\d)/) || [''])[0].trim();
+  var lines = txt.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+  var comp = '';
+  for (var i = 0; i < lines.length; i++){ if (/(GmbH|Ltd|LLC|Inc|Co\.|Corp|Srl|SARL|AG|集团|公司|事务所|设计院|科技|能源)/i.test(lines[i]) && lines[i].indexOf('@') < 0) { comp = lines[i]; break; } }
+  if (!comp && lines.length) comp = lines[0].slice(0, 40);
+  var name = lines.length ? lines[0] : '';
+  if (name === comp) name = lines[1] || '';
+  if (/@|\d{5,}|www\.|http/i.test(name)) name = '';
+  TMP.parsed = {company: comp, contact: name, email: email, phone: phone, website: web.replace(/^https?:\/\//, ''), source: 'other', country: '', product: '', status: 'new', behavior: 10, tags: [], note: (lang === 'en' ? 'Parsed from text' : '来自文本解析') + '：' + txt.slice(0, 120)};
+  closeModal(); openLeadModal(TMP.parsed);
+};
+
+/* ---------------- handlers: customers ---------------- */
+WB.custSearch = function(v){ UI.cq = v; var box = document.getElementById('custList'); if (box) box.innerHTML = customerListHTML(S.customers.filter(function(c){ var q = v.trim().toLowerCase(); return !q || (c.name + ' ' + (c.industry || '') + ' ' + dname(S.dicts.country, c.country)).toLowerCase().indexOf(q) >= 0; })); };
+WB.custTab = function(tb){ UI.ctab = tb; renderAll(); };
+function openCustomerModal(c){
+  var isNew = !c; c = c || {name:'', industry:'', country:'', website:'', size:'', lang:'', source:'', notes:''};
+  var body = '<div class="form-grid">';
+  body += '<div class="fld full"><label>' + esc(t('f.company')) + ' <span class="req">*</span></label><input class="inp" id="cuName" value="' + esc(c.name) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('c.industry')) + '</label><select class="sel" id="cuInd">' + optDict(S.dicts.industry, c.industry, '—') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('f.country')) + '</label><select class="sel" id="cuCountry">' + optDict(S.dicts.country, c.country, '—') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('f.website')) + '</label><input class="inp" id="cuWeb" value="' + esc(c.website || '') + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('c.size')) + '</label><input class="inp" id="cuSize" value="' + esc(c.size || '') + '" placeholder="11–50 / 51–200"></div>';
+  body += '<div class="fld"><label>' + esc(t('c.lang')) + '</label><input class="inp" id="cuLang" value="' + esc(c.lang || '') + '" placeholder="English / Deutsch"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.source')) + '</label><select class="sel" id="cuSource">' + optDict(S.dicts.source, c.source, '—') + '</select></div>';
+  body += '<div class="fld full"><label>' + esc(t('c.notes')) + '</label><textarea class="ta" id="cuNotes">' + esc(c.notes || '') + '</textarea></div></div>';
+  openModal(isNew ? t('c.new') : t('btn.edit'), body, '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.saveCustomer(\'' + (c.id || '') + '\')">' + esc(t('btn.save')) + '</span>', true);
+}
+WB.openCustomer = function(id){ openCustomerModal(id ? byId(S.customers, id) : null); };
+WB.saveCustomer = function(id){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  var name = v('cuName'); if (!name) { toast(t('c.needName'), true); return; }
+  var d = {name:name, industry:v('cuInd'), country:v('cuCountry'), website:v('cuWeb'), size:v('cuSize'), lang:v('cuLang'), source:v('cuSource'), notes:v('cuNotes')};
+  if (id) { var c = byId(S.customers, id); if (c) for (var k in d) c[k] = d[k]; }
+  else { d.id = uid(); d.createdAt = dstr(); d.research = {}; S.customers.unshift(d); }
+  save(); closeModal(); renderAll(); toast(t('t.saved'));
+};
+WB.delCustomer = function(id){
+  if (!confirm(t('c.delConfirm'))) return;
+  S.customers = S.customers.filter(function(c){ return c.id !== id; });
+  S.contacts = S.contacts.filter(function(k){ return k.customerId !== id; });
+  S.records = S.records.filter(function(r){ return r.customerId !== id; });
+  S.deals = S.deals.filter(function(d){ return d.customerId !== id; });
+  S.tasks.forEach(function(x){ if (x.customerId === id) { x.customerId = ''; x.dealId = ''; } });
+  save(); toast(t('t.deleted')); go('/customers');
+};
+function openContactModal(id, cid){
+  var k = id ? byId(S.contacts, id) : {name:'', title:'', role:'other', email:'', phone:'', whatsapp:''};
+  var body = '<div class="form-grid">';
+  body += '<div class="fld"><label>' + esc(t('c.contactName')) + ' <span class="req">*</span></label><input class="inp" id="ctName" value="' + esc(k.name) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('c.contactTitle')) + '</label><input class="inp" id="ctTitle" value="' + esc(k.title || '') + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('c.contactRole')) + '</label><select class="sel" id="ctRole">' + optDict(S.dicts.role, k.role) + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('c.contactEmail')) + '</label><input class="inp" id="ctEmail" value="' + esc(k.email || '') + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('c.contactPhone')) + '</label><input class="inp" id="ctPhone" value="' + esc(k.phone || '') + '"></div>';
+  body += '<div class="fld"><label>WhatsApp</label><input class="inp" id="ctWa" value="' + esc(k.whatsapp || '') + '"></div></div>';
+  openModal(t('c.addContact'), body, '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.saveContact(\'' + (k.id || '') + '\',\'' + cid + '\')">' + esc(t('btn.save')) + '</span>', true);
+}
+WB.openContact = openContactModal;
+WB.saveContact = function(id, cid){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  var name = v('ctName'); if (!name) { toast(t('c.needName'), true); return; }
+  var d = {name:name, title:v('ctTitle'), role:v('ctRole'), email:v('ctEmail'), phone:v('ctPhone'), whatsapp:v('ctWa'), customerId:cid};
+  if (id) { var k = byId(S.contacts, id); if (k) for (var x in d) k[x] = d[x]; } else { d.id = uid(); S.contacts.push(d); }
+  save(); closeModal(); renderAll(); toast(t('t.saved'));
+};
+WB.delContact = function(id, cid){ if (!confirm(t('btn.delete') + '?')) return; S.contacts = S.contacts.filter(function(k){ return k.id !== id; }); save(); renderAll(); toast(t('t.deleted')); };
+WB.focusRecord = function(){ var el = document.getElementById('recText'); if (el) el.focus(); };
+WB.addRecord = function(cid){
+  var el = document.getElementById('recText'), ty = document.getElementById('recType');
+  var txt = el ? el.value.trim() : ''; if (!txt) return;
+  S.records.push({id: uid(), customerId: cid, type: ty ? ty.value : 'note', content: txt, at: new Date().toISOString()});
+  save(); renderAll(); toast(t('t.saved'));
+};
+WB.delRecord = function(rid, cid){ S.records = S.records.filter(function(r){ return r.id !== rid; }); save(); renderAll(); toast(t('t.deleted')); };
+WB.saveResearch = function(cid){
+  var c = byId(S.customers, cid); if (!c) return; c.research = c.research || {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-res]'), function(el){ c.research[el.getAttribute('data-res')] = el.value.trim(); });
+  save(); toast(t('t.saved'));
+};
+WB.copyResearchPrompt = function(cid){
+  var c = byId(S.customers, cid); if (!c) return;
+  var ks = S.contacts.filter(function(k){ return k.customerId === cid; });
+  var rs = S.records.filter(function(r){ return r.customerId === cid; }).sort(function(a, b){ return (a.at || '') < (b.at || '') ? 1 : -1; }).slice(0, 5);
+  var lines = [];
+  lines.push(lang === 'en' ? 'You are a B2B sales research assistant. Research the following company and output a 10-point pre-sales briefing. Mark every point with a source or “to verify”; do not invent facts.' : '你是一位 B2B 外贸销售调研助手。请对以下客户做背调，输出 10 项售前简报；每条信息标注来源或「需核实」，无法确认的留空，不要编造。');
+  lines.push('');
+  lines.push('【客户 / Company】' + c.name + (c.website ? ' · ' + c.website : '') + ' · ' + dname(S.dicts.country, c.country) + (c.industry ? ' · ' + dname(S.dicts.industry, c.industry) : ''));
+  if (c.notes) lines.push('【备注】' + c.notes);
+  if (ks.length) lines.push('【联系人】' + ks.map(function(k){ return k.name + ' / ' + (k.title || '') + ' / ' + k.email; }).join('；'));
+  if (rs.length) lines.push('【最近互动】\n' + rs.map(function(r){ return '- ' + fmtDate(r.at) + ' ' + dname(S.dicts.rtype, r.type) + '：' + r.content; }).join('\n'));
+  lines.push('【我方产品】碲化镉发电玻璃（幕墙 / 采光顶）、钙钛矿发电玻璃（彩色可调）、柔性钙钛矿组件（既有屋面 / 车棚）');
+  lines.push('');
+  lines.push(lang === 'en' ? 'Output the 10 items in order:' : '请按以下 10 项输出：');
+  RES_ITEMS.forEach(function(it, i){ lines.push((i + 1) + '. ' + dn(it)); });
+  copyText(lines.join('\n'));
+};
+
+/* ---------------- handlers: deals ---------------- */
+function openDealModal(id, custId){
+  if (!S.customers.length) { toast(lang === 'en' ? 'Create or convert a customer first' : '请先创建或转化一个客户', true); return; }
+  var d = id ? byId(S.deals, id) : {title:'', customerId: custId || (S.customers[0] || {}).id, stage:'contact', amount:'', currency:'USD', winRate:10, expectedDate:addDays(30), product:'cdte', nextStep:'', lostReason:''};
+  var body = '<div class="form-grid">';
+  body += '<div class="fld full"><label>' + esc(t('p.titleF')) + ' <span class="req">*</span></label><input class="inp" id="dlTitle" value="' + esc(d.title) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('p.customer')) + ' <span class="req">*</span></label><select class="sel" id="dlCust">' + S.customers.map(function(c){ return '<option value="' + c.id + '"' + (c.id === d.customerId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('p.stage')) + '</label><select class="sel" id="dlStage" onchange="WB.dealStageChange()">' + optDict(S.dicts.stage, d.stage) + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('p.amount')) + '</label><input class="inp" id="dlAmount" type="number" min="0" value="' + esc(d.amount) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('p.currency')) + '</label><select class="sel" id="dlCur">' + ['USD','EUR','CNY','GBP','AED'].map(function(x){ return '<option' + (d.currency === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('p.win')) + ' %</label><input class="inp" id="dlWin" type="number" min="0" max="100" value="' + esc(d.winRate) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('p.expectedDate')) + '</label><input class="inp" id="dlExp" type="date" value="' + esc(d.expectedDate || '') + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('p.product')) + '</label><select class="sel" id="dlProd">' + optDict(S.dicts.product, d.product, '—') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('p.nextStep')) + '</label><input class="inp" id="dlNext" value="' + esc(d.nextStep || '') + '"></div>';
+  body += '<div class="fld full" id="dlLostWrap" style="' + (d.stage === 'lost' ? '' : 'display:none') + '"><label>' + esc(t('p.lostReason')) + ' <span class="req">*</span></label><select class="sel" id="dlLost">' + optDict(S.dicts.lostReason, d.lostReason, '—') + '</select></div>';
+  body += '</div>';
+  var foot = (id ? '<span class="btn danger" onclick="WB.delDeal(\'' + id + '\')">' + esc(t('btn.delete')) + '</span>' : '') + '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.saveDeal(\'' + (d.id || '') + '\')">' + esc(t('btn.save')) + '</span>';
+  openModal(id ? t('btn.edit') + ' · ' + d.title : t('p.new'), body, foot, true);
+}
+WB.openDeal = function(id, cid){ if (TMP.justDragged) { TMP.justDragged = false; return; } openDealModal(id || null, cid || ''); };
+WB.dealStageChange = function(){ var st = document.getElementById('dlStage').value; var w = document.getElementById('dlLostWrap'); if (w) w.style.display = st === 'lost' ? '' : 'none'; var sd = byId(S.dicts.stage, st); var wi = document.getElementById('dlWin'); if (sd && wi) wi.value = sd.win; };
+WB.saveDeal = function(id){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  var title = v('dlTitle'), cid = v('dlCust'), stage = v('dlStage');
+  if (!title) { toast(t('p.needTitle'), true); return; }
+  if (!cid) { toast(t('p.needCust'), true); return; }
+  var lost = v('dlLost');
+  if (stage === 'lost' && !lost) { toast(t('p.needLost'), true); return; }
+  var st = byId(S.dicts.stage, stage);
+  var win = Number(v('dlWin')); if (isNaN(win)) win = st ? st.win : 10;
+  if (stage === 'lost') win = 0; if (stage === 'won') win = 100;
+  var d = {title:title, customerId:cid, stage:stage, amount:Number(v('dlAmount')) || 0, currency:v('dlCur'), winRate:Math.max(0, Math.min(100, win)), expectedDate:v('dlExp'), product:v('dlProd'), nextStep:v('dlNext'), lostReason:stage === 'lost' ? lost : ''};
+  if (id) { var o = byId(S.deals, id); if (o) for (var k in d) o[k] = d[k]; } else { d.id = uid(); d.createdAt = dstr(); S.deals.unshift(d); }
+  save(); closeModal(); renderAll(); toast(t('t.saved'));
+};
+WB.delDeal = function(id){ if (!confirm(t('p.delConfirm'))) return; S.deals = S.deals.filter(function(d){ return d.id !== id; }); save(); closeModal(); renderAll(); toast(t('t.deleted')); };
+WB.dragStart = function(e, id){ TMP.dragId = id; TMP.justDragged = true; e.currentTarget.classList.add('drag'); try { e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed = 'move'; } catch(x){} };
+WB.dragEnd = function(e){ e.currentTarget.classList.remove('drag'); setTimeout(function(){ TMP.justDragged = false; }, 80); };
+WB.dragOver = function(e){ e.preventDefault(); e.currentTarget.classList.add('over'); };
+WB.dragLeave = function(e){ e.currentTarget.classList.remove('over'); };
+WB.drop = function(e, stage){
+  e.preventDefault(); e.currentTarget.classList.remove('over');
+  var id = TMP.dragId || (e.dataTransfer && e.dataTransfer.getData('text/plain')); TMP.dragId = '';
+  var d = byId(S.deals, id); if (!d || d.stage === stage) return;
+  if (stage === 'lost') {
+    TMP.lostId = id;
+    openModal(t('p.lostPrompt'), '<div class="fld"><label>' + esc(t('p.lostReason')) + ' <span class="req">*</span></label><select class="sel" id="lostSel">' + optDict(S.dicts.lostReason, d.lostReason || '') + '</select></div><p class="small" style="margin:8px 0 0">' + esc(d.title) + '</p>', '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.confirmLost()">' + esc(t('btn.confirm')) + '</span>');
+    return;
+  }
+  moveDeal(d, stage);
+};
+WB.confirmLost = function(){
+  var d = byId(S.deals, TMP.lostId); var r = (document.getElementById('lostSel') || {}).value || '';
+  if (!r) { toast(t('p.needLost'), true); return; }
+  d.stage = 'lost'; d.winRate = 0; d.lostReason = r; closeModal(); save(); renderAll(); toast(t('p.stageChanged'));
+};
+function moveDeal(d, stage){
+  var st = byId(S.dicts.stage, stage);
+  d.stage = stage; d.winRate = stage === 'won' ? 100 : (st ? st.win : d.winRate);
+  if (stage !== 'lost') d.lostReason = '';
+  save(); renderAll(); toast(t('p.stageChanged'));
+}
+
+/* ---------------- handlers: outreach ---------------- */
+WB.selTpl = function(id){ UI.selTpl = id; renderAll(); };
+WB.oTplScen = function(v){ UI.oscen = v; renderAll(); };
+WB.tplCust = function(v){ UI.selCust = v; renderAll(); };
+function openTplModal(){
+  var body = '<div class="form-grid">';
+  body += '<div class="fld full"><label>' + esc(t('o.newTpl')) + ' <span class="req">*</span></label><input class="inp" id="ntName" placeholder="Cold Intro · Skylight"></div>';
+  body += '<div class="fld"><label>' + esc(t('o.scenario')) + '</label><select class="sel" id="ntScen">' + optDict(S.dicts.scenario, 'cold') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('o.channel')) + '</label><select class="sel" id="ntChan">' + optDict(S.dicts.channel, 'email') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('o.lang')) + '</label><select class="sel" id="ntLang"><option value="en">English</option><option value="zh">中文</option></select></div>';
+  body += '<div class="fld full"><label>' + esc(t('o.subject')) + '</label><input class="inp" id="ntSubj"></div>';
+  body += '<div class="fld full"><label>' + esc(t('o.body')) + ' <span class="req">*</span></label><textarea class="ta" id="ntBody" style="min-height:150px" placeholder="Hi {{contact}}, ..."></textarea></div></div>';
+  openModal(t('o.newTpl'), body, '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.createTpl()">' + esc(t('btn.save')) + '</span>', true);
+}
+WB.openTpl = openTplModal;
+WB.createTpl = function(){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  var name = v('ntName'), body = v('ntBody'); if (!name || !body) { toast(t('o.needName'), true); return; }
+  var o = {id: uid(), name:name, scenario:v('ntScen'), channel:v('ntChan'), lang:v('ntLang'), subject:v('ntSubj'), body:body, uses:0};
+  S.templates.unshift(o); save(); closeModal(); UI.selTpl = o.id; renderAll(); toast(t('t.saved'));
+};
+WB.saveTpl = function(id){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  var o = byId(S.templates, id); if (!o) return;
+  var name = v('tplName'), body = v('tplBody'); if (!name || !body) { toast(t('o.needName'), true); return; }
+  o.name = name; o.scenario = v('tplScen'); o.channel = v('tplChan'); o.lang = v('tplLang'); o.subject = v('tplSubj'); o.body = body;
+  save(); renderAll(); toast(t('t.saved'));
+};
+WB.delTpl = function(id){ if (!confirm(t('o.tplDelConfirm'))) return; S.templates = S.templates.filter(function(x){ return x.id !== id; }); if (UI.selTpl === id) UI.selTpl = null; save(); renderAll(); toast(t('t.deleted')); };
+function filledTpl(tpl){
+  var cust = tplCustomer(), contact = cust ? primaryContact(cust.id) : null;
+  return (tpl.subject ? fillTpl(tpl.subject, cust, contact) + '\n\n' : '') + fillTpl(tpl.body, cust, contact);
+}
+WB.copyTpl = function(id){ var tpl = byId(S.templates, id); if (tpl) copyText(filledTpl(tpl)); };
+WB.markSent = function(id){
+  var tpl = byId(S.templates, id), c = tplCustomer(); if (!c) { toast(t('o.needCust'), true); return; }
+  tpl.uses = (tpl.uses || 0) + 1;
+  var ty = {email:'email', whatsapp:'whatsapp', linkedin:'linkedin', facebook:'social', instagram:'social', video:'social'}[tpl.channel] || 'note';
+  var body = fillTpl(tpl.body, c, primaryContact(c.id));
+  S.records.push({id: uid(), customerId: c.id, type: ty, content: '[' + tpl.name + '] ' + body.replace(/\s+/g, ' ').slice(0, 120), at: new Date().toISOString()});
+  save(); renderAll(); toast(t('o.sent'));
+};
+WB.genSeqTasks = function(){
+  var sel = document.getElementById('seqCust'); var cid = sel ? sel.value : '';
+  if (!cid) { toast(t('o.needCust'), true); return; }
+  var c = byId(S.customers, cid);
+  SEQ_STEPS.forEach(function(st){ S.tasks.push({id: uid(), title: 'D' + st.d + ' · ' + dn(st) + ' — ' + (c ? c.name : ''), customerId: cid, dealId: '', due: addDays(st.d), done: false}); });
+  save(); renderAll(); toast(t('o.tasksGen', {n: SEQ_STEPS.length}));
+};
+
+/* ---------------- handlers: docs ---------------- */
+WB.docSearch = function(v){ UI.dq = v; var box = document.getElementById('docList'); if (box) box.innerHTML = docListHTML(docFiltered()); };
+function docFiltered(){ var q = (UI.dq || '').trim().toLowerCase(), f = UI.df || {}; return S.docs.filter(function(d){ return (!q || d.name.toLowerCase().indexOf(q) >= 0) && (!f.cat || d.cat === f.cat) && (!f.status || d.status === f.status); }); }
+WB.docFilter = function(k, v){ UI.df = UI.df || {}; UI.df[k] = v; renderAll(); };
+function openDocModal(d){
+  var isNew = !d; d = d || {name:'', cat:'product', lang:'bi', ver:'v1.0', status:'draft', perm:'internal', reviewDate:addDays(90), note:''};
+  var body = '<div class="form-grid">';
+  body += '<div class="fld full"><label>' + esc(t('doc.name')) + ' <span class="req">*</span></label><input class="inp" id="dcName" value="' + esc(d.name) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('doc.cat')) + '</label><select class="sel" id="dcCat">' + optDict(S.dicts.dcat, d.cat) + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('doc.langF')) + '</label><select class="sel" id="dcLang">' + optDict(S.dicts.dlang, d.lang) + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('doc.ver')) + '</label><input class="inp" id="dcVer" value="' + esc(d.ver || '') + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('doc.status')) + '</label><select class="sel" id="dcStatus">' + optDict(S.dicts.dstatus, d.status) + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('doc.perm')) + '</label><select class="sel" id="dcPerm">' + optDict(S.dicts.dperm, d.perm) + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('doc.reviewDate')) + '</label><input class="inp" id="dcReview" type="date" value="' + esc(d.reviewDate || '') + '"></div>';
+  body += '<div class="fld full"><label>' + esc(t('doc.note')) + '</label><textarea class="ta" id="dcNote">' + esc(d.note || '') + '</textarea></div></div>';
+  openModal(isNew ? t('doc.register') : t('btn.edit'), body, '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.saveDoc(\'' + (d.id || '') + '\')">' + esc(t('btn.save')) + '</span>', true);
+}
+WB.openDoc = function(id){ openDocModal(id ? byId(S.docs, id) : null); };
+WB.saveDoc = function(id){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  var name = v('dcName'); if (!name) { toast(t('doc.needName'), true); return; }
+  var d = {name:name, cat:v('dcCat'), lang:v('dcLang'), ver:v('dcVer'), status:v('dcStatus'), perm:v('dcPerm'), reviewDate:v('dcReview'), note:v('dcNote')};
+  if (id) { var o = byId(S.docs, id); if (o) for (var k in d) o[k] = d[k]; } else { d.id = uid(); d.file = null; d.code = ''; S.docs.unshift(d); }
+  save(); closeModal(); renderAll(); toast(t('doc.saved'));
+};
+WB.delDoc = function(id){
+  if (!confirm(t('doc.delConfirm'))) return;
+  var o = byId(S.docs, id);
+  if (o && o.file) fileDel(id).catch(function(){});
+  S.docs = S.docs.filter(function(d){ return d.id !== id; }); save(); renderAll(); toast(t('t.deleted'));
+};
+WB.pickFile = function(id){ TMP.docId = id; document.getElementById('filePick').click(); };
+function onFilePicked(f){
+  var id = TMP.docId, doc = byId(S.docs, id); if (!doc) return;
+  if (f.size > 20 * 1024 * 1024) { toast(t('doc.tooBig'), true); return; }
+  filePut(id, f).then(function(){ doc.file = {name: f.name, size: f.size, type: f.type || ''}; save(); renderAll(); toast(t('doc.uploaded')); }).catch(function(){ toast(t('doc.uploadFail'), true); });
+}
+WB._onFile = function(f, id){ if (id) TMP.docId = id; onFilePicked(f); };
+WB._fileGet = function(id){ return fileGet(id); };
+WB.downloadDoc = function(id){
+  var doc = byId(S.docs, id); if (!doc || !doc.file) return;
+  fileGet(id).then(function(blob){ if (!blob) { toast(t('doc.uploadFail'), true); return; } var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = doc.file.name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }).catch(function(){ toast(t('doc.uploadFail'), true); });
+};
+WB.previewDoc = function(id){
+  var doc = byId(S.docs, id); if (!doc || !doc.file) return;
+  var ty = doc.file.type || '';
+  if (!/^image\//.test(ty) && ty !== 'application/pdf' && !/\.(png|jpe?g|gif|webp|pdf)$/i.test(doc.file.name)) { toast(t('doc.noPreview'), true); return; }
+  fileGet(id).then(function(blob){ if (!blob) { toast(t('doc.uploadFail'), true); return; } var url = URL.createObjectURL(blob); window.open(url, '_blank'); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); }).catch(function(){ toast(t('doc.uploadFail'), true); });
+};
+
+/* ---------------- handlers: settings ---------------- */
+WB.sTab = function(tb){ UI.stab = tb; renderAll(); };
+WB.saveProfile = function(){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  S.user.name = v('stName') || 'Shelley'; S.user.title = v('stTitle'); S.user.company = v('stCompany'); S.user.signature = v('stSign');
+  var l = v('stLang'); if (l && l !== lang) { lang = l; S.lang = l; document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN'; }
+  save(); renderAll(); toast(t('s.saved'));
+};
+WB.saveScore = function(){
+  var h = Number(document.getElementById('stHot').value), w = Number(document.getElementById('stWarm').value);
+  if (isNaN(h) || isNaN(w) || w >= h || w < 0 || h > 100) { toast(lang === 'en' ? 'Warm must be lower than Hot' : '「温」阈值必须小于「热」阈值', true); return; }
+  S.settings.hot = h; S.settings.warm = w; save(); renderAll(); toast(t('s.saved'));
+};
+WB.setDictType = function(v){ UI.dtype = v; renderAll(); };
+WB.addDict = function(type){
+  function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
+  var zh = v('dictZh'), en = v('dictEn'); if (!zh) { toast(t('s.needName'), true); return; }
+  var code = 'c' + uid().slice(1, 6);
+  S.dicts[type].push({code: code, zh: zh, en: en || zh, tag: 'gray', w: type === 'country' ? 14 : undefined});
+  save(); renderAll(); toast(t('t.saved'));
+};
+WB.delDict = function(type, code){
+  var used = false;
+  if (type === 'source') used = S.leads.some(function(l){ return l.source === code; }) || S.customers.some(function(c){ return c.source === code; });
+  if (type === 'country') used = S.leads.some(function(l){ return l.country === code; }) || S.customers.some(function(c){ return c.country === code; });
+  if (type === 'product') used = S.leads.some(function(l){ return l.product === code; }) || S.deals.some(function(d){ return d.product === code; });
+  if (type === 'industry') used = S.customers.some(function(c){ return c.industry === code; });
+  if (type === 'lostReason') used = S.deals.some(function(d){ return d.lostReason === code; });
+  if (type === 'status' || type === 'stage' || type === 'role') used = true;
+  if (used) { toast(t('s.inUse'), true); return; }
+  S.dicts[type] = S.dicts[type].filter(function(o){ return o.code !== code; }); save(); renderAll(); toast(t('t.deleted'));
+};
+WB.exportAll = function(){ download('bipv-workbench-backup-' + dstr().replace(/-/g, '') + '.json', JSON.stringify(S, null, 1), 'application/json'); toast(t('s.exportAll')); };
+function importFile(f){
+  var fr = new FileReader();
+  fr.onload = function(){
+    try {
+      var o = JSON.parse(fr.result);
+      if (!o || o.v !== 1 || !Array.isArray(o.leads)) { toast(t('s.importFail'), true); return; }
+      var entered = S.entered; S = o; S.entered = entered || true; lang = S.lang || 'zh'; document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      if (!S.dicts) S.dicts = JSON.parse(JSON.stringify(DICT_INIT)); if (!S.settings) S.settings = {hot:70, warm:40};
+      save(); renderAll(); toast(t('s.imported'));
+    } catch(e){ toast(t('s.importFail'), true); }
+  };
+  fr.readAsText(f);
+}
+WB.resetData = function(){ if (!confirm(t('s.resetConfirm'))) return; S = seedData(); S.entered = true; S.user = S.user || {}; lang = S.lang || 'zh'; save(); renderAll(); toast(t('s.reset')); };
+WB.clearAll = function(){
+  if (!confirm(t('s.clearConfirm'))) return;
+  var base = seedData(); base.leads = []; base.customers = []; base.contacts = []; base.records = []; base.deals = []; base.tasks = []; base.docs = [];
+  base.entered = true; S = base; save(); renderAll(); toast(t('t.deleted'));
+};
+
+/* ---------------- AI copilot (local) ---------------- */
+function aiCust(){ return byId(S.customers, UI.aiCust); }
+function renderAI(){
+  if (!UI.aiCust && S.customers.length) UI.aiCust = S.customers[0].id;
+  var cid = UI.aiCust || '', ty = UI.aiType || 'cold';
+  var h = '<div class="mhead"><b>' + esc(t('ai.title')) + '</b><span class="btn sm gh" onclick="WB.closeDrawer()">' + ic('x') + '</span></div><div class="mbody" style="overflow-y:auto;flex:1">';
+  h += '<div class="note gold" style="margin-bottom:12px">' + esc(t('ai.note')) + '</div>';
+  h += '<div class="fld" style="margin-bottom:10px"><label>' + esc(t('ai.pickCust')) + '</label><select class="sel" id="aiCust" onchange="WB.aiCustChange(this.value)">' + (S.customers.length ? S.customers.map(function(c){ return '<option value="' + c.id + '"' + (c.id === cid ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') : '<option value="">' + esc(t('c.empty')) + '</option>') + '</select></div>';
+  h += '<div class="fld" style="margin-bottom:10px"><label>' + esc(t('ai.type')) + '</label><select class="sel" id="aiType" onchange="WB.aiTypeChange(this.value)"><option value="cold"' + (ty === 'cold' ? ' selected' : '') + '>' + esc(t('ai.cold')) + '</option><option value="follow"' + (ty === 'follow' ? ' selected' : '') + '>' + esc(t('ai.follow')) + '</option><option value="research"' + (ty === 'research' ? ' selected' : '') + '>' + esc(t('ai.research')) + '</option></select></div>';
+  h += '<div class="row g8 wrap" style="margin-bottom:12px"><span class="btn" onclick="WB.aiDraft()">' + ic('doc') + esc(t('ai.draft')) + '</span><span class="btn pri" onclick="WB.aiPrompt()">' + ic('spark') + esc(t('ai.promptBtn')) + '</span></div>';
+  h += '<div class="fld"><label>' + esc(t('ai.out')) + '</label><textarea class="ta" id="aiOut" style="min-height:240px;font-size:12px" placeholder="' + esc(t('ai.promptHint')) + '">' + esc(UI.aiOut || '') + '</textarea></div>';
+  h += '<div class="row g8" style="margin-top:8px"><span class="btn pri" onclick="WB.aiCopy()">' + ic('copy') + esc(t('btn.copy')) + '</span><span class="small">' + esc(t('ai.promptHint')) + '</span></div>';
+  h += '</div>';
+  openDrawer(h);
+}
+WB.openAI = function(){ renderAI(); };
+WB.aiCustChange = function(v){ UI.aiCust = v; };
+WB.aiTypeChange = function(v){ UI.aiType = v; };
+WB.aiDraft = function(){
+  var c = aiCust(); if (!c) { toast(t('ai.noCust'), true); return; }
+  var ty = UI.aiType || 'cold', contact = primaryContact(c.id), txt = '';
+  var head = (lang === 'en' ? '[Local template draft — no LLM]\n\n' : '【本地模板草稿 · 未调用大模型】\n\n');
+  if (ty === 'research') {
+    var r = c.research || {}; txt = (lang === 'en' ? '[Research checklist draft — fill in or copy the prompt]\n\n' : '【背调清单草稿 · 可直接填写或复制提示词交给 AI】\n\n');
+    RES_ITEMS.forEach(function(it, i){ txt += (i + 1) + '. ' + dn(it) + '：' + (r[it.k] ? r[it.k] : '（待补充）') + '\n'; });
+  } else {
+    var tpl = byId(S.templates, ty === 'cold' ? 't-cold' : 't-follow');
+    txt = head + (tpl.subject ? fillTpl(tpl.subject, c, contact) + '\n\n' : '') + fillTpl(tpl.body, c, contact);
+  }
+  UI.aiOut = txt; var el = document.getElementById('aiOut'); if (el) el.value = txt; toast(t('ai.draftNote'));
+};
+WB.aiPrompt = function(){
+  var c = aiCust(); if (!c) { toast(t('ai.noCust'), true); return; }
+  var ty = UI.aiType || 'cold', ks = S.contacts.filter(function(k){ return k.customerId === c.id; });
+  var rs = S.records.filter(function(r){ return r.customerId === c.id; }).sort(function(a, b){ return (a.at || '') < (b.at || '') ? 1 : -1; }).slice(0, 5);
+  var L = [];
+  if (lang === 'en') {
+    L.push(ty === 'research' ? 'You are a B2B sales research assistant. Produce a 10-point pre-sales briefing for the customer below. Mark each point with a source or "to verify"; do not invent facts.' : 'You are a B2B export sales assistant. Write an English ' + (ty === 'cold' ? 'cold outreach email' : 'follow-up email') + ' to the customer below.');
+    if (ty !== 'research') { L.push('Rules: professional, concise, no hype; use only the facts provided and mark anything uncertain as "to verify"; max 120 words; give 3 subject-line options; end with ONE clear question; sign as: ' + (S.user.signature || S.user.name) + '.'); }
+  } else {
+    L.push(ty === 'research' ? '你是一位 B2B 外贸销售调研助手。请对以下客户输出 10 项售前背调简报；每条标注来源或「需核实」，无法确认的留空，不要编造。' : '你是一位 B2B 外贸销售助手。请为以下客户撰写一封英文' + (ty === 'cold' ? '冷开发邮件' : '跟进邮件') + '。');
+    if (ty !== 'research') { L.push('要求：专业、简洁、不夸张；只使用我提供的事实，不确定的内容标注「待核实」；正文不超过 120 词；给出 3 个主题行候选；结尾只问一个明确问题；署名：' + (S.user.signature || S.user.name) + '。'); }
+  }
+  L.push('');
+  L.push('【客户档案 / Customer】');
+  L.push('- ' + c.name + (c.website ? ' | ' + c.website : '') + ' | ' + dname(S.dicts.country, c.country) + (c.industry ? ' | ' + dname(S.dicts.industry, c.industry) : '') + (c.size ? ' | ' + c.size : ''));
+  if (c.source) L.push('- ' + (lang === 'en' ? 'Source: ' : '来源：') + dn(byId(S.dicts.source, c.source)));
+  if (c.notes) L.push('- ' + (lang === 'en' ? 'Notes: ' : '备注：') + c.notes);
+  if (ks.length) { L.push('', '【联系人 / Contacts】'); ks.forEach(function(k){ L.push('- ' + k.name + ' | ' + (k.title || '') + ' | ' + dname(S.dicts.role, k.role) + ' | ' + (k.email || '') + (k.phone ? ' | ' + k.phone : '')); }); }
+  if (rs.length) { L.push('', '【最近互动 / Recent activity】'); rs.forEach(function(r){ L.push('- ' + fmtDate(r.at) + ' ' + dname(S.dicts.rtype, r.type) + ': ' + r.content); }); }
+  L.push('', '【我方产品 / Our products】');
+  L.push(lang === 'en' ? '- CdTe power-generating glass (curtain walls, skylights)\n- Perovskite power-generating glass (tunable colour and transparency)\n- Flexible perovskite modules (retrofit roofs, canopies)' : '- 碲化镉发电玻璃（幕墙、采光顶）\n- 钙钛矿发电玻璃（色彩与透光可调）\n- 柔性钙钛矿组件（既有屋面改造、车棚）');
+  L.push('');
+  if (ty === 'research') { L.push(lang === 'en' ? 'Output these 10 items in order:' : '请按以下 10 项输出：'); RES_ITEMS.forEach(function(it, i){ L.push((i + 1) + '. ' + dn(it)); }); }
+  else { L.push(lang === 'en' ? 'Output format:\nSubject lines (3 options):\n1. ...\nEmail body:\n...' : '输出格式：\n主题行候选（3 个）：\n1. ...\n邮件正文：\n...'); }
+  var txt = L.join('\n'); UI.aiOut = txt; var el = document.getElementById('aiOut'); if (el) el.value = txt; toast(t('ai.promptReady'));
+};
+WB.aiCopy = function(){ var el = document.getElementById('aiOut'); var v = el ? el.value : UI.aiOut; if (v) copyText(v); };
+
+WB.dbg = { byId: byId, score: leadScore, parseHash: parseHash };
+Object.defineProperty(WB, 'S', { get: function(){ return S; } });
+window.WB = WB;
+
+/* ---------------- init ---------------- */
+S = load(); lang = S.lang || 'zh'; document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+document.getElementById('filePick').addEventListener('change', function(e){ var f = e.target.files && e.target.files[0]; this.value = ''; if (!f) return; if (TMP.impPick) { TMP.impPick = false; var fr = new FileReader(); fr.onload = function(){ var ta = document.getElementById('impText'); if (ta) ta.value = fr.result; }; fr.readAsText(f); } else onFilePicked(f); });
+document.getElementById('modal').addEventListener('mousedown', function(e){ if (e.target === this) closeModal(); });
+document.getElementById('drawerMask').addEventListener('mousedown', function(e){ if (e.target === this) closeDrawer(); });
+document.addEventListener('mousedown', function(e){ var sr = e.target && e.target.closest ? e.target.closest('.top .sr') : null; if (!sr) { var b = document.getElementById('gres'); if (b) b.classList.add('hidden'); } });
+document.addEventListener('change', function(e){ if (e.target && e.target.id === 'importPick' && e.target.files && e.target.files[0]) { importFile(e.target.files[0]); e.target.value = ''; } });
+window.addEventListener('hashchange', function(){ UI.ctab = 'profile'; renderAll(); });
+renderAll();
+})();
+</script>
+</body>
+</html>
