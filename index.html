@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>发电玻璃获客营销工作台 · 本地版 v1.0</title>
+<title>发电玻璃获客营销工作台 · 本地版 v1.2</title>
 <style>
 :root{
   --navy:#0B2447;--navy2:#123A6B;--brand:#1D5FD6;--brand-soft:#EAF1FF;--gold:#E8962E;--gold-soft:#FFF3E0;
@@ -270,6 +270,26 @@ table.tb{width:100%;border-collapse:collapse;min-width:720px}
   .top .tt span{display:none}
   .hide-sm{display:none!important}
 }
+
+/* ---------- 发件邮箱 / 写邮件 ---------- */
+.ro-val{height:34px;display:flex;align-items:center;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail-log{margin:0;padding:10px 12px;background:#0E1B33;color:#D5E3F6;border-radius:9px;font:11px/1.7 Consolas,Menlo,monospace;max-height:250px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.mail-log .c{color:#F5C56B}.mail-log .s{color:#8FE3B4}.mail-log .i{color:#9CC1F5}.mail-log .e{color:#FF9D9D}
+.mstat{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;flex-wrap:wrap}
+.mdot{width:8px;height:8px;border-radius:50%;background:#C3CEDF;flex:none}
+.mdot.on{background:#12A150;box-shadow:0 0 0 3px rgba(18,161,80,.16)}
+.mdot.off{background:#E0564B;box-shadow:0 0 0 3px rgba(224,86,75,.14)}
+.note.ok{background:#EDFBF3;border-color:#A9E4C3;color:#0B6B43}
+.note.err{background:#FEF1F0;border-color:#F6C4BF;color:#A1281D}
+.note.info{background:#F3F8FF;border-color:#BFD6FF;color:#22467F}
+.act{display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.wxchip{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;margin-left:4px;border-radius:999px;background:#E8F7EF;color:#0B7A4B;font-size:11px;font-weight:600;vertical-align:middle;white-space:nowrap}
+.wxchip .ic{width:11px;height:11px;stroke-width:2.2}
+.wxbox{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #D6E0EE;border-radius:10px;background:#F7FAFF}
+.wxid{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:15px;color:#0B3B24;letter-spacing:.2px}
+.wxsteps{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;padding:10px 12px;border:1px dashed #C9D8EE;border-radius:10px;background:#F7FAFF}
+.wxstep{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#3B4A61;line-height:1.6}
+.wxstep b{flex:none;width:18px;height:18px;border-radius:50%;background:#1D5FD6;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 </style>
 </head>
 <body>
@@ -289,7 +309,7 @@ table.tb{width:100%;border-collapse:collapse;min-width:720px}
 (function(){
 'use strict';
 /* =====================================================================
-   发电玻璃获客营销工作台 · 本地版 v1.0
+   发电玻璃获客营销工作台 · 本地版 v1.2
    数据保存在本机浏览器：localStorage（业务数据）+ IndexedDB（文档文件）
    ===================================================================== */
 
@@ -306,13 +326,13 @@ var I18N = {
     'btn.save':'保存','btn.cancel':'取消','btn.delete':'删除','btn.edit':'编辑','btn.close':'关闭','btn.copy':'复制','btn.back':'返回','btn.confirm':'确认','btn.clear':'清除','btn.add':'添加',
     'd.kpi1':'本月新增线索','d.kpi2':'待办事项','d.kpi3':'进行中商机','d.kpi4':'加权预测金额','d.overdue':'条逾期','d.todo':'今日待办','d.todoEmpty':'今天没有待办，去线索中心看看','d.src':'渠道来源','d.mkt':'目标市场','d.stage':'商机阶段概览','d.noData':'暂无数据','d.quick':'快捷操作','d.qLead':'新建线索','d.qDeal':'新建商机','d.qTask':'新建待办','d.qTpl':'写开发信','d.allDone':'全部完成','d.pending':'未完成','d.won':'赢单金额','d.todoList':'待跟进任务','d.viewAll':'查看全部',
     'l.search':'搜索公司、联系人、邮箱…','l.all':'全部','l.new':'新建线索','l.import':'批量导入','l.export':'导出 CSV','l.parse':'解析文本','l.thCo':'客户 / 联系人','l.thCountry':'国家','l.thSource':'来源','l.thProduct':'意向产品','l.thScore':'评分','l.thTemp':'温度','l.thNext':'下一步','l.thStatus':'状态','l.thAct':'操作','l.empty':'还没有线索','l.emptySub':'点击「新建线索」，或从 CSV 导入 / 粘贴文本解析','l.hot':'热','l.warm':'温','l.cold':'冷','l.convert':'转客户','l.converted':'已转客户','l.delConfirm':'确认删除这条线索？','l.fTemp':'温度','l.count':'条','l.noResult':'没有符合条件的线索','l.clear':'清除筛选','l.overdue':'已逾期','l.noNext':'未设置下一步','l.pickCountry':'选择国家',
-    'f.company':'公司名称','f.contact':'联系人','f.title':'职位','f.email':'邮箱','f.phone':'电话 / WhatsApp','f.website':'网站','f.country':'国家 / 区域','f.source':'来源','f.product':'意向产品','f.status':'状态','f.behavior':'行为分（0–40）','f.behaviorTip':'互动热度：回复、询盘、下载资料等，按实际情况手动评估','f.nextAction':'下一步动作','f.nextDate':'下一步日期','f.tags':'标签','f.tagsTip':'多个标签用逗号分隔','f.note':'备注','f.required':'必填','f.optional':'选填','f.needCompany':'请填写公司名称','f.needSource':'请选择来源',
-    'c.title':'客户 360','c.search':'搜索客户、行业、国家…','c.empty':'还没有客户','c.emptySub':'在线索中心把线索转为客户，或直接新建客户','c.new':'新建客户','c.tabProfile':'档案','c.tabContacts':'联系人','c.tabTimeline':'互动时间线','c.tabDeals':'关联商机','c.tabResearch':'背调清单','c.addContact':'添加联系人','c.addRecord':'记录互动','c.noContact':'还没有联系人','c.noRecord':'还没有互动记录','c.noDeal':'还没有关联商机','c.recordType':'类型','c.recordContent':'内容','c.recordContentPh':'例如：已发送德国办公楼案例卡，对方约周四通话','c.researchTip':'逐项填写并保存，作为报价与谈判的依据；也可以复制背调提示词，交给任意 AI 助手生成初稿。','c.copyPrompt':'复制背调提示词','c.saveResearch':'保存背调','c.industry':'行业','c.size':'规模','c.lang':'沟通语言','c.back':'返回客户列表','c.notes':'备注','c.contactName':'姓名','c.contactTitle':'职位','c.contactRole':'角色','c.contactEmail':'邮箱','c.contactPhone':'电话 / WhatsApp','c.needName':'请填写名称','c.delConfirm':'确认删除该客户？联系人、互动记录与商机会一并删除。','c.dealTitle':'商机','c.lastAct':'最近互动','c.contacts':'联系人','c.openDeals':'进行中商机','c.researchItem':'背调项',
+    'f.company':'公司名称','f.contact':'联系人','f.title':'职位','f.email':'邮箱','f.wechat':'微信号','f.wechatPh':'WeChat ID（如 shelley_bipv）','f.phone':'电话 / WhatsApp','f.website':'网站','f.country':'国家 / 区域','f.source':'来源','f.product':'意向产品','f.status':'状态','f.behavior':'行为分（0–40）','f.behaviorTip':'互动热度：回复、询盘、下载资料等，按实际情况手动评估','f.nextAction':'下一步动作','f.nextDate':'下一步日期','f.tags':'标签','f.tagsTip':'多个标签用逗号分隔','f.note':'备注','f.required':'必填','f.optional':'选填','f.needCompany':'请填写公司名称','f.needSource':'请选择来源',
+    'c.title':'客户 360','c.search':'搜索客户、行业、国家…','c.empty':'还没有客户','c.emptySub':'在线索中心把线索转为客户，或直接新建客户','c.new':'新建客户','c.tabProfile':'档案','c.tabContacts':'联系人','c.tabTimeline':'互动时间线','c.tabDeals':'关联商机','c.tabResearch':'背调清单','c.addContact':'添加联系人','c.addRecord':'记录互动','c.noContact':'还没有联系人','c.noRecord':'还没有互动记录','c.noDeal':'还没有关联商机','c.recordType':'类型','c.recordContent':'内容','c.recordContentPh':'例如：已发送德国办公楼案例卡，对方约周四通话','c.researchTip':'逐项填写并保存，作为报价与谈判的依据；也可以复制背调提示词，交给任意 AI 助手生成初稿。','c.copyPrompt':'复制背调提示词','c.saveResearch':'保存背调','c.industry':'行业','c.size':'规模','c.lang':'沟通语言','c.back':'返回客户列表','c.notes':'备注','c.contactName':'姓名','c.contactTitle':'职位','c.contactRole':'角色','c.contactEmail':'邮箱','c.contactWechat':'微信号','c.contactPhone':'电话 / WhatsApp','c.needName':'请填写名称','c.delConfirm':'确认删除该客户？联系人、互动记录与商机会一并删除。','c.dealTitle':'商机','c.lastAct':'最近互动','c.contacts':'联系人','c.openDeals':'进行中商机','c.researchItem':'背调项',
     'p.title':'商机管道','p.new':'新建商机','p.total':'管道总额','p.weighted':'加权预测','p.won':'赢单金额','p.open':'进行中','p.empty':'把商机拖到下一阶段即可推进','p.lostPrompt':'输单原因（必填）','p.stageChanged':'阶段已更新','p.expected':'预计成交','p.win':'赢率','p.lostReason':'输单原因','p.amount':'金额','p.currency':'币种','p.titleF':'商机名称','p.customer':'客户','p.stage':'阶段','p.expectedDate':'预计成交日','p.nextStep':'下一步动作','p.product':'产品线','p.needTitle':'请填写商机名称','p.needCust':'请选择客户','p.needLost':'请填写输单原因','p.delConfirm':'确认删除该商机？','p.dropHint':'拖到此处',
     'o.title':'触达中心','o.sub':'Outreach','o.tpl':'模板库','o.newTpl':'新建模板','o.editTpl':'编辑模板','o.delTpl':'删除模板','o.scenario':'场景','o.channel':'渠道','o.lang':'语言','o.subject':'主题行','o.body':'正文','o.vars':'可用变量：{{contact}} 联系人 · {{company}} 公司 · {{product}} 产品 · {{title}} 职位 · {{me}} 我的署名','o.pickCust':'选择客户（自动填入变量）','o.preview':'预览','o.copy':'复制文本','o.copied':'已复制到剪贴板','o.markSent':'记录为已发送','o.sent':'已记入互动时间线','o.seq':'21 天跟进序列（7 触点）','o.seqTip':'选择客户后一键生成 7 个跟进待办；客户回复后请手动完成或删除剩余待办。','o.genTasks':'生成跟进待办','o.tasksGen':'已生成 {n} 个待办','o.needCust':'请先选择客户','o.needName':'请填写模板名称与正文','o.uses':'已使用 {n} 次','o.allScen':'全部场景','o.waNote':'WhatsApp / 社媒只做 1 对 1 话术，不做自动群发','o.tplDelConfirm':'确认删除该模板？','o.pickTpl':'从左侧选择一个模板','o.seqSteps':'序列步骤',
     'doc.title':'文档知识库','doc.upload':'上传文件','doc.register':'登记文档','doc.search':'搜索文档…','doc.thName':'文档名称','doc.thCat':'分类','doc.thLang':'语言','doc.thVer':'版本','doc.thStatus':'状态','doc.thPerm':'权限','doc.thReview':'复审日期','doc.thFile':'文件','doc.thAct':'操作','doc.empty':'还没有文档','doc.emptySub':'上传规格书、认证、案例、报价单等资料，集中管理','doc.download':'下载','doc.preview':'预览','doc.replace':'替换文件','doc.noFile':'未上传','doc.uploaded':'文件已保存到本机','doc.uploadFail':'文件保存失败','doc.tooBig':'文件超过 20MB，本地版无法保存','doc.reviewDue':'待复审','doc.fileName':'文件名','doc.size':'大小','doc.name':'文档名称','doc.cat':'分类','doc.status':'状态','doc.perm':'权限','doc.reviewDate':'下次复审日期','doc.note':'说明','doc.ver':'版本号','doc.langF':'语言','doc.delConfirm':'确认删除该文档及其本地文件？','doc.fileTip':'支持 PDF / PPT / DOCX / XLSX / 图片，单个文件不超过 20MB，保存在本机浏览器中','doc.needName':'请填写文档名称','doc.saved':'文档已保存','doc.fileReady':'已有文件','doc.pickFile':'选择文件','doc.noPreview':'该格式不支持直接预览，请下载查看',
     'a.title':'数据看板','a.sub':'Analytics','a.funnel':'转化漏斗','a.channel':'渠道效果','a.region':'区域分布','a.thSource':'来源','a.thLeads':'线索','a.thQual':'有效','a.thDeals':'商机','a.thWon':'赢单','a.thConv':'线索→赢单','a.thJudge':'判断与建议','a.total':'线索总数','a.qualRate':'有效线索率','a.replyHint':'有效 = 评分 ≥ 40（温 / 热）','a.empty':'暂无可分析的数据','a.period':'全部线索与商机 · 按首触来源归因','a.samples':'样本少，先积累','a.watch':'观察','a.good':'表现良好','a.stageDist':'商机阶段分布','a.leadsStage':'线索','a.qualStage':'有效线索','a.dealStage':'商机','a.wonStage':'赢单',
-    's.title':'系统设置','s.sub':'Settings','s.tabProfile':'个人资料','s.tabScore':'评分与温度','s.tabDict':'字典管理','s.tabData':'数据管理','s.tabAbout':'关于','s.name':'姓名','s.titleF':'职位 / 头衔','s.company':'公司名称','s.signature':'英文署名档','s.signatureTip':'用于开发信结尾，例如 Shelley · Overseas Sales, XX Solar Glass','s.defaultLang':'默认界面语言','s.save':'保存设置','s.saved':'设置已保存','s.hotTh':'热 ≥','s.warmTh':'温 ≥','s.scoreNote':'评分 = 画像分（0–80，自动）+ 行为分（0–40，手动）。低于「温」阈值为冷。','s.weights':'画像分构成（当前规则）','s.dict':'字典项','s.addDict':'添加字典项','s.zhName':'中文名','s.enName':'英文名','s.inUse':'该字典项正在被使用，无法删除','s.exportAll':'导出全部数据（JSON）','s.importAll':'导入数据（JSON）','s.reset':'恢复示例数据','s.clearAll':'清空全部数据','s.resetConfirm':'将用示例数据覆盖当前全部数据，确认？','s.clearConfirm':'将删除全部线索、客户、商机、文档与设置，确认？','s.imported':'数据已导入','s.importFail':'文件格式不正确','s.storage':'当前数据量','s.localNote':'本地版说明','s.localNoteBody':'所有数据保存在这台电脑的浏览器（localStorage / IndexedDB）中，不上传服务器；清理浏览器数据会丢失记录，请定期导出 JSON 备份。导出的 JSON 可用于后续云端版迁移。','s.danger':'危险操作','s.needName':'请填写中文名','s.remove':'移除',
+    's.title':'系统设置','s.sub':'Settings','s.tabProfile':'个人资料','s.tabScore':'评分与温度','s.tabDict':'字典管理','s.tabData':'数据管理','s.tabAbout':'关于','s.tabMail':'发件邮箱','s.mailTitle':'发件邮箱绑定','s.mailProv':'邮箱服务商','s.mailUser':'邮箱账号（完整地址）','s.mailPass':'密码 / 应用专用密码','s.mailFromName':'发件人显示名','s.mailHost':'SMTP 服务器','s.mailPort':'端口','s.mailSecure':'加密方式','s.mailSecureSsl':'SSL/TLS 直连（465）','s.mailSecureTls':'STARTTLS（587）','s.mailRelay':'本地中转地址','s.mailRelayTip':'浏览器无法直连 SMTP，由随附的 mail-relay.cjs 在本机代发；请先运行 start-mail-relay.bat 并保持窗口打开。','s.mailSave':'保存并绑定','s.mailTest':'测试连接','s.mailSendTest':'发测试邮件给自己','s.mailUnbind':'解除绑定','s.mailBound':'已绑定','s.mailUnbound':'未绑定','s.mailBoundAt':'绑定时间','s.mailBindState':'绑定状态','s.mailStatus':'连接与绑定状态','s.mailLog':'执行日志','s.mailLogEmpty':'暂无日志，点击「测试连接」查看 SMTP 交互过程。','s.mailRelayOk':'本地中转服务在线','s.mailRelayOff':'本地中转服务未启动','s.mailRelayOffTip':'请双击工作台目录下的 start-mail-relay.bat（或命令行运行 node mail-relay.cjs），保持窗口打开后点右上角刷新。','s.mailTesting':'正在连接 SMTP 服务器并验证登录…','s.mailTestOk':'连接成功，登录验证通过','s.mailTestFail':'连接或登录验证未通过','s.mailSendTestOk':'测试邮件已发送至','s.mailTestSubject':'发件邮箱绑定测试 · 发电玻璃获客工作台','s.mailTestBody':'这是一封来自发电玻璃获客工作台的测试邮件，用于确认发件邮箱配置可用。收到即说明 SMTP 绑定成功。','s.mailSecNote':'安全提示：账号与密码只保存在本机浏览器，由本机中转服务直接连接邮箱服务器，不经过任何第三方；公用电脑建议用完点「解除绑定」。Gmail 会以登录账号作为发件人地址。','s.mailNeedUser':'请填写完整的邮箱账号（如 name@gmail.com）','s.mailNeedPass':'请填写密码 / 应用专用密码','s.mailNeedHost':'请填写 SMTP 服务器地址','s.mailNeedPort':'端口不合法（1–65535）','s.mailBoundToast':'发件邮箱绑定成功','s.mailEnt':'企业邮箱','s.mailBoundTip':'已绑定发件邮箱，可在「线索中心」点击信封按钮直接回复客户，无需切换到网页邮箱。','s.mailUnboundTip':'尚未绑定发件邮箱：绑定企业邮箱后，即可在线索页直接回复客户，发件记录自动写入客户时间线。','s.mailStep1':'选择企业邮箱服务商（腾讯 / 阿里 / 网易 / 飞书 / Microsoft 365）','s.mailStep2':'填写完整邮箱账号与「客户端专用密码 / 授权码」（非网页登录密码）','s.mailStep3':'点击「保存并绑定」，验证通过后即可在线索页直接回复客户','s.mailPassTip':'企业邮箱通常需先在网页端开启 SMTP，并使用「客户端专用密码 / 授权码」代替登录密码。','s.mailUnbindConfirm':'确定解除绑定并清除已保存的密码？','s.mailEntGroup':'企业邮箱','s.mailPerGroup':'个人邮箱','s.mailOtherGroup':'其他','m.reply':'写邮件','wx.title':'微信跟进','wx.id':'客户微信号','wx.msg':'微信消息','wx.tplIntro':'首次添加','wx.tplFollow':'跟进提醒','wx.tplSample':'样品 / 资料通知','wx.copyId':'复制微信号','wx.copyMsg':'复制消息','wx.noId':'该线索尚未填写微信号，请先在「编辑线索」中补充。','wx.edit':'去补充微信号','wx.copiedId':'微信号已复制','wx.searchTip':'提示：需对方开启「通过微信号搜索」才可添加；若搜不到，可尝试手机号或让对方扫你的二维码。','m.title':'写邮件 · 询盘回复','m.from':'发件账号','m.to':'收件人','m.cc':'抄送（可选，多个用逗号分隔）','m.subject':'主题','m.tpl':'邮件模板','m.tplLang':'模板语言','m.tplReply':'询盘回复','m.tplQuote':'报价跟进','m.tplSample':'样品安排','m.tplBlank':'空白正文','m.body':'正文','m.send':'发送邮件','m.copy':'复制正文','m.copied':'正文已复制','m.back':'返回线索','m.sending':'正在通过 SMTP 发送…','m.sent':'邮件已发送','m.sentTo':'已发送至','m.sentTag':'已发送','m.failed':'发送失败','m.needConfigTitle':'尚未绑定发件邮箱','m.needConfig':'在线索页直接回复客户前，需要先绑定企业邮箱（如腾讯企业邮、阿里企业邮箱、网易企业邮、飞书邮箱或 Microsoft 365）。绑定后即可在工作台内完成询盘回复，邮件记录自动写入客户时间线。','m.gotoSettings':'去绑定发件邮箱','m.needBindFirst':'请先点击「保存并绑定」完成发件邮箱绑定','m.needTo':'请填写有效的收件人邮箱','m.needSubj':'请填写邮件主题','m.needBody':'请填写邮件正文','m.log':'该线索的邮件记录','m.noLog':'还没有给该线索发过邮件','m.logged':'已写入线索与客户时间线','m.showLog':'查看 SMTP 交互日志','m.relayHint':'无法连接本地邮件中转服务：请先运行 start-mail-relay.bat（或 node mail-relay.cjs），保持窗口打开后重试。','s.name':'姓名','s.titleF':'职位 / 头衔','s.company':'公司名称','s.signature':'英文署名档','s.signatureTip':'用于开发信结尾，例如 Shelley · Overseas Sales, XX Solar Glass','s.defaultLang':'默认界面语言','s.save':'保存设置','s.saved':'设置已保存','s.hotTh':'热 ≥','s.warmTh':'温 ≥','s.scoreNote':'评分 = 画像分（0–80，自动）+ 行为分（0–40，手动）。低于「温」阈值为冷。','s.weights':'画像分构成（当前规则）','s.dict':'字典项','s.addDict':'添加字典项','s.zhName':'中文名','s.enName':'英文名','s.inUse':'该字典项正在被使用，无法删除','s.exportAll':'导出全部数据（JSON）','s.importAll':'导入数据（JSON）','s.reset':'恢复示例数据','s.clearAll':'清空全部数据','s.resetConfirm':'将用示例数据覆盖当前全部数据，确认？','s.clearConfirm':'将删除全部线索、客户、商机、文档与设置，确认？','s.imported':'数据已导入','s.importFail':'文件格式不正确','s.storage':'当前数据量','s.localNote':'本地版说明','s.localNoteBody':'所有数据保存在这台电脑的浏览器（localStorage / IndexedDB）中，不上传服务器；清理浏览器数据会丢失记录，请定期导出 JSON 备份。导出的 JSON 可用于后续云端版迁移。','s.danger':'危险操作','s.needName':'请填写中文名','s.remove':'移除',
     'ai.title':'AI 增长助手（本地版）','ai.note':'本地版不调用大模型：这里提供「模板草稿」与「可复制的提示词」，把提示词粘贴到任意 AI 对话即可生成内容。','ai.pickCust':'选择客户','ai.type':'要做什么','ai.cold':'开发信（英文）','ai.follow':'跟进邮件（英文）','ai.research':'客户背调','ai.draft':'生成草稿','ai.promptBtn':'生成提示词','ai.promptReady':'提示词已生成，点击复制','ai.noCust':'请先选择客户','ai.promptHint':'提示词会带上客户档案、联系人、最近互动与语气要求','ai.out':'结果','ai.draftNote':'以下为本地模板草稿（未调用大模型），可复制后自行修改。','ai.copied':'已复制',
     't.saved':'已保存','t.deleted':'已删除','t.copied':'已复制','t.error':'操作失败','t.needName':'请填写名称','t.noData':'没有数据','l.hint':'评分 = 画像分 + 行为分','l.thLeads':'线索','c.addDeal':'新建商机'
   },
@@ -327,13 +347,13 @@ var I18N = {
     'btn.save':'Save','btn.cancel':'Cancel','btn.delete':'Delete','btn.edit':'Edit','btn.close':'Close','btn.copy':'Copy','btn.back':'Back','btn.confirm':'Confirm','btn.clear':'Clear','btn.add':'Add',
     'd.kpi1':'New leads this month','d.kpi2':'Open tasks','d.kpi3':'Active deals','d.kpi4':'Weighted forecast','d.overdue':'overdue','d.todo':'Today’s tasks','d.todoEmpty':'No tasks today. Check the Leads page.','d.src':'Lead sources','d.mkt':'Target markets','d.stage':'Deal stages','d.noData':'No data yet','d.quick':'Quick actions','d.qLead':'New lead','d.qDeal':'New deal','d.qTask':'New task','d.qTpl':'Write outreach','d.allDone':'All done','d.pending':'open','d.won':'Won amount','d.todoList':'Follow-up tasks','d.viewAll':'View all',
     'l.search':'Search company, contact, email…','l.all':'All','l.new':'New Lead','l.import':'Import','l.export':'Export CSV','l.parse':'Parse text','l.thCo':'Company / Contact','l.thCountry':'Country','l.thSource':'Source','l.thProduct':'Product','l.thScore':'Score','l.thTemp':'Temp','l.thNext':'Next step','l.thStatus':'Status','l.thAct':'Actions','l.empty':'No leads yet','l.emptySub':'Click “New Lead”, import a CSV, or paste text to parse','l.hot':'Hot','l.warm':'Warm','l.cold':'Cold','l.convert':'Convert','l.converted':'Converted','l.delConfirm':'Delete this lead?','l.fTemp':'Temperature','l.count':'leads','l.noResult':'No leads match the filters','l.clear':'Clear filters','l.overdue':'Overdue','l.noNext':'No next step','l.pickCountry':'Select country',
-    'f.company':'Company','f.contact':'Contact','f.title':'Job title','f.email':'Email','f.phone':'Phone / WhatsApp','f.website':'Website','f.country':'Country / Region','f.source':'Source','f.product':'Product interest','f.status':'Status','f.behavior':'Behavior score (0–40)','f.behaviorTip':'Engagement heat: replies, inquiries, downloads — judged manually','f.nextAction':'Next action','f.nextDate':'Next date','f.tags':'Tags','f.tagsTip':'Separate tags with commas','f.note':'Notes','f.required':'required','f.optional':'optional','f.needCompany':'Company is required','f.needSource':'Source is required',
-    'c.title':'Customers','c.search':'Search customer, industry, country…','c.empty':'No customers yet','c.emptySub':'Convert a lead, or create a customer directly','c.new':'New Customer','c.tabProfile':'Profile','c.tabContacts':'Contacts','c.tabTimeline':'Timeline','c.tabDeals':'Deals','c.tabResearch':'Research','c.addContact':'Add contact','c.addRecord':'Log activity','c.noContact':'No contacts yet','c.noRecord':'No activity yet','c.noDeal':'No deals yet','c.recordType':'Type','c.recordContent':'Content','c.recordContentPh':'e.g. Sent the German office case card, call booked for Thursday','c.researchTip':'Fill in and save as the basis for quotes and negotiation; or copy the research prompt into any AI assistant.','c.copyPrompt':'Copy research prompt','c.saveResearch':'Save research','c.industry':'Industry','c.size':'Size','c.lang':'Language','c.back':'Back to customers','c.notes':'Notes','c.contactName':'Name','c.contactTitle':'Title','c.contactRole':'Role','c.contactEmail':'Email','c.contactPhone':'Phone / WhatsApp','c.needName':'Name is required','c.delConfirm':'Delete this customer? Contacts, timeline and deals will be removed too.','c.dealTitle':'Deal','c.lastAct':'Last activity','c.contacts':'Contacts','c.openDeals':'Active deals','c.researchItem':'Item',
+    'f.company':'Company','f.contact':'Contact','f.title':'Job title','f.email':'Email','f.wechat':'WeChat ID','f.wechatPh':'WeChat ID (e.g. shelley_bipv)','f.phone':'Phone / WhatsApp','f.website':'Website','f.country':'Country / Region','f.source':'Source','f.product':'Product interest','f.status':'Status','f.behavior':'Behavior score (0–40)','f.behaviorTip':'Engagement heat: replies, inquiries, downloads — judged manually','f.nextAction':'Next action','f.nextDate':'Next date','f.tags':'Tags','f.tagsTip':'Separate tags with commas','f.note':'Notes','f.required':'required','f.optional':'optional','f.needCompany':'Company is required','f.needSource':'Source is required',
+    'c.title':'Customers','c.search':'Search customer, industry, country…','c.empty':'No customers yet','c.emptySub':'Convert a lead, or create a customer directly','c.new':'New Customer','c.tabProfile':'Profile','c.tabContacts':'Contacts','c.tabTimeline':'Timeline','c.tabDeals':'Deals','c.tabResearch':'Research','c.addContact':'Add contact','c.addRecord':'Log activity','c.noContact':'No contacts yet','c.noRecord':'No activity yet','c.noDeal':'No deals yet','c.recordType':'Type','c.recordContent':'Content','c.recordContentPh':'e.g. Sent the German office case card, call booked for Thursday','c.researchTip':'Fill in and save as the basis for quotes and negotiation; or copy the research prompt into any AI assistant.','c.copyPrompt':'Copy research prompt','c.saveResearch':'Save research','c.industry':'Industry','c.size':'Size','c.lang':'Language','c.back':'Back to customers','c.notes':'Notes','c.contactName':'Name','c.contactTitle':'Title','c.contactRole':'Role','c.contactEmail':'Email','c.contactWechat':'WeChat ID','c.contactPhone':'Phone / WhatsApp','c.needName':'Name is required','c.delConfirm':'Delete this customer? Contacts, timeline and deals will be removed too.','c.dealTitle':'Deal','c.lastAct':'Last activity','c.contacts':'Contacts','c.openDeals':'Active deals','c.researchItem':'Item',
     'p.title':'Pipeline','p.new':'New Deal','p.total':'Pipeline value','p.weighted':'Weighted forecast','p.won':'Won','p.open':'Active','p.empty':'Drag a deal to the next stage to move it forward','p.lostPrompt':'Lost reason (required)','p.stageChanged':'Stage updated','p.expected':'Expected close','p.win':'Win rate','p.lostReason':'Lost reason','p.amount':'Amount','p.currency':'Currency','p.titleF':'Deal name','p.customer':'Customer','p.stage':'Stage','p.expectedDate':'Expected close date','p.nextStep':'Next action','p.product':'Product line','p.needTitle':'Deal name is required','p.needCust':'Customer is required','p.needLost':'Lost reason is required','p.delConfirm':'Delete this deal?','p.dropHint':'Drop here',
     'o.title':'Outreach','o.sub':'Outreach','o.tpl':'Templates','o.newTpl':'New template','o.editTpl':'Edit template','o.delTpl':'Delete template','o.scenario':'Scenario','o.channel':'Channel','o.lang':'Language','o.subject':'Subject','o.body':'Body','o.vars':'Variables: {{contact}} contact · {{company}} company · {{product}} product · {{title}} title · {{me}} my signature','o.pickCust':'Pick a customer (fills variables)','o.preview':'Preview','o.copy':'Copy text','o.copied':'Copied to clipboard','o.markSent':'Log as sent','o.sent':'Added to timeline','o.seq':'21-day follow-up sequence (7 touches)','o.seqTip':'Pick a customer to generate 7 follow-up tasks in one click. Complete or delete the rest once the customer replies.','o.genTasks':'Generate tasks','o.tasksGen':'{n} tasks created','o.needCust':'Pick a customer first','o.needName':'Template name and body are required','o.uses':'used {n} times','o.allScen':'All scenarios','o.waNote':'WhatsApp / social are 1-to-1 scripts only — no bulk sending','o.tplDelConfirm':'Delete this template?','o.pickTpl':'Pick a template on the left','o.seqSteps':'Steps',
     'doc.title':'Docs Hub','doc.upload':'Upload file','doc.register':'Add document','doc.search':'Search documents…','doc.thName':'Document','doc.thCat':'Category','doc.thLang':'Lang','doc.thVer':'Ver','doc.thStatus':'Status','doc.thPerm':'Access','doc.thReview':'Review by','doc.thFile':'File','doc.thAct':'Actions','doc.empty':'No documents yet','doc.emptySub':'Upload specs, certificates, cases and price sheets here','doc.download':'Download','doc.preview':'Preview','doc.replace':'Replace','doc.noFile':'No file','doc.uploaded':'File saved locally','doc.uploadFail':'Failed to save file','doc.tooBig':'File exceeds 20MB — local edition cannot store it','doc.reviewDue':'Review due','doc.fileName':'File name','doc.size':'Size','doc.name':'Document name','doc.cat':'Category','doc.status':'Status','doc.perm':'Access','doc.reviewDate':'Next review date','doc.note':'Notes','doc.ver':'Version','doc.langF':'Language','doc.delConfirm':'Delete this document and its local file?','doc.fileTip':'PDF / PPT / DOCX / XLSX / images, up to 20MB each, stored in this browser','doc.needName':'Document name is required','doc.saved':'Document saved','doc.fileReady':'File attached','doc.pickFile':'Choose file','doc.noPreview':'Preview not supported for this format — download to view',
     'a.title':'Analytics','a.sub':'Analytics','a.funnel':'Conversion funnel','a.channel':'Channel performance','a.region':'Region','a.thSource':'Source','a.thLeads':'Leads','a.thQual':'Qualified','a.thDeals':'Deals','a.thWon':'Won','a.thConv':'Lead→Won','a.thJudge':'Insight','a.total':'Total leads','a.qualRate':'Qualified rate','a.replyHint':'Qualified = score ≥ 40 (warm / hot)','a.empty':'No data to analyse yet','a.period':'All leads and deals · first-touch attribution','a.samples':'Small sample','a.watch':'Watch','a.good':'Performing','a.stageDist':'Deals by stage','a.leadsStage':'Leads','a.qualStage':'Qualified','a.dealStage':'Deals','a.wonStage':'Won',
-    's.title':'Settings','s.sub':'Settings','s.tabProfile':'Profile','s.tabScore':'Scoring','s.tabDict':'Dictionaries','s.tabData':'Data','s.tabAbout':'About','s.name':'Name','s.titleF':'Title','s.company':'Company','s.signature':'English signature','s.signatureTip':'Used at the end of outreach emails, e.g. Shelley · Overseas Sales, XX Solar Glass','s.defaultLang':'Default UI language','s.save':'Save settings','s.saved':'Settings saved','s.hotTh':'Hot ≥','s.warmTh':'Warm ≥','s.scoreNote':'Score = profile score (0–80, auto) + behavior score (0–40, manual). Below the warm threshold is cold.','s.weights':'Profile score rules (current)','s.dict':'Items','s.addDict':'Add dictionary item','s.zhName':'Chinese name','s.enName':'English name','s.inUse':'This item is in use and cannot be removed','s.exportAll':'Export all data (JSON)','s.importAll':'Import data (JSON)','s.reset':'Restore sample data','s.clearAll':'Clear all data','s.resetConfirm':'Overwrite all current data with sample data?','s.clearConfirm':'Delete all leads, customers, deals, documents and settings?','s.imported':'Data imported','s.importFail':'Invalid file format','s.storage':'Storage used','s.localNote':'About the local edition','s.localNoteBody':'All data is stored in this browser (localStorage / IndexedDB) and never uploaded. Clearing browser data will erase records — export a JSON backup regularly. The exported JSON can be imported into the cloud edition later.','s.danger':'Danger zone','s.needName':'Chinese name is required','s.remove':'Remove',
+    's.title':'Settings','s.sub':'Settings','s.tabProfile':'Profile','s.tabScore':'Scoring','s.tabDict':'Dictionaries','s.tabData':'Data','s.tabAbout':'About','s.tabMail':'Sender Email','s.mailTitle':'Sender mailbox binding','s.mailProv':'Mail provider','s.mailUser':'Mailbox address (full)','s.mailPass':'Password / App Password','s.mailFromName':'Sender display name','s.mailHost':'SMTP server','s.mailPort':'Port','s.mailSecure':'Encryption','s.mailSecureSsl':'SSL/TLS (465)','s.mailSecureTls':'STARTTLS (587)','s.mailRelay':'Local relay URL','s.mailRelayTip':'Browsers cannot open SMTP connections directly; the bundled mail-relay.cjs sends on your behalf. Run start-mail-relay.bat first and keep its window open.','s.mailSave':'Save & bind','s.mailTest':'Test connection','s.mailSendTest':'Send test email to myself','s.mailUnbind':'Unbind','s.mailBound':'Bound','s.mailUnbound':'Not bound','s.mailBoundAt':'Bound at','s.mailBindState':'Status','s.mailStatus':'Connection & binding','s.mailLog':'Log','s.mailLogEmpty':'No log yet. Click Test connection to see the SMTP conversation.','s.mailRelayOk':'Local relay online','s.mailRelayOff':'Local relay offline','s.mailRelayOffTip':'Run start-mail-relay.bat in the workbench folder (or node mail-relay.cjs), keep the window open, then refresh.','s.mailTesting':'Connecting to the SMTP server and verifying login…','s.mailTestOk':'Connected and authenticated','s.mailTestFail':'Connection or login failed','s.mailSendTestOk':'Test email sent to','s.mailTestSubject':'Sender mailbox binding test · BIPV Growth Workbench','s.mailTestBody':'This is a test email from BIPV Growth Workbench to confirm your sender mailbox works. If you received it, SMTP binding is ready.','s.mailSecNote':'Security: the account and password stay in this browser only and are used by the local relay to reach your mail server directly; nothing goes to a third party. Use Unbind on shared computers. Gmail sends from the signed-in account.','s.mailNeedUser':'Enter the full mailbox address (e.g. name@gmail.com)','s.mailNeedPass':'Enter the password / App Password','s.mailNeedHost':'Enter the SMTP server address','s.mailNeedPort':'Invalid port (1–65535)','s.mailBoundToast':'Sender mailbox bound','s.mailEnt':'Enterprise mailbox','s.mailBoundTip':'Sender mailbox is bound. Click the envelope button in Leads to reply to a customer directly — no need to switch to webmail.','s.mailUnboundTip':'No sender mailbox bound yet. Bind an enterprise mailbox to reply to customers right from the lead page; sent emails are logged to the customer timeline automatically.','s.mailStep1':'Choose your enterprise mail provider (Tencent Exmail / Alibaba / NetEase / Feishu / Microsoft 365)','s.mailStep2':'Enter the full mailbox address and the client-specific password / authorization code (not the web login password)','s.mailStep3':'Click Save & bind; once verified you can reply to customers from any lead','s.mailPassTip':'Enterprise mailboxes usually require enabling SMTP in webmail and using a client-specific password / authorization code instead of the login password.','s.mailUnbindConfirm':'Remove the bound mailbox and clear the saved password?','s.mailEntGroup':'Enterprise mailbox','s.mailPerGroup':'Personal mailbox','s.mailOtherGroup':'Other','m.reply':'Write email','wx.title':'WeChat follow-up','wx.id':'Customer WeChat ID','wx.msg':'Message','wx.tplIntro':'First contact','wx.tplFollow':'Follow-up','wx.tplSample':'Sample / document notice','wx.copyId':'Copy WeChat ID','wx.copyMsg':'Copy message','wx.noId':'No WeChat ID on this lead yet. Add it in Edit lead first.','wx.edit':'Add WeChat ID','wx.copiedId':'WeChat ID copied','wx.searchTip':'Note: the customer must allow “Search by WeChat ID” to be added; otherwise try the phone number or share your QR code.','m.title':'Compose · Inquiry reply','m.from':'From','m.to':'To','m.cc':'Cc (optional, comma separated)','m.subject':'Subject','m.tpl':'Template','m.tplLang':'Template language','m.tplReply':'Inquiry reply','m.tplQuote':'Quotation follow-up','m.tplSample':'Sample arrangement','m.tplBlank':'Blank','m.body':'Message','m.send':'Send email','m.copy':'Copy message','m.copied':'Message copied','m.back':'Back to lead','m.sending':'Sending via SMTP…','m.sent':'Email sent','m.sentTo':'Sent to','m.sentTag':'Sent','m.failed':'Send failed','m.needConfigTitle':'No sender mailbox bound','m.needConfig':'Bind an enterprise mailbox (Tencent Exmail, Alibaba, NetEase, Feishu or Microsoft 365) first, then you can reply to customers right from the lead page; every email is logged to the customer timeline.','m.gotoSettings':'Bind sender mailbox','m.needBindFirst':'Click Save & bind first to complete the mailbox binding','m.needTo':'Enter a valid recipient email','m.needSubj':'Enter a subject','m.needBody':'Enter the message body','m.log':'Email history for this lead','m.noLog':'No email sent to this lead yet','m.logged':'Saved to lead and customer timeline','m.showLog':'Show SMTP log','m.relayHint':'Cannot reach the local mail relay: run start-mail-relay.bat (or node mail-relay.cjs), keep the window open, then retry.','s.name':'Name','s.titleF':'Title','s.company':'Company','s.signature':'English signature','s.signatureTip':'Used at the end of outreach emails, e.g. Shelley · Overseas Sales, XX Solar Glass','s.defaultLang':'Default UI language','s.save':'Save settings','s.saved':'Settings saved','s.hotTh':'Hot ≥','s.warmTh':'Warm ≥','s.scoreNote':'Score = profile score (0–80, auto) + behavior score (0–40, manual). Below the warm threshold is cold.','s.weights':'Profile score rules (current)','s.dict':'Items','s.addDict':'Add dictionary item','s.zhName':'Chinese name','s.enName':'English name','s.inUse':'This item is in use and cannot be removed','s.exportAll':'Export all data (JSON)','s.importAll':'Import data (JSON)','s.reset':'Restore sample data','s.clearAll':'Clear all data','s.resetConfirm':'Overwrite all current data with sample data?','s.clearConfirm':'Delete all leads, customers, deals, documents and settings?','s.imported':'Data imported','s.importFail':'Invalid file format','s.storage':'Storage used','s.localNote':'About the local edition','s.localNoteBody':'All data is stored in this browser (localStorage / IndexedDB) and never uploaded. Clearing browser data will erase records — export a JSON backup regularly. The exported JSON can be imported into the cloud edition later.','s.danger':'Danger zone','s.needName':'Chinese name is required','s.remove':'Remove',
     'ai.title':'AI Copilot (local)','ai.note':'No LLM is called in the local edition: you get a template draft and a copyable prompt to paste into any AI chat.','ai.pickCust':'Customer','ai.type':'Task','ai.cold':'Cold email (EN)','ai.follow':'Follow-up email (EN)','ai.research':'Customer research','ai.draft':'Template draft','ai.promptBtn':'Build prompt','ai.promptReady':'Prompt ready — copy it','ai.noCust':'Pick a customer first','ai.promptHint':'The prompt includes the customer profile, contacts, recent activity and tone rules','ai.out':'Result','ai.draftNote':'Local template draft (no LLM). Copy and edit as needed.','ai.copied':'Copied',
     't.saved':'Saved','t.deleted':'Deleted','t.copied':'Copied','t.error':'Operation failed','t.needName':'Name is required','t.noData':'No data','l.hint':'Score = profile + behavior','l.thLeads':'Leads','c.addDeal':'New deal'
   }
@@ -474,20 +494,20 @@ function seedData(){
   function iso(n){ return new Date(now - n*DAY).toISOString(); }
   function fwd(n){ return new Date(now + n*DAY).toISOString().slice(0,10); }
   var leads = [
-    {id:'l01', company:'NordFassade GmbH', contact:'Lukas Weber', title:'采购总监', email:'l.weber@nordfassade.de', phone:'+49 40 555 0182', whatsapp:'+49 170 555 0182', website:'www.nordfassade.de', country:'de', source:'expo', product:'cdte', status:'converted', behavior:34, tags:['幕墙','重点'], nextAction:'发送报价修订版', nextDate:fwd(1), note:'汉堡办公楼项目，对透光率 30% 型号感兴趣。', createdAt:ago(26)},
-    {id:'l02', company:'Studio Architetti Rossi', contact:'Giulia Rossi', title:'建筑师', email:'g.rossi@studiorossi.it', phone:'+39 02 555 0144', whatsapp:'', website:'studiorossi.it', country:'it', source:'linkedin', product:'pero', status:'working', behavior:26, tags:['设计院','采光顶'], nextAction:'LinkedIn 连接 + 私信', nextDate:ago(1), note:'米兰钙钛矿采光顶改造，偏好彩色可调。', createdAt:ago(12)},
-    {id:'l03', company:'Gulf BIPV Solutions', contact:'Ahmed Al-Rashid', title:'总经理', email:'ahmed@gulfbipv.sa', phone:'+966 11 555 0199', whatsapp:'+966 55 555 0199', website:'gulfbipv.sa', country:'sa', source:'expo', product:'flex', status:'converted', behavior:22, tags:['车棚','重点'], nextAction:'发送柔性组件规格书', nextDate:fwd(2), note:'利雅得园区车棚项目，首批 3,000 m²。', createdAt:ago(9)},
-    {id:'l04', company:'深圳幕墙装饰集团', contact:'陈志远', title:'技术总监', email:'chenzy@szcurtain.cn', phone:'138 0000 1234', whatsapp:'', website:'szcurtain.cn', country:'cn', source:'website', product:'cdte', status:'converted', behavior:30, tags:['幕墙','国内'], nextAction:'寄送 30% 透光样品', nextDate:fwd(2), note:'南山园区采光顶，已确认透光率与尺寸。', createdAt:ago(18)},
-    {id:'l05', company:'VietSolar Distribution', contact:'Nguyen Minh', title:'采购经理', email:'minh@vietsolar.vn', phone:'+84 28 555 0121', whatsapp:'+84 90 555 0121', website:'vietsolar.vn', country:'vn', source:'whatsapp', product:'flex', status:'working', behavior:24, tags:['分销'], nextAction:'样品签收确认', nextDate:fwd(4), note:'WhatsApp 询价，柔性组件样品已寄出。', createdAt:ago(7)},
-    {id:'l06', company:'GreenRoof Agri Tech', contact:'Marco Bianchi', title:'项目经理', email:'m.bianchi@greenroof.it', phone:'+39 051 555 0177', whatsapp:'', website:'greenroof.it', country:'it', source:'instagram', product:'pero', status:'working', behavior:16, tags:['农业大棚'], nextAction:'发送选型表', nextDate:fwd(6), note:'Instagram 私信咨询农业大棚用半透明组件。', createdAt:ago(6)},
-    {id:'l07', company:'Helios Energy GmbH', contact:'Stefan Klein', title:'工程师', email:'s.klein@helios-energy.de', phone:'+49 30 555 0110', whatsapp:'', website:'helios-energy.de', country:'de', source:'facebook', product:'cdte', status:'working', behavior:12, tags:['试点'], nextAction:'序列 D10 洞察邮件', nextDate:fwd(7), note:'Facebook 主页留资，柏林幕墙试点项目。', createdAt:ago(14)},
-    {id:'l08', company:'华东建筑设计院', contact:'林工', title:'建筑设计师', email:'', phone:'139 0000 5678', whatsapp:'', website:'', country:'cn', source:'wechat_video', product:'pero', status:'new', behavior:14, tags:['设计院','国内'], nextAction:'补全邮箱与项目信息', nextDate:fwd(5), note:'视频号私信咨询，项目在方案阶段。', createdAt:ago(3)},
-    {id:'l09', company:'Bauwerk Fassaden AG', contact:'Nina Hoffmann', title:'项目经理', email:'n.hoffmann@bauwerk-fassaden.ch', phone:'+41 44 555 0163', whatsapp:'+41 79 555 0163', website:'bauwerk-fassaden.ch', country:'other', source:'linkedin', product:'cdte', status:'new', behavior:8, tags:['幕墙'], nextAction:'发送公司介绍', nextDate:fwd(3), note:'瑞士幕墙公司，关注防火认证。', createdAt:ago(2)},
-    {id:'l10', company:'Sunrise Properties LLC', contact:'Omar Haddad', title:'开发总监', email:'omar@sunriseprops.ae', phone:'+971 4 555 0128', whatsapp:'+971 50 555 0128', website:'sunriseprops.ae', country:'ae', source:'whatsapp', product:'cdte', status:'new', behavior:18, tags:['开发商','中东'], nextAction:'预约线上演示', nextDate:fwd(2), note:'迪拜住宅立面 BIPV 试点，WhatsApp 主动联系。', createdAt:ago(1)},
-    {id:'l11', company:'Atelier Lumière SARL', contact:'Claire Dubois', title:'合伙人', email:'c.dubois@atelier-lumiere.fr', phone:'+33 1 55 55 0146', whatsapp:'', website:'atelier-lumiere.fr', country:'fr', source:'instagram', product:'pero', status:'new', behavior:10, tags:['建筑事务所'], nextAction:'发送彩色组件案例', nextDate:fwd(4), note:'巴黎立面改造，Instagram 私信咨询彩色组件。', createdAt:ago(4)},
-    {id:'l12', company:'泰盛新能源', contact:'王总', title:'总经理', email:'wang@taisheng-solar.cn', phone:'137 0000 8899', whatsapp:'', website:'', country:'cn', source:'mp', product:'flex', status:'new', behavior:12, tags:['国内','分销'], nextAction:'电话确认年度采购计划', nextDate:fwd(3), note:'公众号留资，想做区域代理。', createdAt:ago(5)},
-    {id:'l13', company:'Solaris Impianti Srl', contact:'Paolo Ferri', title:'采购', email:'p.ferri@solarisimpianti.it', phone:'+39 06 555 0152', whatsapp:'+39 33 555 0152', website:'solarisimpianti.it', country:'it', source:'referral', product:'cdte', status:'working', behavior:20, tags:['EPC'], nextAction:'报价跟进', nextDate:fwd(1), note:'老客户 GreenRoof 转介绍。', createdAt:ago(16)},
-    {id:'l14', company:'NovaTech Solar', contact:'Emily Carter', title:'Marketing', email:'emily@novatech-solar.com', phone:'', whatsapp:'', website:'novatech-solar.com', country:'us', source:'email', product:'pero', status:'pool', behavior:2, tags:['学生 / 无关'], nextAction:'', nextDate:'', note:'邮件咨询但无明确项目，暂放公海。', createdAt:ago(20)}
+    {id:'l01', company:'NordFassade GmbH', contact:'Lukas Weber', title:'采购总监', email:'l.weber@nordfassade.de', phone:'+49 40 555 0182', whatsapp:'+49 170 555 0182', wechat:'', website:'www.nordfassade.de', country:'de', source:'expo', product:'cdte', status:'converted', behavior:34, tags:['幕墙','重点'], nextAction:'发送报价修订版', nextDate:fwd(1), note:'汉堡办公楼项目，对透光率 30% 型号感兴趣。', createdAt:ago(26)},
+    {id:'l02', company:'Studio Architetti Rossi', contact:'Giulia Rossi', title:'建筑师', email:'g.rossi@studiorossi.it', phone:'+39 02 555 0144', whatsapp:'', wechat:'', website:'studiorossi.it', country:'it', source:'linkedin', product:'pero', status:'working', behavior:26, tags:['设计院','采光顶'], nextAction:'LinkedIn 连接 + 私信', nextDate:ago(1), note:'米兰钙钛矿采光顶改造，偏好彩色可调。', createdAt:ago(12)},
+    {id:'l03', company:'Gulf BIPV Solutions', contact:'Ahmed Al-Rashid', title:'总经理', email:'ahmed@gulfbipv.sa', phone:'+966 11 555 0199', whatsapp:'+966 55 555 0199', wechat:'', website:'gulfbipv.sa', country:'sa', source:'expo', product:'flex', status:'converted', behavior:22, tags:['车棚','重点'], nextAction:'发送柔性组件规格书', nextDate:fwd(2), note:'利雅得园区车棚项目，首批 3,000 m²。', createdAt:ago(9)},
+    {id:'l04', company:'深圳幕墙装饰集团', contact:'陈志远', title:'技术总监', email:'chenzy@szcurtain.cn', phone:'138 0000 1234', whatsapp:'', wechat:'chenzy_bipv', website:'szcurtain.cn', country:'cn', source:'website', product:'cdte', status:'converted', behavior:30, tags:['幕墙','国内'], nextAction:'寄送 30% 透光样品', nextDate:fwd(2), note:'南山园区采光顶，已确认透光率与尺寸。', createdAt:ago(18)},
+    {id:'l05', company:'VietSolar Distribution', contact:'Nguyen Minh', title:'采购经理', email:'minh@vietsolar.vn', phone:'+84 28 555 0121', whatsapp:'+84 90 555 0121', wechat:'minh_vietsolar', website:'vietsolar.vn', country:'vn', source:'whatsapp', product:'flex', status:'working', behavior:24, tags:['分销'], nextAction:'样品签收确认', nextDate:fwd(4), note:'WhatsApp 询价，柔性组件样品已寄出。', createdAt:ago(7)},
+    {id:'l06', company:'GreenRoof Agri Tech', contact:'Marco Bianchi', title:'项目经理', email:'m.bianchi@greenroof.it', phone:'+39 051 555 0177', whatsapp:'', wechat:'', website:'greenroof.it', country:'it', source:'instagram', product:'pero', status:'working', behavior:16, tags:['农业大棚'], nextAction:'发送选型表', nextDate:fwd(6), note:'Instagram 私信咨询农业大棚用半透明组件。', createdAt:ago(6)},
+    {id:'l07', company:'Helios Energy GmbH', contact:'Stefan Klein', title:'工程师', email:'s.klein@helios-energy.de', phone:'+49 30 555 0110', whatsapp:'', wechat:'', website:'helios-energy.de', country:'de', source:'facebook', product:'cdte', status:'working', behavior:12, tags:['试点'], nextAction:'序列 D10 洞察邮件', nextDate:fwd(7), note:'Facebook 主页留资，柏林幕墙试点项目。', createdAt:ago(14)},
+    {id:'l08', company:'华东建筑设计院', contact:'林工', title:'建筑设计师', email:'', phone:'139 0000 5678', whatsapp:'', wechat:'lin_ecadi', website:'', country:'cn', source:'wechat_video', product:'pero', status:'new', behavior:14, tags:['设计院','国内'], nextAction:'补全邮箱与项目信息', nextDate:fwd(5), note:'视频号私信咨询，项目在方案阶段。', createdAt:ago(3)},
+    {id:'l09', company:'Bauwerk Fassaden AG', contact:'Nina Hoffmann', title:'项目经理', email:'n.hoffmann@bauwerk-fassaden.ch', phone:'+41 44 555 0163', whatsapp:'+41 79 555 0163', wechat:'', website:'bauwerk-fassaden.ch', country:'other', source:'linkedin', product:'cdte', status:'new', behavior:8, tags:['幕墙'], nextAction:'发送公司介绍', nextDate:fwd(3), note:'瑞士幕墙公司，关注防火认证。', createdAt:ago(2)},
+    {id:'l10', company:'Sunrise Properties LLC', contact:'Omar Haddad', title:'开发总监', email:'omar@sunriseprops.ae', phone:'+971 4 555 0128', whatsapp:'+971 50 555 0128', wechat:'omar_sunrise', website:'sunriseprops.ae', country:'ae', source:'whatsapp', product:'cdte', status:'new', behavior:18, tags:['开发商','中东'], nextAction:'预约线上演示', nextDate:fwd(2), note:'迪拜住宅立面 BIPV 试点，WhatsApp 主动联系。', createdAt:ago(1)},
+    {id:'l11', company:'Atelier Lumière SARL', contact:'Claire Dubois', title:'合伙人', email:'c.dubois@atelier-lumiere.fr', phone:'+33 1 55 55 0146', whatsapp:'', wechat:'', website:'atelier-lumiere.fr', country:'fr', source:'instagram', product:'pero', status:'new', behavior:10, tags:['建筑事务所'], nextAction:'发送彩色组件案例', nextDate:fwd(4), note:'巴黎立面改造，Instagram 私信咨询彩色组件。', createdAt:ago(4)},
+    {id:'l12', company:'泰盛新能源', contact:'王总', title:'总经理', email:'wang@taisheng-solar.cn', phone:'137 0000 8899', whatsapp:'', wechat:'taisheng_wang', website:'', country:'cn', source:'mp', product:'flex', status:'new', behavior:12, tags:['国内','分销'], nextAction:'电话确认年度采购计划', nextDate:fwd(3), note:'公众号留资，想做区域代理。', createdAt:ago(5)},
+    {id:'l13', company:'Solaris Impianti Srl', contact:'Paolo Ferri', title:'采购', email:'p.ferri@solarisimpianti.it', phone:'+39 06 555 0152', whatsapp:'+39 33 555 0152', wechat:'', website:'solarisimpianti.it', country:'it', source:'referral', product:'cdte', status:'working', behavior:20, tags:['EPC'], nextAction:'报价跟进', nextDate:fwd(1), note:'老客户 GreenRoof 转介绍。', createdAt:ago(16)},
+    {id:'l14', company:'NovaTech Solar', contact:'Emily Carter', title:'Marketing', email:'emily@novatech-solar.com', phone:'', whatsapp:'', wechat:'', website:'novatech-solar.com', country:'us', source:'email', product:'pero', status:'pool', behavior:2, tags:['学生 / 无关'], nextAction:'', nextDate:'', note:'邮件咨询但无明确项目，暂放公海。', createdAt:ago(20)}
   ];
   var customers = [
     {id:'c01', name:'NordFassade GmbH', industry:'facade', country:'de', website:'www.nordfassade.de', size:'51–200 人', lang:'德语 / 英语', source:'expo', leadId:'l01', notes:'汉堡幕墙承包商，主做办公楼立面改造。', createdAt:ago(24), research:{business:'德国北部幕墙承包商，办公楼与公共建筑立面改造。', projects:'汉堡办公楼幕墙改造（预计明年 Q2 开工）。', role:'采购总监 Lukas Weber 主导，技术负责人复核。', entry:'同规模办公楼案例 + 30% 透光率样品。', first:'以汉堡本地案例切入，附年发电量测算。', questions:'立面面积？并网方式？防火等级要求？', risks:'认证需符合德国防火与建筑规范。', people:'Lukas Weber · 采购总监', timeline:'Q1 定标，Q2 开工', fit:'碲化镉幕墙组件'}},
@@ -496,11 +516,11 @@ function seedData(){
     {id:'c04', name:'深圳幕墙装饰集团', industry:'facade', country:'cn', website:'szcurtain.cn', size:'201–500 人', lang:'中文', source:'website', leadId:'l04', notes:'深圳幕墙工程公司，南山园区采光顶。', createdAt:ago(17), research:{}}
   ];
   var contacts = [
-    {id:'k01', customerId:'c01', name:'Lukas Weber', title:'采购总监', role:'buyer', email:'l.weber@nordfassade.de', phone:'+49 40 555 0182', whatsapp:'+49 170 555 0182'},
-    {id:'k02', customerId:'c01', name:'Anna Schmidt', title:'技术经理', role:'tech', email:'a.schmidt@nordfassade.de', phone:'+49 40 555 0183', whatsapp:''},
-    {id:'k03', customerId:'c02', name:'Giulia Rossi', title:'建筑师', role:'owner', email:'g.rossi@studiorossi.it', phone:'+39 02 555 0144', whatsapp:''},
-    {id:'k04', customerId:'c03', name:'Ahmed Al-Rashid', title:'总经理', role:'owner', email:'ahmed@gulfbipv.sa', phone:'+966 11 555 0199', whatsapp:'+966 55 555 0199'},
-    {id:'k05', customerId:'c04', name:'陈志远', title:'技术总监', role:'tech', email:'chenzy@szcurtain.cn', phone:'138 0000 1234', whatsapp:''}
+    {id:'k01', customerId:'c01', name:'Lukas Weber', title:'采购总监', role:'buyer', email:'l.weber@nordfassade.de', phone:'+49 40 555 0182', whatsapp:'+49 170 555 0182', wechat:''},
+    {id:'k02', customerId:'c01', name:'Anna Schmidt', title:'技术经理', role:'tech', email:'a.schmidt@nordfassade.de', phone:'+49 40 555 0183', whatsapp:'', wechat:''},
+    {id:'k03', customerId:'c02', name:'Giulia Rossi', title:'建筑师', role:'owner', email:'g.rossi@studiorossi.it', phone:'+39 02 555 0144', whatsapp:'', wechat:''},
+    {id:'k04', customerId:'c03', name:'Ahmed Al-Rashid', title:'总经理', role:'owner', email:'ahmed@gulfbipv.sa', phone:'+966 11 555 0199', whatsapp:'+966 55 555 0199', wechat:''},
+    {id:'k05', customerId:'c04', name:'陈志远', title:'技术总监', role:'tech', email:'chenzy@szcurtain.cn', phone:'138 0000 1234', whatsapp:'', wechat:'chenzy_bipv'}
   ];
   var records = [
     {id:'r01', customerId:'c01', type:'meeting', content:'展会面谈：对 30% 透光率碲化镉幕墙感兴趣，索要汉堡同规模案例与报价。', at:iso(24)},
@@ -575,9 +595,9 @@ function seedData(){
   return {
     v:1, lang:'zh', entered:false,
     user:{name:'Shelley', title:'Overseas Sales · Admin', role:'admin', company:'', signature:'Shelley · Overseas Sales'},
-    settings:{hot:70, warm:40},
+    settings:{hot:70, warm:40, mail: mailDefaults()},
     dicts: JSON.parse(JSON.stringify(DICT_INIT)),
-    leads:leads, customers:customers, contacts:contacts, records:records, deals:deals, tasks:tasks, templates:templates, docs:docs
+    leads:leads, customers:customers, contacts:contacts, records:records, deals:deals, tasks:tasks, templates:templates, docs:docs, mailLog:[]
   };
 }
 /* ---------------- state ---------------- */
@@ -587,11 +607,47 @@ var S = null, UI = { q:'', lf:{}, selTpl:null, selCust:'', aiOut:'' };
 function load(){
   try {
     var raw = localStorage.getItem(LS);
-    if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) return o; }
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.v === 1) {
+        o.settings = o.settings || {};
+        var md = mailDefaults();
+        if (!o.settings.mail) o.settings.mail = md;
+        else { for (var k in md) if (o.settings.mail[k] === undefined) o.settings.mail[k] = md[k]; }
+        if (!o.mailLog) o.mailLog = [];
+        return o;
+      }
+    }
   } catch(e){}
   var d = seedData(); try { localStorage.setItem(LS, JSON.stringify(d)); } catch(e){}
   return d;
 }
+/* 发件邮箱：服务商预设与默认配置 */
+function mailProviders(){
+  return {
+    exmail: { host:'smtp.exmail.qq.com', port:465, secure:true, ph:'shelley@yourcompany.com', zh:'腾讯企业邮箱', en:'Tencent Exmail',
+      tipZh:'在腾讯企业邮网页端「设置 → 客户端设置」开启 SMTP，并生成「客户端专用密码」；账号填完整邮箱地址，密码填该专用密码。',
+      tipEn:'In Tencent Exmail webmail, open Settings → Client settings, enable SMTP and generate a client-specific password. Use your full address and that password.' },
+    aliyun: { host:'smtp.qiye.aliyun.com', port:465, secure:true, ph:'shelley@yourcompany.com', zh:'阿里企业邮箱', en:'Alibaba Enterprise Mail',
+      tipZh:'由管理员在阿里邮箱后台开启「三方客户端安全密码」，用完整邮箱账号 + 该密码登录。',
+      tipEn:'Ask your admin to enable a third-party client security password, then sign in with the full address and that password.' },
+    netease: { host:'smtp.qiye.163.com', port:465, secure:true, ph:'shelley@yourcompany.com', zh:'网易企业邮箱', en:'NetEase Enterprise Mail',
+      tipZh:'在网易企业邮网页端「设置 → 客户端设置」开启 SMTP，并设置「客户端授权码」；密码处填写该授权码。',
+      tipEn:'In NetEase enterprise webmail, open Settings → Client settings, enable SMTP and create a client authorization code; paste the code as the password.' },
+    feishu: { host:'smtp.feishu.cn', port:465, secure:true, ph:'shelley@yourcompany.com', zh:'飞书邮箱', en:'Feishu Mail',
+      tipZh:'在飞书管理后台为成员邮箱开启 SMTP，并生成「第三方客户端专用密码」；账号填完整飞书邮箱地址。',
+      tipEn:'Enable SMTP for the mailbox in the Feishu Admin Console and generate a third-party client password; use the full Feishu address as the account.' },
+    m365: { host:'smtp.office365.com', port:587, secure:false, ph:'shelley@yourcompany.com', zh:'Microsoft 365 / Outlook', en:'Microsoft 365 / Outlook',
+      tipZh:'使用 SMTP 认证（STARTTLS，587 端口）。若组织禁用了 SMTP AUTH 或启用了安全默认值，需管理员在 Exchange 后台为账号开启。',
+      tipEn:'Uses SMTP AUTH over STARTTLS on port 587. If your tenant disables SMTP AUTH or enforces security defaults, ask the admin to enable it for the mailbox.' },
+    gmail: { host:'smtp.gmail.com', port:465, secure:true, ph:'shelley@gmail.com', zh:'Gmail / Google Workspace', en:'Gmail / Google Workspace',
+      tipZh:'先在 Google 账号开启「两步验证」，再生成 16 位「应用专用密码」填到下面；发件人地址即该 Gmail 账号。',
+      tipEn:'Turn on 2-Step Verification in your Google Account, then create a 16-character App Password and paste it here. Gmail sends from the signed-in account.' },
+    custom: { host:'', port:465, secure:true, ph:'name@yourdomain.com', zh:'自定义 SMTP', en:'Custom SMTP',
+      tipZh:'填写你的邮箱服务商提供的 SMTP 地址、端口与加密方式。', tipEn:'Use the SMTP host, port and encryption given by your mail provider.' }
+  };
+}
+function mailDefaults(){ return { provider:'exmail', host:'smtp.exmail.qq.com', port:465, secure:true, user:'', pass:'', fromName:'', relay:'http://127.0.0.1:8787', bound:false, boundAt:'' }; }
 function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){ toast('存储空间不足，请导出备份后清理数据', true); } }
 function uid(){ return 'x' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3); }
 function esc(s){ return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -618,7 +674,7 @@ function leadScore(l){
   var c = null; for (var i = 0; i < d.country.length; i++) if (d.country[i].code === l.country) c = d.country[i];
   var cw = c ? (c.w >= 20 ? 20 : c.w >= 14 ? 14 : 8) : 8; p += cw; parts.push([t('f.country'), cw, 20]);
   var pw = l.product ? 15 : 0; p += pw; parts.push([t('f.product'), pw, 15]);
-  var cm = 0; if (l.email) cm += 6; if (l.phone || l.whatsapp) cm += 5; if (l.website) cm += 4; p += cm; parts.push(['Contact', cm, 15]);
+  var cm = 0; if (l.email) cm += 6; if (l.phone || l.whatsapp || l.wechat) cm += 5; if (l.website) cm += 4; p += cm; parts.push(['Contact', cm, 15]);
   var rw = /总|老板|CEO|GM|Owner|Founder|Partner|合伙人|总监|Director|经理|Manager|采购|Purchas|技术|Engineer|Architect|设计/i.test(l.title || '') ? 10 : 5; p += rw; parts.push([t('f.title'), rw, 10]);
   var beh = Math.max(0, Math.min(40, Number(l.behavior) || 0));
   var total = Math.max(0, Math.min(80, p)) + beh;
@@ -718,6 +774,7 @@ function renderAll(){
   afterRender = null;
   if (r.name === 'customer') afterRender = afterCustomer;
   if (r.name === 'outreach') afterRender = afterOutreach;
+  if (r.name === 'settings' && UI.stab === 'mail') afterRender = afterMailSettings;
   if (afterRender) afterRender();
 }
 function renderGate(){
@@ -815,7 +872,7 @@ VIEWS.dashboard = function(){
 function filteredLeads(){
   var q = UI.q.trim().toLowerCase(), f = UI.lf;
   return S.leads.filter(function(l){
-    if (q && (l.company + ' ' + (l.contact || '') + ' ' + (l.email || '')).toLowerCase().indexOf(q) < 0) return false;
+    if (q && (l.company + ' ' + (l.contact || '') + ' ' + (l.email || '') + ' ' + (l.wechat || '') + ' ' + (l.phone || '')).toLowerCase().indexOf(q) < 0) return false;
     if (f.source && l.source !== f.source) return false;
     if (f.country && l.country !== f.country) return false;
     if (f.status && l.status !== f.status) return false;
@@ -829,14 +886,17 @@ function leadRows(){
   var h = '';
   list.forEach(function(l){
     var sc = leadScore(l), late = l.nextDate && l.nextDate < dstr() && l.status !== 'converted' && l.status !== 'archived';
-    h += '<tr><td><div class="co">' + esc(l.company) + '</div><div class="ct">' + esc(l.contact || '—') + (l.title ? ' · ' + esc(l.title) : '') + '</div></td>';
+    h += '<tr><td><div class="co">' + esc(l.company) + '</div><div class="ct">' + esc(l.contact || '—') + (l.title ? ' · ' + esc(l.title) : '') + (l.wechat ? ' <span class="wxchip" title="' + esc(t('f.wechat')) + '">' + ic('chat') + esc(l.wechat) + '</span>' : '') + '</div></td>';
     h += '<td>' + esc(dname(S.dicts.country, l.country)) + '</td><td>' + srcTag(l.source) + '</td><td>' + esc(prodName(l.product) || '—') + '</td>';
     h += '<td class="c">' + scoreTag(sc.total, sc.temp) + '</td><td>' + tempTag(sc.temp) + '</td>';
     h += '<td>' + (l.nextAction ? '<div style="font-weight:600;font-size:12px">' + esc(l.nextAction) + '</div><div class="small' + (late ? ' overdue' : '') + '">' + esc(fmtDate(l.nextDate)) + (late ? ' · ' + esc(t('l.overdue')) : '') + '</div>' : '<span class="muted small">' + esc(t('l.noNext')) + '</span>') + '</td>';
     h += '<td>' + statusTag(l.status) + '</td>';
-    h += '<td style="white-space:nowrap"><span class="btn sm gh" title="' + esc(t('btn.edit')) + '" onclick="WB.openLead(\'' + l.id + '\')">' + ic('edit') + '</span>';
+    h += '<td style="white-space:nowrap"><div class="act">';
+    if (l.wechat) h += '<span class="btn sm gh" title="' + esc(t('wx.title')) + '" onclick="WB.openWechat(\'' + l.id + '\')">' + ic('chat') + '</span>';
+    h += '<span class="btn sm gh" title="' + esc(t('m.reply')) + '" onclick="WB.openMail(\'' + l.id + '\')">' + ic('mail') + '</span>';
+    h += '<span class="btn sm gh" title="' + esc(t('btn.edit')) + '" onclick="WB.openLead(\'' + l.id + '\')">' + ic('edit') + '</span>';
     if (l.status !== 'converted') h += '<span class="btn sm gh" title="' + esc(t('l.convert')) + '" onclick="WB.convertLead(\'' + l.id + '\')">' + ic('out') + '</span>';
-    h += '<span class="btn sm gh" title="' + esc(t('btn.delete')) + '" onclick="WB.delLead(\'' + l.id + '\')">' + ic('trash') + '</span></td></tr>';
+    h += '<span class="btn sm gh" title="' + esc(t('btn.delete')) + '" onclick="WB.delLead(\'' + l.id + '\')">' + ic('trash') + '</span></div></td></tr>';
   });
   return h;
 }
@@ -859,7 +919,7 @@ VIEWS.leads = function(){
 /* ---------------- lead CRUD ---------------- */
 var TMP = {};
 function openLeadModal(lead){
-  var l = lead || {company:'', contact:'', title:'', email:'', phone:'', whatsapp:'', website:'', country:'', source:'', product:'', status:'new', behavior:10, tags:[], nextAction:'', nextDate:'', note:''};
+  var l = lead || {company:'', contact:'', title:'', email:'', phone:'', whatsapp:'', wechat:'', website:'', country:'', source:'', product:'', status:'new', behavior:10, tags:[], nextAction:'', nextDate:'', note:''};
   var isNew = !l.id;
   var body = '<div class="form-grid">';
   body += '<div class="fld full"><label>' + esc(t('f.company')) + ' <span class="req">*</span></label><input class="inp" id="lfCompany" value="' + esc(l.company) + '"></div>';
@@ -868,6 +928,7 @@ function openLeadModal(lead){
   body += '<div class="fld"><label>' + esc(t('f.email')) + '</label><input class="inp" id="lfEmail" value="' + esc(l.email) + '"></div>';
   body += '<div class="fld"><label>' + esc(t('f.phone')) + '</label><input class="inp" id="lfPhone" value="' + esc(l.phone) + '"></div>';
   body += '<div class="fld"><label>WhatsApp</label><input class="inp" id="lfWa" value="' + esc(l.whatsapp) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('f.wechat')) + '</label><input class="inp" id="lfWechat" value="' + esc(l.wechat || '') + '" placeholder="' + esc(t('f.wechatPh')) + '"></div>';
   body += '<div class="fld"><label>' + esc(t('f.website')) + '</label><input class="inp" id="lfWeb" value="' + esc(l.website) + '"></div>';
   body += '<div class="fld"><label>' + esc(t('f.country')) + '</label><select class="sel" id="lfCountry">' + optDict(S.dicts.country, l.country, '—') + '</select></div>';
   body += '<div class="fld"><label>' + esc(t('f.source')) + ' <span class="req">*</span></label><select class="sel" id="lfSource">' + optDict(S.dicts.source, l.source, '—') + '</select></div>';
@@ -879,14 +940,14 @@ function openLeadModal(lead){
   body += '<div class="fld full"><label>' + esc(t('f.tags')) + '</label><input class="inp" id="lfTags" value="' + esc((l.tags || []).join(', ')) + '" placeholder="' + esc(t('f.tagsTip')) + '"></div>';
   body += '<div class="fld full"><label>' + esc(t('f.note')) + '</label><textarea class="ta" id="lfNote">' + esc(l.note) + '</textarea></div>';
   body += '</div>';
-  var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.saveLead(\'' + (l.id || '') + '\')">' + esc(t('btn.save')) + '</span>';
+  var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span>' + (l.id && l.wechat ? '<span class="btn" onclick="WB.openWechat(\'' + l.id + '\')">' + ic('chat') + esc(t('wx.title')) + '</span>' : '') + (l.id ? '<span class="btn" onclick="WB.openMailFromLead(\'' + l.id + '\')">' + ic('mail') + esc(t('m.reply')) + '</span>' : '') + '<span class="btn pri" onclick="WB.saveLead(\'' + (l.id || '') + '\')">' + esc(t('btn.save')) + '</span>';
   openModal(isNew ? t('l.new') : t('btn.edit') + ' · ' + l.company, body, foot, true);
   TMP.lead = l;
 }
 function readLeadForm(){
   function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
   return {
-    company: v('lfCompany'), contact: v('lfContact'), title: v('lfTitle'), email: v('lfEmail'), phone: v('lfPhone'), whatsapp: v('lfWa'),
+    company: v('lfCompany'), contact: v('lfContact'), title: v('lfTitle'), email: v('lfEmail'), phone: v('lfPhone'), whatsapp: v('lfWa'), wechat: v('lfWechat'),
     website: v('lfWeb'), country: v('lfCountry'), source: v('lfSource'), product: v('lfProduct'), status: v('lfStatus'),
     behavior: Math.max(0, Math.min(40, Number(v('lfBeh')) || 0)), nextAction: v('lfNext'), nextDate: v('lfNextDate'),
     tags: v('lfTags').split(/[,，]/).map(function(x){ return x.trim(); }).filter(Boolean), note: v('lfNote')
@@ -906,7 +967,7 @@ function convertLead(id){
   if (!ex) {
     ex = {id: uid(), name: l.company, industry: '', country: l.country, website: l.website || '', size: '', lang: '', source: l.source, leadId: id, notes: l.note || '', createdAt: dstr(), research: {}};
     S.customers.unshift(ex);
-    if (l.contact) S.contacts.push({id: uid(), customerId: ex.id, name: l.contact, title: l.title || '', role: 'other', email: l.email || '', phone: l.phone || '', whatsapp: l.whatsapp || ''});
+    if (l.contact) S.contacts.push({id: uid(), customerId: ex.id, name: l.contact, title: l.title || '', role: 'other', email: l.email || '', phone: l.phone || '', whatsapp: l.whatsapp || '', wechat: l.wechat || ''});
   }
   l.status = 'converted'; save(); toast(t('l.converted')); go('/customer/' + ex.id);
 }
@@ -944,12 +1005,13 @@ function dictCode(list, v){
 function importLeadsCSV(text){
   var rows = parseCSV(text); if (rows.length < 2) { toast(t('s.importFail'), true); return 0; }
   var head = rows[0].map(function(x){ return x.trim().toLowerCase(); });
-  var map = {}; ['company','contact','title','email','phone','whatsapp','website','country','source','product','nextaction','nextdate','note','tags'].forEach(function(k){ map[k] = head.indexOf(k); });
+  var map = {}; ['company','contact','title','email','phone','whatsapp','wechat','website','country','source','product','nextaction','nextdate','note','tags'].forEach(function(k){ map[k] = head.indexOf(k); });
+  if (map.wechat < 0) { var wxAl = ['wechat id','wechat_id','wechatid','微信号','weixin']; for (var wi = 0; wi < wxAl.length; wi++){ var wj = head.indexOf(wxAl[wi]); if (wj >= 0) { map.wechat = wj; break; } } }
   var n = 0;
   for (var i = 1; i < rows.length; i++){
     var r = rows[i]; function g(k){ var ix = map[k]; return ix >= 0 && r[ix] !== undefined ? String(r[ix]).trim() : ''; }
     if (!g('company')) continue;
-    S.leads.unshift({id: uid(), company: g('company'), contact: g('contact'), title: g('title'), email: g('email'), phone: g('phone'), whatsapp: g('whatsapp'), website: g('website'),
+    S.leads.unshift({id: uid(), company: g('company'), contact: g('contact'), title: g('title'), email: g('email'), phone: g('phone'), whatsapp: g('whatsapp'), wechat: g('wechat'), website: g('website'),
       country: dictCode(S.dicts.country, g('country')) || 'other', source: dictCode(S.dicts.source, g('source')) || 'other', product: dictCode(S.dicts.product, g('product')), status: 'new', behavior: 10,
       tags: g('tags') ? g('tags').split(/[;；,，]/).map(function(x){ return x.trim(); }).filter(Boolean) : [], nextAction: g('nextaction'), nextDate: g('nextdate'), note: g('note'), createdAt: dstr()});
     n++;
@@ -1006,7 +1068,7 @@ function viewCustomer(id){
     h += '<div class="mini-list">';
     ds.forEach(function(d){ var st = byId(S.dicts.stage, d.stage) || {}; h += '<div class="mini" style="cursor:pointer" onclick="WB.openDeal(\'' + d.id + '\')"><div class="row between"><span class="m1">' + esc(d.title) + '</span><span class="tag ' + (d.stage === 'won' ? 'green' : d.stage === 'lost' ? 'gray' : 'blue') + '">' + esc(dn(st)) + '</span></div><div class="m2">' + money(d.amount, d.currency) + ' · ' + esc(t('p.win')) + ' ' + (d.winRate || 0) + '% · ' + esc(t('p.expected')) + ' ' + fmtDate(d.expectedDate) + '</div></div>'; });
     if (!ds.length) h += '<div class="small">' + esc(t('c.noDeal')) + '</div>';
-    ks.forEach(function(k){ h += '<div class="mini"><div class="m1">' + esc(k.name) + ' <span class="muted" style="font-weight:500">· ' + esc(k.title || '') + '</span></div><div class="m2">' + esc([k.email, k.phone || k.whatsapp].filter(Boolean).join(' · ') || '—') + '</div></div>'; });
+    ks.forEach(function(k){ h += '<div class="mini"><div class="m1">' + esc(k.name) + ' <span class="muted" style="font-weight:500">· ' + esc(k.title || '') + '</span></div><div class="m2">' + esc([k.email, k.phone || k.whatsapp, k.wechat ? (lang === 'en' ? 'WeChat ' : '微信 ') + k.wechat : ''].filter(Boolean).join(' · ') || '—') + '</div></div>'; });
     h += '</div></div></div>';
   }
   if (tab === 'contacts'){
@@ -1014,7 +1076,7 @@ function viewCustomer(id){
     if (!ks.length) h += '<div class="empty">' + esc(t('c.noContact')) + '</div>';
     h += '<div class="grid g2">';
     ks.forEach(function(k){
-      h += '<div class="mini"><div class="row between"><div><div class="m1">' + esc(k.name) + '</div><div class="m2">' + esc(k.title || '') + ' · ' + esc(dname(S.dicts.role, k.role)) + '</div></div><div class="row g4"><span class="btn sm gh" onclick="WB.openContact(\'' + k.id + '\',\'' + c.id + '\')">' + ic('edit') + '</span><span class="btn sm gh" onclick="WB.delContact(\'' + k.id + '\',\'' + c.id + '\')">' + ic('trash') + '</span></div></div><div class="m2" style="margin-top:6px">' + esc([k.email, k.phone, k.whatsapp ? 'WA ' + k.whatsapp : ''].filter(Boolean).join(' · ') || '—') + '</div></div>';
+      h += '<div class="mini"><div class="row between"><div><div class="m1">' + esc(k.name) + '</div><div class="m2">' + esc(k.title || '') + ' · ' + esc(dname(S.dicts.role, k.role)) + '</div></div><div class="row g4"><span class="btn sm gh" onclick="WB.openContact(\'' + k.id + '\',\'' + c.id + '\')">' + ic('edit') + '</span><span class="btn sm gh" onclick="WB.delContact(\'' + k.id + '\',\'' + c.id + '\')">' + ic('trash') + '</span></div></div><div class="m2" style="margin-top:6px">' + esc([k.email, k.phone, k.whatsapp ? 'WA ' + k.whatsapp : '', k.wechat ? (lang === 'en' ? 'WeChat ' : '微信 ') + k.wechat : ''].filter(Boolean).join(' · ') || '—') + '</div></div>';
     });
     h += '</div></div>';
   }
@@ -1189,7 +1251,7 @@ var DICT_GROUPS = [['source','l.thSource'],['country','l.thCountry'],['product',
 VIEWS.settings = function(){
   var tab = UI.stab || 'profile';
   var h = '<div class="tabs">';
-  [['profile','s.tabProfile'],['score','s.tabScore'],['dict','s.tabDict'],['data','s.tabData'],['about','s.tabAbout']].forEach(function(x){ h += '<div class="tab' + (tab === x[0] ? ' on' : '') + '" onclick="WB.sTab(\'' + x[0] + '\')">' + esc(t(x[1])) + '</div>'; });
+  [['profile','s.tabProfile'],['mail','s.tabMail'],['score','s.tabScore'],['dict','s.tabDict'],['data','s.tabData'],['about','s.tabAbout']].forEach(function(x){ h += '<div class="tab' + (tab === x[0] ? ' on' : '') + '" onclick="WB.sTab(\'' + x[0] + '\')">' + esc(t(x[1])) + '</div>'; });
   h += '</div>';
   if (tab === 'profile'){
     var u = S.user;
@@ -1201,6 +1263,43 @@ VIEWS.settings = function(){
     h += '<div class="fld full"><label>' + esc(t('s.signature')) + '</label><input class="inp" id="stSign" value="' + esc(u.signature || '') + '"><span class="small">' + esc(t('s.signatureTip')) + '</span></div>';
     h += '</div><div style="margin-top:14px"><span class="btn pri" onclick="WB.saveProfile()">' + esc(t('s.save')) + '</span></div></div>';
   }
+  if (tab === 'mail'){
+    var m = S.settings.mail || mailDefaults();
+    var pv = mailProviders();
+    var bound = !!(m.bound && m.user);
+    var provKey = pv[m.provider || 'exmail'] ? (m.provider || 'exmail') : 'exmail';
+    var cur = pv[provKey];
+    var tip = lang === 'en' ? cur.tipEn : cur.tipZh;
+    var provName = lang === 'en' ? cur.en : cur.zh;
+    function grp(title, keys){ return '<optgroup label="' + esc(title) + '">' + keys.map(function(k){ return '<option value="' + k + '"' + (provKey === k ? ' selected' : '') + '>' + esc(lang === 'en' ? pv[k].en : pv[k].zh) + '</option>'; }).join('') + '</optgroup>'; }
+    h += '<div class="grid g2" style="max-width:1100px;align-items:start">';
+    h += '<div class="card"><div class="gh p0" style="margin-bottom:10px"><b>' + esc(t('s.mailTitle')) + '</b><span class="tag ' + (bound ? 'green' : 'gray') + '">' + esc(t(bound ? 's.mailBound' : 's.mailUnbound')) + '</span></div>';
+    h += '<div class="note ' + (bound ? 'ok' : 'info') + '" style="margin-bottom:12px;line-height:1.7">' + esc(t(bound ? 's.mailBoundTip' : 's.mailUnboundTip')) + '</div>';
+    if (!bound) h += '<div class="wxsteps"><div class="wxstep"><b>1</b><span>' + esc(t('s.mailStep1')) + '</span></div><div class="wxstep"><b>2</b><span>' + esc(t('s.mailStep2')) + '</span></div><div class="wxstep"><b>3</b><span>' + esc(t('s.mailStep3')) + '</span></div></div>';
+    h += '<div class="form-grid">';
+    h += '<div class="fld full"><label>' + esc(t('s.mailProv')) + '</label><select class="sel" id="stMailProv" onchange="WB.mailProvChange()">' + grp(t('s.mailEntGroup'), ['exmail','aliyun','netease','feishu','m365']) + grp(t('s.mailPerGroup'), ['gmail']) + grp(t('s.mailOtherGroup'), ['custom']) + '</select><span class="small" id="stMailTip">' + esc(tip) + '</span></div>';
+    h += '<div class="fld"><label>' + esc(t('s.mailUser')) + ' <span class="req">*</span></label><input class="inp" id="stMailUser" type="email" autocomplete="username" placeholder="' + esc(cur.ph || 'name@yourdomain.com') + '" value="' + esc(m.user || '') + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.mailPass')) + ' <span class="req">*</span></label><input class="inp" id="stMailPass" type="password" autocomplete="current-password" placeholder="' + esc(t('s.mailPass')) + '" value="' + esc(m.pass || '') + '"><span class="small">' + esc(t('s.mailPassTip')) + '</span></div>';
+    h += '<div class="fld"><label>' + esc(t('s.mailFromName')) + '</label><input class="inp" id="stMailFromName" placeholder="' + esc(S.user.signature || S.user.name) + '" value="' + esc(m.fromName || '') + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.mailHost')) + ' <span class="req">*</span></label><input class="inp" id="stMailHost" value="' + esc(m.host || '') + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.mailPort')) + ' <span class="req">*</span></label><input class="inp" id="stMailPort" type="number" min="1" max="65535" value="' + esc(m.port || 465) + '"></div>';
+    h += '<div class="fld"><label>' + esc(t('s.mailSecure')) + '</label><select class="sel" id="stMailSecure"><option value="1"' + (m.secure !== false ? ' selected' : '') + '>' + esc(t('s.mailSecureSsl')) + '</option><option value="0"' + (m.secure === false ? ' selected' : '') + '>' + esc(t('s.mailSecureTls')) + '</option></select></div>';
+    h += '<div class="fld full"><label>' + esc(t('s.mailRelay')) + '</label><input class="inp" id="stMailRelay" value="' + esc(m.relay || 'http://127.0.0.1:8787') + '"><span class="small">' + esc(t('s.mailRelayTip')) + '</span></div>';
+    h += '</div>';
+    h += '<div class="row g8 wrap" style="margin-top:4px"><span class="btn pri" id="mailBindBtn" onclick="WB.mailBind()">' + ic('check') + esc(t('s.mailSave')) + '</span><span class="btn" onclick="WB.mailTest()">' + ic('refresh') + esc(t('s.mailTest')) + '</span><span class="btn" onclick="WB.mailTestSend()">' + ic('send') + esc(t('s.mailSendTest')) + '</span>' + (bound ? '<span class="btn gh" onclick="WB.mailUnbind()">' + ic('trash') + esc(t('s.mailUnbind')) + '</span>' : '') + '</div>';
+    h += '</div>';
+    h += '<div class="card"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.mailStatus')) + '</b><span class="btn sm gh" title="' + esc(t('s.mailTest')) + '" onclick="WB.mailPing()">' + ic('refresh') + '</span></div>';
+    h += '<div id="relayStat">' + relayStatHTML() + '</div>';
+    h += '<div class="tbl-wrap" style="margin-top:10px"><table class="tb" style="min-width:0"><tbody>';
+    h += '<tr><td style="width:112px" class="muted">' + esc(t('s.mailBindState')) + '</td><td>' + (bound ? '<span class="tag green">' + esc(t('s.mailBound')) + '</span> <span class="small">' + esc(m.user) + '</span>' : '<span class="tag gray">' + esc(t('s.mailUnbound')) + '</span>') + '</td></tr>';
+    h += '<tr><td class="muted">' + esc(t('s.mailProv')) + '</td><td>' + esc(provName) + '</td></tr>';
+    h += '<tr><td class="muted">' + esc(t('s.mailBoundAt')) + '</td><td>' + esc(m.boundAt ? fmtDT(m.boundAt) : '—') + '</td></tr>';
+    h += '<tr><td class="muted">' + esc(t('s.mailHost')) + '</td><td class="mono">' + esc((m.host || '—') + ':' + (m.port || '')) + ' · ' + esc(m.secure !== false ? 'SSL/TLS' : 'STARTTLS') + '</td></tr>';
+    h += '</tbody></table></div>';
+    h += '<div class="gh p0" style="margin:12px 0 6px"><b>' + esc(t('s.mailLog')) + '</b></div><div id="mailLogBox">' + mailLogHTML() + '</div>';
+    h += '<div class="note" style="margin-top:12px;line-height:1.75">' + esc(t('s.mailSecNote')) + '</div>';
+    h += '</div></div>';
+  }
   if (tab === 'score'){
     h += '<div class="card" style="max-width:720px"><div class="form-grid">';
     h += '<div class="fld"><label>' + esc(t('s.hotTh')) + '</label><input class="inp" id="stHot" type="number" min="1" max="100" value="' + S.settings.hot + '"></div>';
@@ -1208,8 +1307,8 @@ VIEWS.settings = function(){
     h += '</div><p class="small" style="margin:8px 0 12px">' + esc(t('s.scoreNote')) + '</p><div style="margin-bottom:14px"><span class="btn pri" onclick="WB.saveScore()">' + esc(t('btn.save')) + '</span></div>';
     h += '<div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.weights')) + '</b></div><div class="tbl-wrap"><table class="tb" style="min-width:0"><tbody>';
     var rules = lang === 'en'
-      ? [['Source', 'Exhibition / website / referral 20 · WhatsApp 16 · Channels & official account 15 · Email 14 · LinkedIn 13 · Facebook & Instagram 11 · Other 8'], ['Country / region', 'Tier-1 markets 20 · Tier-2 14 · Other 8'], ['Product interest', 'Specified 15'], ['Contact completeness', 'Email +6 · phone / WhatsApp +5 · website +4'], ['Job title', 'Decision-maker or technical role 10 · others 5']]
-      : [['来源', '展会 / 官网询盘 / 转介绍 20 · WhatsApp 16 · 视频号与公众号 15 · 邮件 14 · LinkedIn 13 · Facebook / Instagram 11 · 其他 8'], ['国家 / 区域', '重点市场 20 · 次重点 14 · 其他 8'], ['意向产品', '明确 15'], ['联系方式完整度', '邮箱 +6 · 电话 / WhatsApp +5 · 网站 +4'], ['职位', '决策或技术岗 10 · 其他 5']];
+      ? [['Source', 'Exhibition / website / referral 20 · WhatsApp 16 · Channels & official account 15 · Email 14 · LinkedIn 13 · Facebook & Instagram 11 · Other 8'], ['Country / region', 'Tier-1 markets 20 · Tier-2 14 · Other 8'], ['Product interest', 'Specified 15'], ['Contact completeness', 'Email +6 · phone / WhatsApp / WeChat +5 · website +4'], ['Job title', 'Decision-maker or technical role 10 · others 5']]
+      : [['来源', '展会 / 官网询盘 / 转介绍 20 · WhatsApp 16 · 视频号与公众号 15 · 邮件 14 · LinkedIn 13 · Facebook / Instagram 11 · 其他 8'], ['国家 / 区域', '重点市场 20 · 次重点 14 · 其他 8'], ['意向产品', '明确 15'], ['联系方式完整度', '邮箱 +6 · 电话 / WhatsApp / 微信 +5 · 网站 +4'], ['职位', '决策或技术岗 10 · 其他 5']];
     rules.forEach(function(r){ h += '<tr><td style="width:160px;font-weight:700">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
     h += '</tbody></table></div></div>';
   }
@@ -1227,10 +1326,142 @@ VIEWS.settings = function(){
     h += '<div class="card"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.danger')) + '</b></div><p class="small">' + esc(t('s.localNoteBody')) + '</p><div class="row g8 wrap"><span class="btn" onclick="WB.resetData()">' + ic('refresh') + esc(t('s.reset')) + '</span><span class="btn danger" onclick="WB.clearAll()">' + ic('trash') + esc(t('s.clearAll')) + '</span></div></div></div>';
   }
   if (tab === 'about'){
-    h += '<div class="card" style="max-width:760px"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.localNote')) + '</b></div><p class="small" style="line-height:1.8">' + esc(t('s.localNoteBody')) + '</p><p class="small" style="line-height:1.8">' + (lang === 'en' ? 'Included in the local edition: Dashboard, Leads, Customers 360, Outreach, Pipeline, Docs Hub, Analytics, Settings, and a local AI Copilot (template drafts + copyable prompts). Content Hub and Events belong to phase 2.' : '本地版包含：作战台、线索中心、客户 360、触达中心、商机管道、文档知识库、数据看板、系统设置，以及本地 AI 助手（模板草稿 + 可复制提示词）。内容中心与展会活动属于二期功能。') + '</p><p class="small">v1.0 · 2026-12-28 · ' + (lang === 'en' ? 'Single-file HTML, works offline' : '单文件 HTML，离线可用') + '</p></div>';
+    h += '<div class="card" style="max-width:760px"><div class="gh p0" style="margin-bottom:8px"><b>' + esc(t('s.localNote')) + '</b></div><p class="small" style="line-height:1.8">' + esc(t('s.localNoteBody')) + '</p><p class="small" style="line-height:1.8">' + (lang === 'en' ? 'Included in the local edition: Dashboard, Leads, Customers 360, Outreach, Pipeline, Docs Hub, Analytics, Settings (with enterprise mailbox binding, in-app email sending and WeChat follow-up), and a local AI Copilot (template drafts + copyable prompts). Content Hub and Events belong to phase 2.' : '本地版包含：作战台、线索中心、客户 360、触达中心、商机管道、文档知识库、数据看板、系统设置（含企业邮箱绑定、线索页直接发信与微信跟进），以及本地 AI 助手（模板草稿 + 可复制提示词）。内容中心与展会活动属于二期功能。') + '</p><p class="small">v1.2 · 2026-12-30 · ' + (lang === 'en' ? 'Single-file HTML + local mail relay (mail-relay.cjs)' : '单文件 HTML + 本机邮件中转 mail-relay.cjs') + '</p></div>';
   }
   return h;
 };
+
+/* ---------------- 发件邮箱 / 写邮件 ---------------- */
+function mailRelay(){ var m = (S && S.settings && S.settings.mail) || {}; return String(m.relay || 'http://127.0.0.1:8787').replace(/\/+$/, ''); }
+function mailCfgForRelay(src){
+  var m = src || ((S.settings && S.settings.mail) || mailDefaults());
+  var pass = String(m.pass || '');
+  if ((m.provider || '') === 'gmail') pass = pass.replace(/\s+/g, '');
+  return { host: String(m.host || '').trim(), port: Number(m.port) || 465, secure: m.secure !== false, user: String(m.user || '').trim(), pass: pass, fromName: String(m.fromName || S.user.signature || S.user.name || '').trim(), tlsInsecure: !!m.tlsInsecure };
+}
+function relayPost(path, body, ms){
+  var base = mailRelay();
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = null;
+  var guard = new Promise(function(_, rej){ timer = setTimeout(function(){ if (ctrl) ctrl.abort(); var e = new Error('timeout'); e.relay = true; rej(e); }, ms || 30000); });
+  var req = fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}), signal: ctrl ? ctrl.signal : undefined });
+  return Promise.race([req, guard]).then(function(r){
+    clearTimeout(timer);
+    return r.json().then(function(j){ return j; }, function(){ var e = new Error('HTTP ' + r.status); e.relay = true; throw e; });
+  }, function(e){
+    clearTimeout(timer);
+    var err = new Error((e && e.name === 'AbortError') ? 'timeout' : 'unreachable'); err.relay = true; throw err;
+  });
+}
+function relayPing(){
+  var base = mailRelay();
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 2500);
+  return fetch(base + '/api/ping', { signal: ctrl ? ctrl.signal : undefined }).then(function(r){ return r.json(); }).then(function(j){ clearTimeout(timer); return j && j.ok ? j : null; }, function(){ clearTimeout(timer); return null; });
+}
+function relayStatHTML(){
+  var ok = !!(UI.relay && UI.relay.ok);
+  var h = '<div class="mstat"><span class="mdot ' + (ok ? 'on' : 'off') + '"></span>' + esc(t(ok ? 's.mailRelayOk' : 's.mailRelayOff'));
+  if (ok && UI.relay.info) h += '<span class="small" style="font-weight:400">v' + esc(UI.relay.info.version || '') + ' · ' + esc(mailRelay()) + '</span>';
+  h += '</div>';
+  if (!ok) h += '<div class="small" style="margin-top:6px;line-height:1.7">' + esc(t('s.mailRelayOffTip')) + '</div>';
+  return h;
+}
+function afterMailSettings(){
+  relayPing().then(function(j){
+    UI.relay = j ? { ok: true, info: j } : { ok: false };
+    var el = document.getElementById('relayStat'); if (el) el.innerHTML = relayStatHTML();
+  });
+}
+function mailLogHTML(arr){
+  arr = arr || UI.mailLog || [];
+  if (!arr.length) return '<div class="small muted">' + esc(t('s.mailLogEmpty')) + '</div>';
+  var out = [];
+  for (var i = 0; i < arr.length; i++){
+    var x = arr[i];
+    if (typeof x === 'string'){ out.push('<span class="i">' + esc(x) + '</span>'); continue; }
+    var cls = x.d === 'E' ? 'e' : x.d === 'I' ? 'i' : x.d === 'S' ? 's' : 'c';
+    var pre = x.d === 'C' ? '→ ' : x.d === 'S' ? '← ' : x.d === 'E' ? '✕ ' : '· ';
+    out.push('<span class="' + cls + '">' + esc(pre + x.t) + '</span>');
+  }
+  return '<pre class="mail-log" id="mailLogPre">' + out.join('\n') + '</pre>';
+}
+function mailLeadLogHTML(leadId){
+  var list = (S.mailLog || []).filter(function(x){ return x.leadId === leadId; }).slice(0, 5);
+  var h = '<div class="gh p0" style="margin-bottom:6px"><b>' + esc(t('m.log')) + '</b><span>' + list.length + '</span></div>';
+  if (!list.length) return h + '<div class="small muted">' + esc(t('m.noLog')) + '</div>';
+  h += '<div class="tbl-wrap"><table class="tb" style="min-width:0"><tbody>';
+  list.forEach(function(x){ h += '<tr><td class="mono" style="width:118px">' + esc(fmtDT(x.at)) + '</td><td>' + esc(x.subject) + '</td><td class="muted">' + esc(x.to) + '</td><td class="r"><span class="tag green">' + esc(t('m.sentTag')) + '</span></td></tr>'; });
+  h += '</tbody></table></div>';
+  return h;
+}
+function mailSetStatus(kind, html){
+  var el = document.getElementById('mlStatus'); if (!el) return;
+  if (!kind){ el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="note ' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'info') + '" style="line-height:1.7">' + html + '</div>';
+}
+function prodNameIn(code, lg){
+  var list = (S && S.dicts && S.dicts.product) || [];
+  for (var i = 0; i < list.length; i++) if (list[i].code === code) return lg === 'en' ? (list[i].en || list[i].zh || '') : (list[i].zh || list[i].en || '');
+  return '';
+}
+function mailSig(){
+  var sg = String(S.user.signature || S.user.name || '').trim();
+  var co = String(S.user.company || '').trim();
+  return sg + (co ? '\n' + co : '');
+}
+function mailTemplates(lead, lg){
+  var en = lg === 'en';
+  var prod = prodNameIn(lead.product, lg) || (en ? 'BIPV glass' : '发电玻璃');
+  var co = lead.company || (en ? 'your company' : '贵司');
+  var fn = String(lead.contact || '').trim().split(/\s+/)[0] || '';
+  var sig = mailSig();
+  var list = [];
+  if (en){
+    var d = 'Dear ' + (fn || 'Sir or Madam') + ',';
+    list.push({ key: 'reply', subject: 'Re: ' + prod + ' — technical data, samples and price for ' + co,
+      body: d + '\n\nThank you for your inquiry about our ' + prod + '.\n\nTo recommend the right specification, could you confirm the project type (curtain wall, skylight, canopy or greenhouse), the approximate area in m², and the light transmittance you need (we offer 10%–40%)?\n\nI will send the matching datasheet, reference cases and an indicative quotation within one working day.\n\nBest regards,\n' + sig });
+    list.push({ key: 'quote', subject: 'Follow-up on our quotation — ' + prod + ' for ' + co,
+      body: d + '\n\nI am following up on our quotation for the ' + prod + ' ([specification / quantity]).\n\nThe offer is valid for 30 days and includes export packing. Could you let me know whether the specification and the delivery schedule fit your project timeline?\n\nIf helpful, I can arrange 2 sample pieces (300 × 300 mm) for your own testing.\n\nBest regards,\n' + sig });
+    list.push({ key: 'sample', subject: 'Sample shipment — ' + prod + ' for ' + co,
+      body: d + '\n\nYour ' + prod + ' samples are ready. I plan to ship 2 pieces (300 × 300 mm, [transmittance]) by [courier] on [date].\n\nCould you confirm the delivery address and a contact phone number for the courier?\n\nBest regards,\n' + sig });
+    list.push({ key: 'blank', subject: 'Re: ' + prod + ' — ' + co, body: d + '\n\n\n\nBest regards,\n' + sig });
+  } else {
+    var g = fn ? ('您好，' + fn + '：') : '您好：';
+    list.push({ key: 'reply', subject: '回复：' + prod + '询盘 — ' + co + ' 技术参数、样品与报价',
+      body: g + '\n\n感谢您对' + prod + '的咨询。\n\n为推荐合适的规格，能否确认一下项目类型（幕墙 / 采光顶 / 车棚 / 农业大棚）、大致面积（㎡）以及所需透光率（可提供 10%–40%）？\n\n我会在 1 个工作日内把对应的规格书、参考案例和参考报价发给您。\n\n顺祝商祺，\n' + sig });
+    list.push({ key: 'quote', subject: '跟进报价 — ' + prod + '（' + co + '）',
+      body: g + '\n\n想跟进一下此前发送的' + prod + '报价（[规格 / 数量]）。\n\n该报价 30 天内有效，含出口包装。请告知规格与交期是否符合您的项目进度？\n\n如有需要，我可以先安排 2 块样品（300 × 300 mm）供您测试。\n\n顺祝商祺，\n' + sig });
+    list.push({ key: 'sample', subject: '样品寄送 — ' + prod + '（' + co + '）',
+      body: g + '\n\n您的' + prod + '样品已备好，计划于[日期]通过[快递]寄出 2 块（300 × 300 mm，透光率[20%]）。\n\n能否确认收件地址和收件人电话？\n\n顺祝商祺，\n' + sig });
+    list.push({ key: 'blank', subject: '回复：' + prod + ' — ' + co, body: g + '\n\n\n\n顺祝商祺，\n' + sig });
+  }
+  return list;
+}
+function openMailModal(leadId){
+  var l = byId(S.leads, leadId); if (!l) return;
+  var m = (S.settings && S.settings.mail) || mailDefaults();
+  if (!m.bound || !m.user || !m.pass){
+    openModal(t('m.needConfigTitle'), '<p class="small" style="line-height:1.85">' + esc(t('m.needConfig')) + '</p>',
+      '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.closeModal(); WB.gotoMailSettings()">' + ic('mail') + esc(t('m.gotoSettings')) + '</span>');
+    return;
+  }
+  var lg = (l.country === 'cn') ? 'zh' : 'en';
+  TMP.mail = { leadId: l.id, lang: lg };
+  var tp = mailTemplates(l, lg);
+  var body = '<div class="form-grid">';
+  body += '<div class="fld"><label>' + esc(t('m.from')) + '</label><div class="ro-val" title="' + esc(m.user) + '">' + esc(m.user) + (m.fromName ? ' · ' + esc(m.fromName) : '') + '</div></div>';
+  body += '<div class="fld"><label>' + esc(t('m.to')) + ' <span class="req">*</span></label><input class="inp" id="mlTo" value="' + esc(l.email || '') + '" placeholder="buyer@company.com"></div>';
+  if (l.wechat) body += '<div class="fld"><label>' + esc(t('wx.id')) + '</label><div class="wxbox"><div class="wxid grow" style="font-size:13px">' + esc(l.wechat) + '</div><span class="btn sm" onclick="WB.openWechat(\'' + l.id + '\')">' + ic('chat') + esc(t('wx.title')) + '</span></div></div>';
+  body += '<div class="fld full"><label>' + esc(t('m.cc')) + '</label><input class="inp" id="mlCc" placeholder=""></div>';
+  body += '<div class="fld full"><label>' + esc(t('m.subject')) + ' <span class="req">*</span></label><input class="inp" id="mlSubj" value="' + esc(tp[0].subject) + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('m.tpl')) + '</label><select class="sel" id="mlTpl" onchange="WB.mailApplyTpl()">' + [['reply', 'm.tplReply'], ['quote', 'm.tplQuote'], ['sample', 'm.tplSample'], ['blank', 'm.tplBlank']].map(function(x){ return '<option value="' + x[0] + '">' + esc(t(x[1])) + '</option>'; }).join('') + '</select></div>';
+  body += '<div class="fld"><label>' + esc(t('m.tplLang')) + '</label><select class="sel" id="mlLang" onchange="WB.mailApplyTpl()"><option value="en"' + (lg === 'en' ? ' selected' : '') + '>English</option><option value="zh"' + (lg === 'zh' ? ' selected' : '') + '>中文</option></select></div>';
+  body += '<div class="fld full"><label>' + esc(t('m.body')) + ' <span class="req">*</span></label><textarea class="ta" id="mlBody" style="min-height:250px;line-height:1.7">' + esc(tp[0].body) + '</textarea></div>';
+  body += '</div><div id="mlStatus" style="margin-top:10px"></div><div id="mlLogBox" style="margin-top:12px">' + mailLeadLogHTML(l.id) + '</div>';
+  var foot = '<span class="btn" onclick="WB.openLead(\'' + l.id + '\')">' + ic('left') + esc(t('m.back')) + '</span>' + (l.wechat ? '<span class="btn" onclick="WB.openWechat(\'' + l.id + '\')">' + ic('chat') + esc(t('wx.title')) + '</span>' : '') + '<span class="btn" onclick="WB.mailCopy()">' + ic('copy') + esc(t('m.copy')) + '</span><span class="btn pri" id="mlSendBtn" onclick="WB.mailSend(\'' + l.id + '\')">' + ic('mail') + esc(t('m.send')) + '</span>';
+  openModal(t('m.title') + ' · ' + l.company, body, foot, true);
+}
 
 /* ---------------- IndexedDB file store ---------------- */
 function idbOpen(){ return new Promise(function(res, rej){ var rq = indexedDB.open('bipv_wb_files', 1); rq.onupgradeneeded = function(){ if (!rq.result.objectStoreNames.contains('files')) rq.result.createObjectStore('files'); }; rq.onsuccess = function(){ res(rq.result); }; rq.onerror = function(){ rej(rq.error); }; }); }
@@ -1242,6 +1473,207 @@ function fileDel(id){ return idbOpen().then(function(db){ return new Promise(fun
 var WB = {};
 WB.go = function(h){ go(h); };
 WB.closeModal = closeModal;
+/* ---------------- handlers: mail ---------------- */
+WB.mailPing = function(){ afterMailSettings(); };
+WB.gotoMailSettings = function(){ UI.stab = 'mail'; go('/settings'); };
+WB.mailProvChange = function(){
+  var sel = document.getElementById('stMailProv'); if (!sel) return;
+  var pv = mailProviders(); var p = pv[sel.value] || pv.custom;
+  if (p.host){
+    document.getElementById('stMailHost').value = p.host;
+    document.getElementById('stMailPort').value = p.port;
+    document.getElementById('stMailSecure').value = p.secure ? '1' : '0';
+  }
+  var tipEl = document.getElementById('stMailTip'); if (tipEl) tipEl.textContent = lang === 'en' ? p.tipEn : p.tipZh;
+  var u = document.getElementById('stMailUser'); if (u) u.placeholder = p.ph || 'name@yourdomain.com';
+};
+WB.mailRead = function(){
+  function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  var cur = (S.settings && S.settings.mail) || mailDefaults();
+  var pe = document.getElementById('stMailPass');
+  return { provider: v('stMailProv') || 'exmail', host: v('stMailHost'), port: Number(v('stMailPort')) || 465, secure: v('stMailSecure') !== '0', user: v('stMailUser'), pass: pe ? pe.value : '', fromName: v('stMailFromName'), relay: v('stMailRelay') || 'http://127.0.0.1:8787', bound: !!cur.bound, boundAt: cur.boundAt || '', tlsInsecure: !!cur.tlsInsecure };
+};
+WB.mailValidate = function(m){
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.user)) { toast(t('s.mailNeedUser'), true); return false; }
+  if (!m.pass) { toast(t('s.mailNeedPass'), true); return false; }
+  if (!m.host) { toast(t('s.mailNeedHost'), true); return false; }
+  if (!(m.port >= 1 && m.port <= 65535)) { toast(t('s.mailNeedPort'), true); return false; }
+  return true;
+};
+WB._mailLogRender = function(){ var box = document.getElementById('mailLogBox'); if (box) box.innerHTML = mailLogHTML(); };
+WB.mailTest = function(){
+  var m = WB.mailRead();
+  if (!WB.mailValidate(m)) return;
+  UI.mailLog = [{ d: 'I', t: t('s.mailTesting') }];
+  WB._mailLogRender();
+  relayPost('/api/test', { smtp: mailCfgForRelay(m) }, 25000).then(function(j){
+    UI.mailLog = (j && j.log) || [];
+    if (j && j.ok){ UI.mailLog.push({ d: 'I', t: t('s.mailTestOk') + ' · ' + m.user }); toast(t('s.mailTestOk')); }
+    else { UI.mailLog.push({ d: 'E', t: (j && j.error) || t('s.mailTestFail') }); toast(t('s.mailTestFail'), true); }
+    WB._mailLogRender();
+  }, function(){
+    UI.mailLog = [{ d: 'E', t: t('m.relayHint') }];
+    WB._mailLogRender(); toast(t('s.mailRelayOff'), true);
+    UI.relay = { ok: false }; var el = document.getElementById('relayStat'); if (el) el.innerHTML = relayStatHTML();
+  });
+};
+WB.mailBind = function(){
+  var m = WB.mailRead();
+  if (!WB.mailValidate(m)) return;
+  UI.mailLog = [{ d: 'I', t: t('s.mailTesting') }];
+  WB._mailLogRender();
+  relayPost('/api/test', { smtp: mailCfgForRelay(m) }, 25000).then(function(j){
+    UI.mailLog = (j && j.log) || [];
+    if (j && j.ok){
+      m.bound = true; m.boundAt = new Date().toISOString();
+      S.settings.mail = m; save();
+      UI.mailLog.push({ d: 'I', t: t('s.mailTestOk') + ' · ' + m.user });
+      toast(t('s.mailBoundToast'));
+      renderAll();
+    } else {
+      m.bound = false; m.boundAt = '';
+      S.settings.mail = m; save();
+      UI.mailLog.push({ d: 'E', t: (j && j.error) || t('s.mailTestFail') });
+      WB._mailLogRender(); toast(t('s.mailTestFail'), true);
+    }
+  }, function(){
+    UI.mailLog = [{ d: 'E', t: t('m.relayHint') }];
+    WB._mailLogRender(); toast(t('s.mailRelayOff'), true);
+    UI.relay = { ok: false }; var el = document.getElementById('relayStat'); if (el) el.innerHTML = relayStatHTML();
+  });
+};
+WB.mailTestSend = function(){
+  var m = WB.mailRead();
+  if (!WB.mailValidate(m)) return;
+  if (!m.bound){ toast(t('m.needBindFirst'), true); return; }
+  UI.mailLog = [{ d: 'I', t: t('m.sending') }];
+  WB._mailLogRender();
+  var body = t('s.mailTestBody') + '\n\n' + mailSig() + '\n' + new Date().toLocaleString();
+  relayPost('/api/send', { smtp: mailCfgForRelay(m), to: m.user, subject: t('s.mailTestSubject'), text: body }, 45000).then(function(j){
+    UI.mailLog = (j && j.log) || [];
+    if (j && j.ok){ UI.mailLog.push({ d: 'I', t: t('s.mailSendTestOk') + ' ' + m.user }); toast(t('s.mailSendTestOk') + ' ' + m.user); }
+    else { UI.mailLog.push({ d: 'E', t: (j && j.error) || t('m.failed') }); toast(t('m.failed'), true); }
+    WB._mailLogRender();
+  }, function(){
+    UI.mailLog = [{ d: 'E', t: t('m.relayHint') }];
+    WB._mailLogRender(); toast(t('s.mailRelayOff'), true);
+  });
+};
+WB.mailUnbind = function(){
+  if (!confirm(t('s.mailUnbindConfirm'))) return;
+  var m = (S.settings && S.settings.mail) || mailDefaults();
+  m.bound = false; m.boundAt = ''; m.pass = '';
+  S.settings.mail = m; save(); UI.mailLog = []; renderAll(); toast(t('t.deleted'));
+};
+/* ---------------- 微信跟进 ---------------- */
+function wechatTemplates(l){
+  var en = l.country !== 'cn';
+  var prod = prodNameIn(l.product, en ? 'en' : 'zh') || (en ? 'BIPV glass' : '发电玻璃');
+  var co = l.company || (en ? 'your company' : '贵司');
+  var fn = String(l.contact || '').trim().split(/\s+/)[0] || '';
+  var me = String(S.user.name || '').trim() || 'Shelley';
+  var sg = mailSig().replace(/\n+/g, en ? ', ' : '，');
+  var meTag = en ? (sg ? me + ' (' + sg + ')' : me) : (sg ? me + '（' + sg + '）' : me);
+  if (en){
+    return [
+      { key:'intro', text: 'Hi ' + (fn || 'there') + ', this is ' + meTag + '. I am reaching out about our ' + prod + ' for ' + co + '. May I send you the datasheet and a matching case study here?' },
+      { key:'follow', text: 'Hi ' + (fn || 'there') + ', just checking whether you had a chance to review the ' + prod + ' information I sent for ' + co + '. Happy to answer any questions on specs, samples or lead time.' },
+      { key:'sample', text: 'Hi ' + (fn || 'there') + ', your ' + prod + ' samples are being arranged. Could you confirm the delivery address and a contact number so I can share the tracking details?' }
+    ];
+  }
+  return [
+    { key:'intro', text: '您好' + (fn ? '，' + fn : '') + '，我是' + meTag + '，负责' + prod + '的海外业务。了解到您对' + prod + '的关注，方便的话我把规格书和对应案例发您参考。' },
+    { key:'follow', text: '您好' + (fn ? '，' + fn : '') + '，之前发您的' + prod + '资料 / 报价不知是否方便查看？参数、样品或交期上有任何问题，随时告诉我。' },
+    { key:'sample', text: '您好' + (fn ? '，' + fn : '') + '，您的' + prod + '样品正在安排，寄出后我把单号和预计送达时间发您。麻烦确认一下收件地址和联系电话。' }
+  ];
+}
+function openWechatModal(leadId){
+  var l = byId(S.leads, leadId); if (!l) return;
+  if (!l.wechat){ toast(t('wx.noId'), true); openLeadModal(l); return; }
+  TMP.wx = { leadId: l.id };
+  var tp = wechatTemplates(l);
+  var body = '';
+  body += '<div class="fld"><label>' + esc(t('wx.id')) + '</label><div class="wxbox"><div class="wxid grow" id="wxIdVal">' + esc(l.wechat) + '</div><span class="btn sm" onclick="WB.wxCopyId(\'' + l.id + '\')">' + ic('copy') + esc(t('wx.copyId')) + '</span></div><span class="small">' + esc(t('wx.searchTip')) + '</span></div>';
+  body += '<div class="fld" style="margin-top:12px"><label>' + esc(t('wx.msg')) + '</label><div class="row g8" style="margin-bottom:8px"><select class="sel" id="wxTpl" style="width:auto" onchange="WB.wxApplyTpl()"><option value="intro">' + esc(t('wx.tplIntro')) + '</option><option value="follow">' + esc(t('wx.tplFollow')) + '</option><option value="sample">' + esc(t('wx.tplSample')) + '</option></select></div><textarea class="ta" id="wxMsg" style="min-height:150px;line-height:1.7">' + esc(tp[0].text) + '</textarea></div>';
+  var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn" onclick="WB.openLead(\'' + l.id + '\')">' + ic('edit') + esc(t('btn.edit')) + '</span><span class="btn pri" onclick="WB.wxCopyMsg()">' + ic('copy') + esc(t('wx.copyMsg')) + '</span>';
+  openModal(t('wx.title') + ' · ' + l.company, body, foot, false);
+}
+WB.openWechat = function(id){ openWechatModal(id); };
+WB.wxCopyId = function(id){ var l = byId(S.leads, id); if (!l || !l.wechat) return; copyText(l.wechat); };
+WB.wxCopyMsg = function(){ var el = document.getElementById('wxMsg'); if (!el) return; copyText(el.value); };
+WB.wxApplyTpl = function(){
+  if (!TMP.wx) return;
+  var l = byId(S.leads, TMP.wx.leadId); if (!l) return;
+  var sel = document.getElementById('wxTpl'), ta = document.getElementById('wxMsg'); if (!sel || !ta) return;
+  var tp = wechatTemplates(l);
+  for (var i = 0; i < tp.length; i++) if (tp[i].key === sel.value) ta.value = tp[i].text;
+};
+WB.openMail = function(id){ openMailModal(id); };
+WB.openMailFromLead = function(id){
+  var d = readLeadForm();
+  if (!d.company){ toast(t('f.needCompany'), true); return; }
+  if (!d.source){ toast(t('f.needSource'), true); return; }
+  var l = byId(S.leads, id);
+  if (l){ for (var k in d) l[k] = d[k]; save(); }
+  openMailModal(id);
+};
+WB.mailApplyTpl = function(){
+  if (!TMP.mail) return;
+  var l = byId(S.leads, TMP.mail.leadId); if (!l) return;
+  var lgEl = document.getElementById('mlLang'), tpEl = document.getElementById('mlTpl');
+  if (!lgEl || !tpEl) return;
+  var tp = mailTemplates(l, lgEl.value), pick = tp[0];
+  for (var i = 0; i < tp.length; i++) if (tp[i].key === tpEl.value) pick = tp[i];
+  document.getElementById('mlSubj').value = pick.subject;
+  document.getElementById('mlBody').value = pick.body;
+  TMP.mail.lang = lgEl.value;
+};
+WB.mailCopy = function(){
+  var el = document.getElementById('mlBody'); if (!el) return;
+  copyText(el.value); toast(t('m.copied'));
+};
+WB.mailSend = function(leadId){
+  var l = byId(S.leads, leadId); if (!l) return;
+  var m = (S.settings && S.settings.mail) || mailDefaults();
+  if (!m.bound || !m.user || !m.pass){ toast(t('m.needBindFirst'), true); return; }
+  function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  var to = v('mlTo'), cc = v('mlCc'), subject = v('mlSubj');
+  var bodyEl = document.getElementById('mlBody'); var text = bodyEl ? bodyEl.value : '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){ toast(t('m.needTo'), true); return; }
+  if (!subject){ toast(t('m.needSubj'), true); return; }
+  if (!text.trim()){ toast(t('m.needBody'), true); return; }
+  var btn = document.getElementById('mlSendBtn'); if (btn){ btn.style.pointerEvents = 'none'; btn.style.opacity = '.6'; }
+  mailSetStatus('info', esc(t('m.sending')));
+  relayPost('/api/send', { smtp: mailCfgForRelay(m), to: to, cc: cc, subject: subject, text: text }, 60000).then(function(j){
+    if (btn){ btn.style.pointerEvents = ''; btn.style.opacity = ''; }
+    if (j && j.ok){
+      var at = new Date().toISOString();
+      S.mailLog = S.mailLog || [];
+      S.mailLog.unshift({ id: uid(), leadId: l.id, company: l.company, to: to, cc: cc, subject: subject, at: at, messageId: j.messageId || '' });
+      if (S.mailLog.length > 300) S.mailLog.length = 300;
+      var cust = null;
+      for (var i = 0; i < S.customers.length; i++) if (S.customers[i].leadId === l.id) cust = S.customers[i];
+      if (cust) S.records.push({ id: uid(), customerId: cust.id, type: 'email', content: (lang === 'en' ? 'Email sent: ' : '已发送邮件：') + subject + ' → ' + to, at: at });
+      l.lastMailAt = at;
+      if (l.status === 'new') l.status = 'working';
+      save();
+      mailSetStatus('ok', '<b>' + esc(t('m.sent')) + '</b> · ' + esc(t('m.sentTo')) + ' ' + esc(to) + '<div class="small" style="margin-top:4px">Message-ID: ' + esc(j.messageId || '—') + ' · ' + esc(t('m.logged')) + '</div>');
+      toast(t('m.sent'));
+      var box = document.getElementById('mlLogBox'); if (box) box.innerHTML = mailLeadLogHTML(l.id);
+    } else {
+      var log = (j && j.log) || [];
+      var det = '';
+      if (log.length) det = '<details style="margin-top:6px"><summary class="small" style="cursor:pointer">' + esc(t('m.showLog')) + '</summary><div style="margin-top:6px">' + mailLogHTML(log) + '</div></details>';
+      mailSetStatus('err', '<b>' + esc(t('m.failed')) + '</b> · ' + esc((j && j.error) || '') + det);
+      toast(t('m.failed'), true);
+    }
+  }, function(){
+    if (btn){ btn.style.pointerEvents = ''; btn.style.opacity = ''; }
+    mailSetStatus('err', '<b>' + esc(t('m.failed')) + '</b> · ' + esc(t('m.relayHint')));
+    toast(t('s.mailRelayOff'), true);
+  });
+};
+
 WB.closeDrawer = closeDrawer;
 WB.enter = function(){ var n = (document.getElementById('gName').value || '').trim() || 'Shelley'; S.user.name = n; S.user.role = document.getElementById('gRole').value; S.entered = true; save(); renderAll(); };
 WB.logout = function(){ S.entered = false; save(); renderAll(); };
@@ -1251,7 +1683,7 @@ WB.gSearch = function(v){
   if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   var res = [];
   S.customers.forEach(function(c){ if ((c.name + ' ' + (c.website || '') + ' ' + dname(S.dicts.country, c.country)).toLowerCase().indexOf(q) >= 0) res.push({t:'c', id:c.id, n:c.name, s:dname(S.dicts.country, c.country)}); });
-  S.leads.forEach(function(l){ if ((l.company + ' ' + (l.contact || '') + ' ' + (l.email || '')).toLowerCase().indexOf(q) >= 0) res.push({t:'l', id:l.id, n:l.company, s:(l.contact || '') + ' · ' + dname(S.dicts.country, l.country)}); });
+  S.leads.forEach(function(l){ if ((l.company + ' ' + (l.contact || '') + ' ' + (l.email || '') + ' ' + (l.wechat || '')).toLowerCase().indexOf(q) >= 0) res.push({t:'l', id:l.id, n:l.company, s:(l.contact || '') + ' · ' + dname(S.dicts.country, l.country)}); });
   S.deals.forEach(function(d){ if ((d.title || '').toLowerCase().indexOf(q) >= 0) res.push({t:'d', id:d.id, n:d.title, s:money(d.amount, d.currency)}); });
   S.docs.forEach(function(d){ if ((d.name || '').toLowerCase().indexOf(q) >= 0) res.push({t:'f', id:d.id, n:d.name, s:d.ver || ''}); });
   var lab = {c: lang === 'en' ? 'Customer' : '客户', l: lang === 'en' ? 'Lead' : '线索', d: lang === 'en' ? 'Deal' : '商机', f: lang === 'en' ? 'Doc' : '文档'};
@@ -1287,22 +1719,22 @@ WB.saveLead = saveLead;
 WB.convertLead = convertLead;
 WB.delLead = delLead;
 WB.exportLeads = function(){
-  var rows = [['company','contact','title','email','phone','whatsapp','website','country','source','product','status','behavior','nextAction','nextDate','tags','note']];
-  S.leads.forEach(function(l){ rows.push([l.company, l.contact, l.title, l.email, l.phone, l.whatsapp, l.website, dname(S.dicts.country, l.country), dname(S.dicts.source, l.source), prodName(l.product), dname(S.dicts.status, l.status), l.behavior, l.nextAction, l.nextDate, (l.tags || []).join(';'), l.note]); });
+  var rows = [['company','contact','title','email','phone','whatsapp','wechat','website','country','source','product','status','behavior','nextAction','nextDate','tags','note']];
+  S.leads.forEach(function(l){ rows.push([l.company, l.contact, l.title, l.email, l.phone, l.whatsapp, l.wechat, l.website, dname(S.dicts.country, l.country), dname(S.dicts.source, l.source), prodName(l.product), dname(S.dicts.status, l.status), l.behavior, l.nextAction, l.nextDate, (l.tags || []).join(';'), l.note]); });
   download('leads-' + dstr() + '.csv', toCSV(rows), 'text/csv;charset=utf-8'); toast(lang === 'en' ? 'CSV exported' : '已导出 CSV');
 };
 WB.importLeads = function(){
-  var body = '<p class="small" style="margin:0 0 8px">' + (lang === 'en' ? 'Paste CSV rows (first row = headers) or choose a CSV file. Columns: company, contact, title, email, phone, whatsapp, website, country, source, product, nextAction, nextDate, tags, note.' : '粘贴 CSV 内容（首行为表头），或选择 CSV 文件。列名：company, contact, title, email, phone, whatsapp, website, country, source, product, nextAction, nextDate, tags, note。国家 / 来源 / 产品可写中文、英文或代码。') + '</p>';
+  var body = '<p class="small" style="margin:0 0 8px">' + (lang === 'en' ? 'Paste CSV rows (first row = headers) or choose a CSV file. Columns: company, contact, title, email, phone, whatsapp, wechat, website, country, source, product, nextAction, nextDate, tags, note.' : '粘贴 CSV 内容（首行为表头），或选择 CSV 文件。列名：company, contact, title, email, phone, whatsapp, wechat, website, country, source, product, nextAction, nextDate, tags, note（wechat 为微信号，可留空）。国家 / 来源 / 产品可写中文、英文或代码。') + '</p>';
   body += '<textarea class="ta" id="impText" style="min-height:170px" placeholder="company,contact,email,country,source,product\nNordFassade GmbH,Lukas Weber,l.weber@nordfassade.de,德国,展会,碲化镉发电玻璃"></textarea>';
   body += '<div class="row g8" style="margin-top:10px"><span class="btn" onclick="WB.importFilePick()">' + ic('up') + (lang === 'en' ? 'Choose CSV file' : '选择 CSV 文件') + '</span><span class="btn gh" onclick="WB.copyImportHeader()">' + ic('copy') + (lang === 'en' ? 'Copy header row' : '复制表头') + '</span></div>';
   var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.doImport()">' + (lang === 'en' ? 'Import' : '导入') + '</span>';
   openModal(t('l.import'), body, foot, true);
 };
-WB.copyImportHeader = function(){ copyText('company,contact,title,email,phone,whatsapp,website,country,source,product,nextAction,nextDate,tags,note'); };
+WB.copyImportHeader = function(){ copyText('company,contact,title,email,phone,whatsapp,wechat,website,country,source,product,nextAction,nextDate,tags,note'); };
 WB.importFilePick = function(){ TMP.impPick = true; document.getElementById('filePick').click(); };
 WB.doImport = function(){ var txt = (document.getElementById('impText').value || '').trim(); if (!txt) { toast(t('t.noData'), true); return; } var n = importLeadsCSV(txt); closeModal(); toast(n ? (lang === 'en' ? n + ' leads imported' : '已导入 ' + n + ' 条线索') : t('s.importFail'), !n); };
 WB.parseLead = function(){
-  var body = '<p class="small" style="margin:0 0 8px">' + (lang === 'en' ? 'Paste a business card, email signature or chat message. Email, phone, website and a likely company name are extracted locally, then you can review before saving.' : '粘贴名片、邮件签名或聊天文本。本地自动提取邮箱、电话、网址与可能的公司名，进入表单后可修改再保存。') + '</p><textarea class="ta" id="parseText" style="min-height:150px" placeholder="Lukas Weber\nPurchasing Director\nNordFassade GmbH\nl.weber@nordfassade.de · +49 40 555 0182\nwww.nordfassade.de"></textarea>';
+  var body = '<p class="small" style="margin:0 0 8px">' + (lang === 'en' ? 'Paste a business card, email signature or chat message. Email, phone, WeChat ID, website and a likely company name are extracted locally, then you can review before saving.' : '粘贴名片、邮件签名或聊天文本。本地自动提取邮箱、电话、微信号、网址与可能的公司名，进入表单后可修改再保存。') + '</p><textarea class="ta" id="parseText" style="min-height:150px" placeholder="Lukas Weber\nPurchasing Director\nNordFassade GmbH\nl.weber@nordfassade.de · +49 40 555 0182 · WeChat: shelley_bipv\nwww.nordfassade.de"></textarea>';
   var foot = '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.doParse()">' + esc(t('l.parse')) + '</span>';
   openModal(t('l.parse'), body, foot);
 };
@@ -1312,6 +1744,8 @@ WB.doParse = function(){
   var web = (txt.match(/(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.(?:com|cn|de|it|fr|es|nl|sa|ae|vn|us|net|org|io|co|ch)\b/i) || [''])[0];
   if (web && web === email.split('@')[1]) web = '';
   var phone = (txt.match(/(?:\+?\d[\d\s-]{7,}\d)/) || [''])[0].trim();
+  var wxm = txt.match(/(?:wechat(?:\s*id)?|weixin|微信(?:号)?)\s*[:：]?\s*([A-Za-z][A-Za-z0-9_-]{5,19})/i);
+  var wechat = wxm ? wxm[1] : '';
   var lines = txt.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean);
   var comp = '';
   for (var i = 0; i < lines.length; i++){ if (/(GmbH|Ltd|LLC|Inc|Co\.|Corp|Srl|SARL|AG|集团|公司|事务所|设计院|科技|能源)/i.test(lines[i]) && lines[i].indexOf('@') < 0) { comp = lines[i]; break; } }
@@ -1319,7 +1753,7 @@ WB.doParse = function(){
   var name = lines.length ? lines[0] : '';
   if (name === comp) name = lines[1] || '';
   if (/@|\d{5,}|www\.|http/i.test(name)) name = '';
-  TMP.parsed = {company: comp, contact: name, email: email, phone: phone, website: web.replace(/^https?:\/\//, ''), source: 'other', country: '', product: '', status: 'new', behavior: 10, tags: [], note: (lang === 'en' ? 'Parsed from text' : '来自文本解析') + '：' + txt.slice(0, 120)};
+  TMP.parsed = {company: comp, contact: name, email: email, phone: phone, wechat: wechat, website: web.replace(/^https?:\/\//, ''), source: 'other', country: '', product: '', status: 'new', behavior: 10, tags: [], note: (lang === 'en' ? 'Parsed from text' : '来自文本解析') + '：' + txt.slice(0, 120)};
   closeModal(); openLeadModal(TMP.parsed);
 };
 
@@ -1358,21 +1792,22 @@ WB.delCustomer = function(id){
   save(); toast(t('t.deleted')); go('/customers');
 };
 function openContactModal(id, cid){
-  var k = id ? byId(S.contacts, id) : {name:'', title:'', role:'other', email:'', phone:'', whatsapp:''};
+  var k = id ? byId(S.contacts, id) : {name:'', title:'', role:'other', email:'', phone:'', whatsapp:'', wechat:''};
   var body = '<div class="form-grid">';
   body += '<div class="fld"><label>' + esc(t('c.contactName')) + ' <span class="req">*</span></label><input class="inp" id="ctName" value="' + esc(k.name) + '"></div>';
   body += '<div class="fld"><label>' + esc(t('c.contactTitle')) + '</label><input class="inp" id="ctTitle" value="' + esc(k.title || '') + '"></div>';
   body += '<div class="fld"><label>' + esc(t('c.contactRole')) + '</label><select class="sel" id="ctRole">' + optDict(S.dicts.role, k.role) + '</select></div>';
   body += '<div class="fld"><label>' + esc(t('c.contactEmail')) + '</label><input class="inp" id="ctEmail" value="' + esc(k.email || '') + '"></div>';
   body += '<div class="fld"><label>' + esc(t('c.contactPhone')) + '</label><input class="inp" id="ctPhone" value="' + esc(k.phone || '') + '"></div>';
-  body += '<div class="fld"><label>WhatsApp</label><input class="inp" id="ctWa" value="' + esc(k.whatsapp || '') + '"></div></div>';
+  body += '<div class="fld"><label>WhatsApp</label><input class="inp" id="ctWa" value="' + esc(k.whatsapp || '') + '"></div>';
+  body += '<div class="fld"><label>' + esc(t('c.contactWechat')) + '</label><input class="inp" id="ctWechat" value="' + esc(k.wechat || '') + '" placeholder="' + esc(t('f.wechatPh')) + '"></div></div>';
   openModal(t('c.addContact'), body, '<span class="btn" onclick="WB.closeModal()">' + esc(t('btn.cancel')) + '</span><span class="btn pri" onclick="WB.saveContact(\'' + (k.id || '') + '\',\'' + cid + '\')">' + esc(t('btn.save')) + '</span>', true);
 }
 WB.openContact = openContactModal;
 WB.saveContact = function(id, cid){
   function v(x){ var el = document.getElementById(x); return el ? el.value.trim() : ''; }
   var name = v('ctName'); if (!name) { toast(t('c.needName'), true); return; }
-  var d = {name:name, title:v('ctTitle'), role:v('ctRole'), email:v('ctEmail'), phone:v('ctPhone'), whatsapp:v('ctWa'), customerId:cid};
+  var d = {name:name, title:v('ctTitle'), role:v('ctRole'), email:v('ctEmail'), phone:v('ctPhone'), whatsapp:v('ctWa'), wechat:v('ctWechat'), customerId:cid};
   if (id) { var k = byId(S.contacts, id); if (k) for (var x in d) k[x] = d[x]; } else { d.id = uid(); S.contacts.push(d); }
   save(); closeModal(); renderAll(); toast(t('t.saved'));
 };
@@ -1683,7 +2118,7 @@ WB.aiPrompt = function(){
 };
 WB.aiCopy = function(){ var el = document.getElementById('aiOut'); var v = el ? el.value : UI.aiOut; if (v) copyText(v); };
 
-WB.dbg = { byId: byId, score: leadScore, parseHash: parseHash };
+WB.dbg = { byId: byId, score: leadScore, parseHash: parseHash, importLeadsCSV: importLeadsCSV, toCSV: toCSV, wechatTemplates: wechatTemplates, mailTemplates: mailTemplates };
 Object.defineProperty(WB, 'S', { get: function(){ return S; } });
 window.WB = WB;
 
